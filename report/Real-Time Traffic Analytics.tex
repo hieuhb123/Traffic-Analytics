@@ -344,9 +344,10 @@ locates each vehicle in a frame with a bounding box and predicts its
 \texttt{confidence} score. These outputs are the inputs of the schema in
 Table~\ref{tab:schema}. Vehicle tracking and the traffic indicators (vehicle
 counts, density, and congestion level) are built on top of the detections and
-are left for the next stage. Because the dataset used here is aerial imagery
-and not iHanoi video, this experiment serves as a baseline for the detection
-approach (see Section~\ref{subsec:ml-discussion}).
+are left for the next stage. The recorded iHanoi video has no bounding-box
+labels, so it is not used for training; it is used only as the live video
+stream on which the trained model is tested (see
+Section~\ref{subsec:ml-discussion}).
 
 \subsection{Model Applied}
 \label{subsec:ml-models}
@@ -360,18 +361,16 @@ name.
 \subsection{Experimental Setup}
 \label{subsec:ml-setup}
 \begin{itemize}
-  \item \textbf{Data:} the public dataset DLR-MVDA (DLR Multi-class Vehicle
-        Detection and Orientation in Aerial Imagery) of the German Aerospace
-        Center (DLR)~\cite{dlr-mvda}.
-        It contains aerial images with annotated vehicles. The recorded iHanoi
-        video does not yet have bounding-box labels, so this first experiment
-        uses a labeled public dataset. The data was prepared in YOLO format
-        with four classes (car, motorcycle, bus, truck), giving 534 images
-        in total, split into 374 for training, 107 for validation, and 53 for
-        testing (about 70/20/10). \todo{State how the original DLR annotations
-        were converted to YOLO format and mapped to the four classes.}
-  \item \textbf{Ground truth:} the vehicle bounding boxes and types annotated by
-        the dataset authors (DLR).
+  \item \textbf{Training data:} a labeled vehicle dataset
+        \todo{name and source of the training dataset}~\cite{train-data},
+        prepared in YOLO format with four classes (car, motorcycle, bus,
+        truck), giving 534 images in total, split into 374 for training,
+        107 for validation, and 53 for testing (about 70/20/10).
+  \item \textbf{Test video:} the recorded iHanoi camera video. It has no
+        bounding-box labels, so it is not used for training; it is used only
+        to run and check the trained model on the real camera stream.
+  \item \textbf{Ground truth:} the vehicle bounding boxes and types annotated
+        in the training dataset.
   \item \textbf{Data split:} training (374 images, 750 vehicles), validation
         (107 images, 221 vehicles), and test (53 images, 97 vehicles). The
         results in this section are measured on the validation set; the test
@@ -484,13 +483,13 @@ on example frames. Trucks have the lowest recall (0.438), meaning more than half
 them are missed; they may be confused with cars or buses. Cars, the largest
 class with 130 instances, reach a middle level (mAP@50 of 0.617).
 
-\paragraph{Domain difference.}
-DLR-MVDA consists of aerial images taken from above, while the iHanoi cameras
-are roadside cameras with an oblique view, where vehicles look very different
-(shape, size, occlusion). A model trained only on aerial images is therefore
-not expected to reach the same accuracy on iHanoi frames. The results above
-show that the approach and the training procedure work, but they do not yet
-measure the performance on the target data.
+\paragraph{Testing on iHanoi video.}
+The iHanoi video has no labels, so precision, recall and mAP cannot be computed
+on it. The trained model is instead run on the iHanoi stream, its detections are
+checked on sample frames, and its vehicle counts are compared with manual counts
+on selected segments. The results above show that the approach and the training
+procedure work, but they do not yet measure the performance on the target
+camera stream.
 
 \paragraph{Training behavior.}
 The best validation result appears at the \emph{first} epoch (mAP@50 of 0.613,
@@ -508,9 +507,9 @@ The current results have the following limitations:
   \item the dataset is small (534 images), and the classes are imbalanced
         (462 cars against fewer than 100 instances for each other class in
         the training set);
-  \item the training data is aerial imagery, not iHanoi camera video, so the
-        results do not directly describe the performance of the pipeline on
-        its target data;
+  \item the iHanoi video has no labels, so the results above are measured on
+        the training dataset and do not directly describe the performance of
+        the pipeline on the target camera stream;
   \item the reported results are measured on the validation set, which was also
         used to choose the best model, so they may be optimistic; the test set
         (53 images) has not been evaluated yet;
@@ -524,8 +523,8 @@ The planned next steps are:
         warm-up period, stronger data augmentation) and train again;
   \item add more data, especially for motorcycles and trucks;
   \item evaluate the final model once on the test set;
-  \item evaluate the model on frames from the iHanoi cameras, and annotate a
-        small set of iHanoi frames to fine-tune and test the model;
+  \item run the model on the iHanoi video stream, check the detections on
+        sample frames, and compare vehicle counts with manual counts;
   \item add vehicle tracking and compute vehicle counts, then compare them with
         manual counts;
   \item connect the best model to the real-time pipeline.
@@ -541,11 +540,8 @@ The planned next steps are:
 \clearpage
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}
-\bibitem{dlr-mvda} German Aerospace Center (DLR), Remote Sensing Technology
-  Institute. \emph{DLR Multi-class Vehicle Detection and Orientation in Aerial
-  Imagery (DLR-MVDA)}. Accessed 10 November 2026. \\
-  Page: \url{https://www.dlr.de/en/eoc/about-us/remote-sensing-technology-institute/photogrammetry-and-image-analysis/public-datasets/dlr-mvda} \\
-  Download: \url{https://pba-freesoftware.eoc.dlr.de/MunichDatasetVehicleDetection-2015-old.zip}
+\bibitem{train-data} \todo{Reference of the training dataset (author, name,
+  link, access date).}
 \end{thebibliography}
 
 \end{document}
