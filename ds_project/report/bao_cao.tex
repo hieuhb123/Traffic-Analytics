@@ -1,0 +1,590 @@
+% ============================================================
+% Phát hiện và đếm xe từ camera giao thông -- Nhóm 13
+% Biên dịch bằng XeLaTeX (hoặc LuaLaTeX):  xelatex bao_cao.tex  (chạy 2 lần)
+% Hình lấy từ ../outputs/, sinh bởi các script 01-04 trong ds_project/.
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black, citecolor=blue!50!black]{hyperref}
+
+\graphicspath{{../outputs/}}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[#1]}}}
+\newcommand{\projecttitle}{Phát hiện và đếm xe từ camera giao thông}
+\setlist{itemsep=2pt, topsep=4pt}
+\captionsetup{font=small, labelfont=bf}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\projecttitle}
+\rhead{\small Nhóm 13}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\large Đại học Bách khoa Hà Nội\par}
+\vspace{0.3cm}
+{\large Nhập môn Khoa học Dữ liệu -- IntroDS 20261 (176080)\par}
+\vspace{2.2cm}
+{\Huge\bfseries \projecttitle\par}
+\vspace{0.6cm}
+{\Large Quy trình khoa học dữ liệu trên bộ Roboflow vietnam-vehicle-detection\par}
+\vspace{0.3cm}
+{\large Kiểm tra trên video camera iHanoi\par}
+\vspace{2cm}
+{\Large\bfseries Nhóm 13\par}
+\vspace{0.6cm}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} \\
+\midrule
+1 & Nguyễn Đức Anh        & 20226009 \\
+2 & Vũ Ngọc Dũng          & 20226032 \\
+3 & Đinh Ngọc Lập Thành   & 20226000 \\
+4 & Nguyễn Trung Hiếu     & 20225971 \\
+5 & Hoàng Đăng Khôi       & 20225980 \\
+6 & Trần Huy Hoàng        & 20225973 \\
+7 & Nguyễn Hải Đăng       & 20226019 \\
+8 & Trần Nguyễn Hải Đăng  & 20226020 \\
+9 & Trần Hữu Đức          & 20225963 \\
+\bottomrule
+\end{tabular}
+\vfill
+{\large Hà Nội, 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+Nhóm huấn luyện mô hình YOLO26s để phát hiện bốn loại xe (ô tô, xe máy, xe tải,
+xe buýt) trên bộ dữ liệu Roboflow \emph{vietnam-vehicle-detection} gồm 2012 ảnh
+và 15\,659 khung bao. Trên tập test 302 ảnh, mô hình đạt \textbf{mAP@50 = 0.867}
+và \textbf{mAP@50--95 = 0.669}. Kết quả này cao hơn mô hình COCO gốc chưa
+fine-tune (0.668) và mô hình fine-tune trên bộ dữ liệu cũ 534 ảnh (0.519).
+Tuy nhiên, khi chạy trên video iHanoi, mô hình chỉ phát hiện trung bình
+\textbf{0.75 xe mỗi khung}, trong khi mô hình COCO gốc phát hiện 10.5 xe mỗi
+khung. Kết luận chính là điểm cao trên tập test chưa đủ để dùng cho camera
+iHanoi; nhóm cần dữ liệu có nhãn gần với camera iHanoi hơn.
+
+% ============================================================
+\section{Xác định bài toán (Problem Definition)}
+\label{sec:problem}
+
+\subsection{Vấn đề thực tế}
+Giao thông Hà Nội đông và thay đổi liên tục trong ngày. Thành phố có mạng camera
+giao thông công khai qua ứng dụng \textbf{iHanoi}, nhưng hình ảnh thô chưa cho
+biết có bao nhiêu xe, loại xe nào, và đường có đang ùn tắc hay không. Đếm tay
+không làm được ở quy mô nhiều camera và liên tục.
+
+\subsection{Mục tiêu nghiên cứu}
+\begin{enumerate}
+  \item Xây dựng mô hình phát hiện và phân loại xe (car, motorcycle, truck, bus)
+        đủ chính xác và đủ nhanh để chạy thời gian thực.
+  \item Đánh giá mô hình một cách trung thực: so với baseline, theo từng lớp,
+        theo loại ảnh, và trên video iHanoi thật.
+  \item Từ kết quả phát hiện, đếm xe qua vạch theo từng loại để làm chỉ số
+        giao thông.
+\end{enumerate}
+\textbf{Câu hỏi nghiên cứu:} một mô hình YOLO fine-tune trên dữ liệu xe Việt Nam
+công khai có phát hiện và đếm xe đủ tốt trên camera iHanoi hay không?
+
+\subsection{Input và Output}
+\begin{table}[H]
+\centering
+\caption{Input và output của hệ thống.}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{} & \textbf{Mô tả} \\
+\midrule
+Input  & Một ảnh, hoặc một khung hình lấy từ video camera (1 khung/giây). \\
+Output & Danh sách xe trong ảnh: khung bao $(x_1, y_1, x_2, y_2)$, loại xe
+         (car / motorcycle / truck / bus), độ tin cậy. Khi chạy trên video:
+         thêm mã theo dõi của từng xe và số xe qua vạch đếm theo từng loại. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Phạm vi dự án}
+\begin{itemize}
+  \item \textbf{Dữ liệu huấn luyện và đánh giá:} bộ Roboflow vietnam-vehicle-detection v1.
+  \item \textbf{Dữ liệu kiểm tra thực tế:} video camera iHanoi. Video này
+        \emph{không có nhãn} nên chỉ dùng để kiểm tra mô hình, không dùng để huấn luyện.
+  \item \textbf{Bốn lớp xe:} car, motorcycle, truck, bus.
+  \item \textbf{Ngoài phạm vi:} vận hành camera, dự báo giao thông, nhận dạng biển số.
+\end{itemize}
+
+% ============================================================
+\section{Thu thập dữ liệu (Data Collection)}
+\label{sec:collection}
+
+\subsection{Nguồn dữ liệu}
+\begin{itemize}
+  \item \textbf{Roboflow vietnam-vehicle-detection v1}~\cite{roboflow}: 2012 ảnh
+        giao thông Việt Nam đã gán khung bao, giấy phép CC BY 4.0, tải về ngày
+        30/09/2026. Nhà cung cấp đã chia sẵn train/valid/test = 1509/201/302 ảnh
+        (75/10/15\,\%) và không áp dụng tăng cường dữ liệu.
+  \item \textbf{Video iHanoi}: video ghi từ luồng camera trên ứng dụng iHanoi.
+        Video kiểm tra trong báo cáo này là \texttt{Sequence.mp4}: 356 giây,
+        640$\times$380, 24 khung/giây, nút giao dưới đường sắt trên cao.
+        \todo{xác nhận tên camera và thời điểm ghi}
+\end{itemize}
+
+\subsection{Thu thập dữ liệu phù hợp}
+Nhóm chọn bộ Roboflow vì ba lý do: ảnh chụp giao thông Việt Nam với nhiều xe máy,
+giống thực tế Hà Nội; đã có khung bao; và 73\,\% số ảnh (1476/2012) có độ phân
+giải 1920$\times$1080, cùng kiểu với camera giao thông cố định. Trước đó nhóm
+đã thử một bộ 534 ảnh khác. Bộ này cho kết quả thấp (mục~\ref{sec:evaluation})
+nên chỉ được giữ làm baseline.
+
+\subsection{Các thuộc tính (features)}
+Mỗi dòng nhãn có dạng YOLO: \texttt{class cx cy w h}, trong đó tọa độ đã chuẩn hóa
+về $[0,1]$ theo kích thước ảnh. File \texttt{data.yaml} gốc chỉ ghi tên lớp là
+\texttt{'0'..'3'}. Nhóm đã cắt ảnh theo từng khung để xác định tên lớp:
+0 = car, 1 = motorcycle, 2 = truck, 3 = bus. Từ nhãn gốc, nhóm tính thêm các
+đặc trưng trong Bảng~\ref{tab:features}.
+
+\begin{table}[H]
+\centering
+\caption{Đặc trưng dùng trong phân tích (một dòng cho mỗi khung bao, file \texttt{outputs/boxes.csv}).}
+\label{tab:features}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Đặc trưng} & \textbf{Ý nghĩa} \\
+\midrule
+\texttt{class}           & Loại xe (car, motorcycle, truck, bus) \\
+\texttt{cx}, \texttt{cy} & Tâm khung bao, chuẩn hóa $[0,1]$ \\
+\texttt{w}, \texttt{h}   & Chiều rộng, chiều cao chuẩn hóa \\
+\texttt{w\_px}, \texttt{h\_px} & Kích thước theo pixel ảnh gốc \\
+\texttt{rel\_area}       & Diện tích khung so với ảnh ($w \times h$) \\
+\texttt{aspect}          & Tỉ lệ rộng/cao theo pixel \\
+\texttt{short\_side\_640} & Cạnh ngắn của khung khi ảnh được đưa về 640 px (kích thước đầu vào mô hình) \\
+\texttt{n\_objects}, \texttt{n\_<lớp>} & Số xe trong ảnh, tổng và theo lớp (file \texttt{images.csv}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Đánh giá chất lượng dữ liệu}
+Script \texttt{01\_preprocess\_eda.py} kiểm tra toàn bộ 2012 ảnh và 15\,659 khung
+bao. Kết quả ở Bảng~\ref{tab:quality}.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả kiểm tra chất lượng dữ liệu (\texttt{outputs/quality.json}).}
+\label{tab:quality}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\toprule
+\textbf{Hạng mục kiểm tra} & \textbf{Kết quả} \\
+\midrule
+Ảnh không có file nhãn / file nhãn rỗng / nhãn không có ảnh & 0 / 0 / 0 \\
+Dòng nhãn sai định dạng, mã lớp không hợp lệ & 0 / 0 \\
+Khung có tọa độ ngoài $[0,1]$ hoặc kích thước bằng 0 & 1 \\
+Dòng nhãn trùng nhau trong cùng một ảnh & 0 \\
+Ảnh trùng hoàn toàn (cùng MD5) & 0 \\
+Ảnh val/test cùng cảnh camera với ảnh train (average-hash, khoảng cách $\le 4$) & val 146/201, test 215/302 \\
+Khung quá nhỏ (cạnh ngắn $< 8$ px ở ảnh 640) & 101 (54 xe máy, 46 ô tô, 1 xe tải) \\
+Khung có tỉ lệ rộng/cao bất thường (ngoài $Q_1 - 3\,IQR$, $Q_3 + 3\,IQR$) & 13 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dữ liệu sạch về mặt định dạng. Có hai vấn đề cần lưu ý. Thứ nhất,
+\textbf{mất cân bằng lớp nặng}: xe buýt chỉ chiếm 1.1\,\% số khung trong tập
+train (125 khung). Thứ hai, \textbf{nhiều ảnh val/test cùng cảnh camera với ảnh
+train}: đó là các khung hình cách nhau vài giây từ cùng một camera, chỉ khác vị
+trí xe (đã kiểm tra bằng mắt). Nhà cung cấp chia tập theo ảnh chứ không theo
+camera, nên tập test chưa đo được khả năng tổng quát sang camera mới. Ảnh hưởng
+của việc này được phân tích ở mục~\ref{sec:evaluation}.
+
+% ============================================================
+\section{Tiền xử lý dữ liệu (Data Preprocessing)}
+\label{sec:preprocessing}
+
+\subsection{Xử lý missing values}
+Không có ảnh thiếu nhãn, không có file nhãn rỗng, không có giá trị thiếu trong các
+cột của nhãn (Bảng~\ref{tab:quality}), nên không cần điền hay bỏ dòng nào. Với
+video iHanoi, pipeline bỏ các khung hình hỏng, khung đen và khung đứng hình
+trước khi đưa vào mô hình.
+
+\subsection{Loại bỏ dữ liệu trùng lặp}
+Không có ảnh trùng hoàn toàn và không có dòng nhãn trùng. Các ảnh gần giống nhau
+(cùng camera, cách nhau vài giây) \textbf{được giữ lại}. Lý do: chúng chứa các
+xe khác nhau nên vẫn là mẫu huấn luyện có ích. Thay vì xóa, nhóm đánh dấu từng ảnh
+val/test bằng cột \texttt{seen\_scene} để đánh giá riêng.
+
+\subsection{Xử lý outliers}
+\begin{itemize}
+  \item \textbf{Khung tọa độ ngoài ảnh (1 khung):} bị loại khỏi phần phân tích.
+  \item \textbf{Khung quá nhỏ (101 khung, 0.6\,\%):} được giữ lại vì đó là xe
+        thật ở xa camera. Mô hình cần học cả xe ở xa.
+  \item \textbf{Khung có tỉ lệ bất thường (13 khung):} chủ yếu là ô tô bị che một
+        phần ở mép ảnh. Nhóm giữ lại vì đây là tình huống có thật trên camera.
+\end{itemize}
+Nhóm không sửa nhãn gốc để kết quả đánh giá so sánh được với các lần huấn luyện
+trước, vốn dùng đúng bộ nhãn này.
+
+\subsection{Chuẩn hóa dữ liệu}
+\begin{itemize}
+  \item \textbf{Tọa độ:} đã ở dạng chuẩn hóa $[0,1]$ theo định dạng YOLO.
+  \item \textbf{Kích thước ảnh:} khi huấn luyện và suy luận, ảnh được thu nhỏ
+        giữ nguyên tỉ lệ về cạnh dài 640 px, phần thiếu được đệm (letterbox).
+        Giá trị điểm ảnh được chia cho 255.
+  \item \textbf{Tên lớp:} thống nhất thứ tự \texttt{[car, motorcycle, truck, bus]}.
+        Bộ 534 ảnh và mô hình COCO dùng thứ tự khác, nên khi so sánh nhóm ánh xạ
+        lại mã lớp (COCO: 2 $\to$ car, 3 $\to$ motorcycle, 7 $\to$ truck, 5 $\to$ bus).
+\end{itemize}
+
+\subsection{Feature engineering}
+Từ \texttt{cx, cy, w, h} và kích thước ảnh, nhóm tính các đặc trưng ở
+Bảng~\ref{tab:features}. Đặc trưng quan trọng nhất là \texttt{short\_side\_640}:
+đây là kích thước thật của xe mà mô hình nhìn thấy sau khi ảnh bị thu nhỏ, nên
+phản ánh trực tiếp độ khó khi phát hiện. Ở mức ảnh, nhóm tính số xe mỗi ảnh theo
+từng lớp. Với video, mỗi xe còn có mã theo dõi (ByteTrack) để đếm khi xe đi qua vạch.
+
+% ============================================================
+\section{Khám phá dữ liệu (EDA)}
+\label{sec:eda}
+
+\subsection{Thống kê mô tả}
+\begin{table}[H]
+\centering
+\caption{Số khung bao theo lớp và tập dữ liệu (đã bỏ 1 khung lỗi tọa độ ở tập test).}
+\label{tab:class-dist}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Lớp} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{\% train} & \textbf{\% ảnh có lớp này} \\
+\midrule
+car        & 5035 & 722 & 975  & 43.0 & 87.6 \\
+motorcycle & 6143 & 827 & 1263 & 52.5 & 95.0 \\
+truck      & 406  & 48  & 72   & 3.5  & 20.4 \\
+bus        & 125  & 16  & 27   & 1.1  & 7.3 \\
+\midrule
+Tổng       & 11709 & 1613 & 2337 & 100 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Kích thước khung bao theo lớp (trung vị).}
+\label{tab:size}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Lớp} & \textbf{Cạnh ngắn ở ảnh 640 (px)} & \textbf{Diện tích (\% ảnh)} & \textbf{Rộng/cao} \\
+\midrule
+car        & 35.3 & 0.61 & 1.15 \\
+motorcycle & 26.0 & 0.47 & 0.52 \\
+truck      & 55.6 & 1.63 & 0.87 \\
+bus        & 92.4 & 4.00 & 0.83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mỗi ảnh có trung bình 7.8 xe (trung vị 8, ít nhất 1, nhiều nhất 25). Ảnh có ba
+kiểu độ phân giải: 1920$\times$1080 (1476 ảnh), 605$\times$806 (435 ảnh) và
+605$\times$605 (101 ảnh).
+
+\subsection{Trực quan hóa dữ liệu}
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{fig_class_distribution.png}\caption{Số khung theo lớp (thang log)}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{fig_objects_per_image.png}\caption{Số xe trên mỗi ảnh}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{fig_box_size_by_class.png}\caption{Kích thước khung theo lớp}\end{subfigure}
+\begin{subfigure}{0.40\textwidth}\includegraphics[width=\linewidth]{fig_box_center_heatmap.png}\caption{Vị trí tâm xe}\end{subfigure}
+\caption{Tổng quan bộ dữ liệu Roboflow.}
+\label{fig:eda}
+\end{figure}
+
+\subsection{Phân tích mối tương quan}
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.40\textwidth}\includegraphics[width=\linewidth]{fig_correlation.png}\caption{Tương quan số xe theo lớp}\end{subfigure}
+\begin{subfigure}{0.58\textwidth}\includegraphics[width=\linewidth]{fig_size_vs_position.png}\caption{Diện tích xe theo vị trí dọc}\end{subfigure}
+\caption{Tương quan trong dữ liệu.}
+\label{fig:corr}
+\end{figure}
+\begin{itemize}
+  \item Số xe của các lớp trong cùng một ảnh gần như \textbf{không tương quan}
+        (hệ số Pearson từ $-0.03$ đến $0.08$). Tổng số xe trong ảnh tương quan
+        mạnh nhất với số xe máy ($0.75$), sau đó là ô tô ($0.66$).
+  \item Vị trí dọc của xe tương quan mạnh với diện tích khung (Spearman
+        $\rho = 0.69$). Diện tích trung vị tăng từ 0.20\,\% ở 20\,\% phía trên
+        ảnh lên 2.62\,\% ở 20\,\% phía dưới ảnh.
+\end{itemize}
+
+\subsection{Xu hướng và quy luật}
+\begin{enumerate}
+  \item \textbf{Xe máy chiếm đa số nhưng nhỏ nhất:} 52.5\,\% số khung, cạnh ngắn
+        trung vị chỉ 26 px. Đây là lớp khó nhất về kích thước.
+  \item \textbf{Xe buýt và xe tải hiếm nhưng to:} xe buýt chỉ có trong 7.3\,\% số ảnh.
+        Mô hình có ít mẫu để học lớp này.
+  \item \textbf{Hiệu ứng phối cảnh của camera cố định:} xe ở xa (phía trên ảnh)
+        nhỏ hơn khoảng 13 lần so với xe ở gần (phía dưới ảnh). Đây là lý do có
+        các khung quá nhỏ.
+  \item \textbf{Xe đỗ lặp lại:} bản đồ vị trí tâm (Hình~\ref{fig:eda}d) có vài
+        ô rất đậm. Đó là xe đỗ cố định xuất hiện trong nhiều khung liên tiếp của
+        cùng một camera, phù hợp với phát hiện ở mục chất lượng dữ liệu.
+\end{enumerate}
+
+% ============================================================
+\section{Phân tích và xây dựng mô hình (Modeling)}
+\label{sec:modeling}
+
+\subsection{Chọn phương pháp}
+Bài toán là \textbf{phát hiện đối tượng} (object detection). Nhóm chọn
+\textbf{YOLO26s} (Ultralytics) vì ba lý do: phát hiện một bước nên đủ nhanh cho
+thời gian thực; bản \emph{small} (khoảng 9.5 triệu tham số) chạy được trên GPU
+laptop 4 GB; và có sẵn trọng số huấn luyện trước trên COCO, vốn đã có các lớp
+car, motorcycle, truck, bus. Để đếm xe trên video, nhóm ghép thêm bộ theo dõi
+ByteTrack và đếm mỗi mã xe một lần khi tâm xe đi qua vạch ngang.
+
+\subsection{Huấn luyện mô hình}
+\begin{table}[H]
+\centering
+\caption{Cấu hình huấn luyện (\texttt{runs/vehicle\_v1\_yolo26s/args.yaml}).}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Khởi tạo & Trọng số YOLO26s huấn luyện trước trên COCO \\
+Dữ liệu & Roboflow, train 1509 ảnh, val 201 ảnh \\
+Số epoch & tối đa 100, dừng sớm nếu 20 epoch không cải thiện \\
+Ảnh / batch & 640 px, batch 8 \\
+Tối ưu & AdamW, lr$_0$ = 0.00125, lrf = 0.01, warm-up 3 epoch \\
+Tăng cường & mosaic (tắt ở 10 epoch cuối), lật ngang 0.5, dịch 0.1, co giãn 0.5, HSV \\
+Phần cứng & NVIDIA RTX 3050 Laptop 4 GB, khoảng 1 giờ, seed 42 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_training_curve.png}
+\caption{Đường học. Kết quả tốt nhất ở epoch 82. Sau khoảng epoch 60, loss
+phân loại trên validation tăng nhẹ trong khi loss train vẫn giảm, đây là dấu hiệu
+quá khớp nhẹ.}
+\label{fig:train}
+\end{figure}
+
+\subsection{Tối ưu tham số}
+Nhóm chưa có GPU để tìm kiếm siêu tham số huấn luyện (learning rate, kích thước
+ảnh, augmentation) một cách có hệ thống. Vì vậy phần tối ưu tập trung vào hai
+tham số lúc suy luận:
+\begin{itemize}
+  \item \textbf{Ngưỡng tin cậy:} chọn trên tập \emph{validation} giá trị cho F1
+        trung bình 4 lớp cao nhất, rồi mới áp lên tập test để tránh chọn ngưỡng
+        theo test. Ngưỡng tối ưu là \textbf{0.58}. Trên test, F1 tăng từ 0.833
+        (ngưỡng 0.35 của script cũ) lên \textbf{0.843}: precision 0.854,
+        recall 0.835. Đường F1 khá phẳng trong khoảng 0.3--0.8 (Hình~\ref{fig:f1}),
+        nên mô hình không nhạy với lựa chọn này.
+  \item \textbf{Kích thước ảnh đầu vào khi chạy video iHanoi:} thử 640 và 960 px.
+        Tăng lên 960 px \emph{không} giúp tăng số xe phát hiện được
+        (0.64 so với 0.75 xe mỗi khung).
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_f1_vs_conf.png}
+\caption{F1 theo ngưỡng tin cậy. Ngưỡng được chọn trên validation.}
+\label{fig:f1}
+\end{figure}
+
+\subsection{So sánh các phương pháp}
+Ba mô hình được so sánh trên \emph{cùng một} tập test và cùng một cách tính
+(script \texttt{02\_evaluate.py}):
+\begin{enumerate}
+  \item \textbf{COCO zero-shot:} YOLO26s gốc, không fine-tune, chỉ ánh xạ 4 lớp COCO.
+  \item \textbf{Bộ 534 ảnh:} YOLO26s fine-tune trên bộ dữ liệu cũ của nhóm.
+  \item \textbf{Roboflow (chính):} YOLO26s fine-tune trên bộ Roboflow.
+\end{enumerate}
+Kết quả ở mục~\ref{sec:evaluation}.
+
+% ============================================================
+\section{Đánh giá (Evaluation)}
+\label{sec:evaluation}
+
+\subsection{Chọn metrics}
+\begin{itemize}
+  \item \textbf{Precision, Recall, F1:} tỉ lệ dự đoán đúng, tỉ lệ xe thật được tìm thấy.
+        Với bài toán đếm xe, recall quan trọng vì bỏ sót xe làm số đếm bị thấp.
+  \item \textbf{mAP@50:} độ chính xác trung bình ở ngưỡng IoU 0.5, là thước đo chính.
+  \item \textbf{mAP@50--95:} trung bình trên các ngưỡng IoU 0.5--0.95, đo độ khớp của khung bao.
+  \item \textbf{Tốc độ suy luận:} ms/ảnh, cần đủ nhanh cho 1 khung/giây trên nhiều camera.
+  \item \textbf{Trên video iHanoi không có nhãn:} số xe phát hiện mỗi khung, tỉ lệ
+        khung không có xe nào, tỉ lệ các lớp, và kiểm tra bằng mắt.
+\end{itemize}
+
+\subsection{Đánh giá kết quả}
+\begin{table}[H]
+\centering
+\caption{Mô hình Roboflow trên tập test (302 ảnh, 2338 khung).}
+\label{tab:per-class}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Lớp} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP@50} & \textbf{mAP@50--95} \\
+\midrule
+car        & 0.947 & 0.807 & 0.938 & 0.763 \\
+motorcycle & 0.906 & 0.834 & 0.921 & 0.637 \\
+truck      & 0.936 & 0.795 & 0.871 & 0.699 \\
+bus        & 0.772 & 0.778 & 0.738 & 0.577 \\
+\midrule
+Tất cả     & 0.890 & 0.803 & \textbf{0.867} & \textbf{0.669} \\
+\bottomrule
+\end{tabular}
+\end{table}
+Báo cáo của Ultralytics lúc huấn luyện cho số hơi cao hơn trên cùng tập test
+(mAP@50 = 0.885, mAP@50--95 = 0.684) do khác cách gom ảnh khi suy luận. Bảng
+trên dùng cách tính chung cho cả ba mô hình để so sánh công bằng. Tốc độ suy
+luận trên GPU RTX 3050 khoảng 8.6 ms/ảnh (gồm tiền xử lý và hậu xử lý), tức hơn
+100 ảnh/giây.
+
+\subsection{So sánh với baseline}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_model_compare.png}
+\caption{So sánh ba mô hình trên tập test.}
+\label{fig:compare}
+\end{figure}
+\begin{itemize}
+  \item Fine-tune trên Roboflow tăng mAP@50 từ 0.668 (COCO gốc) lên
+        \textbf{0.867} (+0.20). Mức tăng lớn nhất ở xe máy: mAP@50--95 tăng
+        từ 0.177 lên 0.637.
+  \item Mô hình fine-tune trên bộ 534 ảnh (0.519) còn \emph{kém hơn} mô hình
+        COCO gốc. Fine-tune trên dữ liệu không giống ảnh mục tiêu có thể làm mô hình tệ đi.
+\end{itemize}
+
+\subsection{Phân tích hạn chế và sai số}
+\paragraph{Theo loại ảnh.} Mô hình yếu hơn rõ trên ảnh camera giao thông
+1920$\times$1080 (mAP@50 = 0.700, 221 ảnh) so với ảnh 605 px (0.892, 81 ảnh).
+Ảnh camera chính là loại giống iHanoi nhất. Nhóm cũng đã kiểm tra nghi ngờ rò rỉ
+dữ liệu: các ảnh test cùng cảnh với ảnh train \emph{không} cho điểm cao hơn
+(0.684 so với 0.923 của ảnh cảnh mới), vì phần lớn chúng là ảnh camera
+1920$\times$1080 khó hơn. Như vậy việc trùng cảnh không làm điểm bị thổi phồng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_by_image_type.png}
+\caption{Mô hình Roboflow trên tập test, tách theo loại ảnh.}
+\label{fig:by-type}
+\end{figure}
+
+\paragraph{Theo lớp.} Xe buýt yếu nhất (mAP@50 = 0.738) vì chỉ có 125 khung huấn
+luyện. Recall của các lớp ở mức 0.78--0.83, tức khoảng 1/5 số xe bị bỏ sót.
+
+\paragraph{Trên video iHanoi.} Đây là hạn chế lớn nhất
+(Bảng~\ref{tab:ihanoi}, Hình~\ref{fig:ihanoi}). Trên 356 khung lấy mẫu 1 khung/giây,
+mô hình Roboflow chỉ phát hiện trung bình \textbf{0.75 xe mỗi khung}, và
+\textbf{59\,\% số khung không phát hiện được xe nào}, dù khung hình có hàng chục
+xe máy. Mô hình COCO gốc phát hiện 10.5 xe mỗi khung, với tỉ lệ lớp (51\,\% xe máy)
+gần với thực tế hơn. Ảnh mẫu cho thấy mô hình Roboflow bỏ sót cả xe buýt lớn,
+nhìn rõ. Nguyên nhân có thể là video iHanoi mờ, độ phân giải thấp (640$\times$380,
+ghi lại màn hình luồng LIVE) và khác xa ảnh Roboflow sắc nét. Fine-tune cũng có
+thể đã làm mô hình mất khả năng tổng quát mà trọng số COCO vốn có. Vì video không
+có nhãn, các con số này đo \emph{số lượng} phát hiện chứ chưa đo độ chính xác.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả chạy trên video iHanoi \texttt{Sequence.mp4} (356 khung).}
+\label{tab:ihanoi}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Cấu hình} & \textbf{Xe / khung} & \textbf{\% khung không có xe} & \textbf{\% xe máy} \\
+\midrule
+Roboflow, ảnh 640, ngưỡng 0.58 & 0.75  & 59.0 & 19.2 \\
+Roboflow, ảnh 960, ngưỡng 0.58 & 0.64  & 61.5 & 27.9 \\
+COCO gốc, ảnh 640, ngưỡng 0.25 & 10.51 & 0.8  & 50.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_ihanoi_counts.png}\\[4pt]
+\includegraphics[width=0.95\textwidth]{fig_ihanoi_samples.jpg}
+\caption{Trên: số xe phát hiện theo thời gian. Dưới: khung mẫu, bên trái mô hình
+Roboflow, bên phải mô hình COCO gốc.}
+\label{fig:ihanoi}
+\end{figure}
+
+\paragraph{Các hạn chế khác.}
+\begin{itemize}
+  \item Chỉ có một lần huấn luyện, chưa đo độ dao động giữa các lần chạy.
+  \item Chưa có số đếm tay trên video iHanoi nên chưa tính được sai số đếm xe.
+  \item Tập test được chia theo ảnh chứ không theo camera, nên chưa đo được khả
+        năng tổng quát sang camera hoàn toàn mới.
+\end{itemize}
+
+% ============================================================
+\section{Kết luận và trình bày (Conclusion)}
+\label{sec:conclusion}
+
+\subsection{Trả lời câu hỏi nghiên cứu}
+\textbf{Chưa đủ.} Mô hình YOLO26s fine-tune trên Roboflow đạt kết quả tốt trên
+dữ liệu cùng nguồn (mAP@50 = 0.867, hơn baseline COCO 0.20 điểm) và đủ nhanh cho
+thời gian thực. Tuy nhiên, mô hình gần như không phát hiện được xe trên video
+iHanoi mờ. Muốn dùng được trên iHanoi, nhóm cần dữ liệu có nhãn giống camera iHanoi.
+
+\subsection{Insight từ dữ liệu}
+\begin{enumerate}
+  \item Điểm cao trên tập test không đảm bảo chạy tốt trên camera thật. Cần
+        luôn kiểm tra trên dữ liệu mục tiêu.
+  \item Xe máy chiếm hơn một nửa số xe và có kích thước nhỏ nhất, nên quyết định
+        độ chính xác đếm xe ở Việt Nam.
+  \item Ảnh camera giao thông cố định khó hơn ảnh chụp gần, đúng loại ảnh mà dự án cần.
+  \item Chọn dữ liệu quan trọng hơn chọn mô hình: cùng YOLO26s, đổi dữ liệu từ bộ
+        534 ảnh sang Roboflow làm mAP@50 tăng từ 0.519 lên 0.867.
+\end{enumerate}
+
+\subsection{Đề xuất ứng dụng thực tế}
+\begin{itemize}
+  \item Đếm xe theo loại tại các nút giao có camera iHanoi, theo giờ trong ngày,
+        để phát hiện giờ cao điểm và mức ùn tắc.
+  \item Trước mắt có thể dùng mô hình COCO gốc cho video iHanoi, vì nó phát hiện
+        được xe trên video mờ, trong lúc chuẩn bị dữ liệu iHanoi có nhãn.
+  \item Bước tiếp theo: gán nhãn 200--300 khung iHanoi (có thể dùng mô hình COCO
+        gán nhãn sơ bộ rồi sửa tay), fine-tune lại, và đếm tay vài đoạn video để
+        đo sai số đếm.
+\end{itemize}
+
+\subsection{Sản phẩm cuối cùng}
+\begin{itemize}
+  \item Mô hình \texttt{runs/vehicle\_v1\_yolo26s/weights/best.pt}.
+  \item Script phát hiện, theo dõi và đếm xe trên video: \texttt{video\_realtime/run\_video.py}.
+  \item Các script tái lập toàn bộ phân tích trong báo cáo: \texttt{ds\_project/01}--\texttt{04}.
+        Kết quả và biểu đồ nằm ở \texttt{ds\_project/outputs/}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{roboflow} label-tfnxz. \emph{vietnam-vehicle-detection}, phiên bản 1.
+  Roboflow Universe, giấy phép CC BY 4.0. Truy cập 30/09/2026.
+  \url{https://universe.roboflow.com/label-tfnxz/vietnam-vehicle-detection-f4g7z}
+\bibitem{ultralytics} Ultralytics. \emph{Ultralytics YOLO}.
+  \url{https://github.com/ultralytics/ultralytics}
+\end{thebibliography}
+
+\end{document}

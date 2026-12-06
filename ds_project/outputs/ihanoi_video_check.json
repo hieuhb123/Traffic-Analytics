@@ -1,0 +1,47 @@
+{
+  "video": "Sequence.mp4",
+  "resolution": "640x380",
+  "video_fps": 24.0,
+  "duration_sec": 355.5,
+  "frames_sampled": 356,
+  "conf": 0.581,
+  "coco_640": {
+    "mean_vehicles_per_frame": 10.51,
+    "median_vehicles_per_frame": 11.0,
+    "frames_with_zero_detections_pct": 0.8,
+    "class_share_pct": {
+      "car": 32.9,
+      "motorcycle": 50.8,
+      "truck": 5.5,
+      "bus": 10.8
+    }
+  },
+  "roboflow_640": {
+    "mean_vehicles_per_frame": 0.75,
+    "median_vehicles_per_frame": 0.0,
+    "frames_with_zero_detections_pct": 59.0,
+    "class_share_pct": {
+      "car": 79.3,
+      "motorcycle": 19.2,
+      "truck": 0.0,
+      "bus": 1.5
+    }
+  },
+  "roboflow_960": {
+    "mean_vehicles_per_frame": 0.64,
+    "median_vehicles_per_frame": 0.0,
+    "frames_with_zero_detections_pct": 61.5,
+    "class_share_pct": {
+      "car": 71.6,
+      "motorcycle": 27.9,
+      "truck": 0.0,
+      "bus": 0.4
+    }
+  },
+  "train_class_share_pct": {
+    "car": 43.0,
+    "motorcycle": 52.5,
+    "truck": 3.5,
+    "bus": 1.1
+  }
+}
