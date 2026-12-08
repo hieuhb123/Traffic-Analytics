@@ -1,0 +1,746 @@
+[
+  {
+    "source": "Cars Detection/test/images/00dea1edf14f09ab_jpg.rf.3f17c8790a68659d03b1939a59ccda80.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/00dea1edf14f09ab_jpg.rf.KJ730oDTFPdXdJxvSLnX.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/2c21c734126f9f69_jpg.rf.5b6a30b89f06d6dbe401038cb7caf396.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/2c21c734126f9f69_jpg.rf.9G8Ajct2ynuOcQoTES9z.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/861be2a154763b07_jpg.rf.6a7c5056da0a16a78233ed4c49deee25.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/861be2a154763b07_jpg.rf.nvXuwhf3jtMFPo9ZSdaA.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/9876c285fe7bc3a0_jpg.rf.7aa68726bc91a7c26d99c23dd79cc833.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/9876c285fe7bc3a0_jpg.rf.iBBVQWEpeWVbehE5MJ6Q.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/9d2d424099458956_jpg.rf.9cc91fddce7c7441e0f085d139b62aac.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/9d2d424099458956_jpg.rf.vihT0YRoLD0QuODDlBz7.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/a7674f15d9b1f35f_jpg.rf.7bbd38887231affc55a0083cfd2f422e.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/a7674f15d9b1f35f_jpg.rf.pL09u0Oz8DRvTB3AnBXT.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/b52533fcc735c023_jpg.rf.74a2f1bbd4d5714181e21e7ef1296b1b.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/b52533fcc735c023_jpg.rf.YRJXvJEWcsvHdbezWTT5.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/b7cc71d4f2108d9c_jpg.rf.7c0e6624c115812a7ae5a2cabfd915b8.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/b7cc71d4f2108d9c_jpg.rf.k85zClsDgxtxBGb6PUbH.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/c094d0187caf81e3_jpg.rf.0d7e3eb391b1d43b1bdcceea7e1a6ce5.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/test/images/c094d0187caf81e3_jpg.rf.75K3um7PpnqbqxUwbVSN.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/00e0422e47cdbeb7_jpg.rf.a8b6f2ef17a14eb8b9228d26366a124d.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/00e0422e47cdbeb7_jpg.rf.yHmAn1jB2oy8XzzQPBzc.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/00e2d9121adc0c20_jpg.rf.50fa25618ccc9f0ebf59f2ffe64cf298.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/00e2d9121adc0c20_jpg.rf.rPP5CqB9mOv9wnRTTKR3.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0158307c4ad94b38_jpg.rf.6VgRLvEWkhSwfdBdY9Fi.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0158307c4ad94b38_jpg.rf.7c3ac0278eaf3a1773359994c4679aca.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/040d25a99e7b675b_jpg.rf.e1b3ced8dbbc7905d4fe5ac30622a419.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/040d25a99e7b675b_jpg.rf.UIHiGJcPfPY36egSAJft.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/07dfa70d0dfdf4e8_jpg.rf.3c08eaa4c5daa64b0072666a5e1cb090.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/07dfa70d0dfdf4e8_jpg.rf.XuHXFyNdWJ2thHIlo1Z2.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/089cc41a901b2653_jpg.rf.6743a24c01af44063b9c1968d6402f52.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/089cc41a901b2653_jpg.rf.d86qKnK017K3pSWOEpdb.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/08ebb1106c5f4799_jpg.rf.7ce43293a263c07c84a9c894f5caba87.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/08ebb1106c5f4799_jpg.rf.NhEpevpClnnaJ1dYEL76.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0b35c604f8a87bd0_jpg.rf.0771220380bd5aa3d252ce58471bf2c7.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0b35c604f8a87bd0_jpg.rf.KMe69WjuxHI5xqZLXJfu.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0c5138e15c71f741_jpg.rf.f1dddbc942fd2fa7fac0faefabf3486d.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0c5138e15c71f741_jpg.rf.KTxRFMsDGLvRWwg9Em64.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0dddb5e2bc416a16_jpg.rf.5251d5e30ac2b063ecc31284d512c8c1.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0dddb5e2bc416a16_jpg.rf.LJYWxsjsJb3FcduYHowG.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0ebb654be1697247_jpg.rf.4PgyE4UaSZWY46uuYR6d.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/0ebb654be1697247_jpg.rf.abbc5823dfcfda731702c580ed4a18b1.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/1b9c5720266a6140_jpg.rf.a8186fcc7a9506f790202a5fa166c23c.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/1b9c5720266a6140_jpg.rf.Z5naVkKrgkjWf9dGUBX8.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/1dbc8d811c800ef7_jpg.rf.0fe7faaa475da74452fb74b9883f7088.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/1dbc8d811c800ef7_jpg.rf.5X5S6sH5woR5ul2ERKfy.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/1fc8576317033787_jpg.rf.8929803280ce2a54ce1c6b40e0e9098b.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/1fc8576317033787_jpg.rf.KKBtuw70uV5JaoSPC06n.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/20c199ea745dd0de_jpg.rf.d53165d0bd1f118877b90c1eb2a11e79.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/20c199ea745dd0de_jpg.rf.tzuHsGv2CfCWjjFgGpZ3.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/230823605bf60c37_jpg.rf.d4caabb0edfc6a41a72b1c590b868f47.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/230823605bf60c37_jpg.rf.w5PtSkESUfxwB6p4RVUy.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/26a70b16b74ea019_jpg.rf.b45c2e3d28ca44690d56eefca282f2c6.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/26a70b16b74ea019_jpg.rf.hsyD9T3gu9y6PaMKka9Y.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/32d513726785e781_jpg.rf.7e615f89e7fbd8cd1f0c4e31e9b2f2bb.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/32d513726785e781_jpg.rf.SGxqTtxLpEZcq3uzXKC7.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/3848f783b1a99a6e_jpg.rf.2ODZLncHRpq6yPrwewzq.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/3848f783b1a99a6e_jpg.rf.9593d9c8f6e377bd928576928803a31e.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/3a0139f984e673b9_jpg.rf.0d55747152a4fa9ac17bcd1ff8b6fbfd.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/3a0139f984e673b9_jpg.rf.eSytVt0OyhsbSSIXIWH2.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/4e1842c6c439df43_jpg.rf.2qUt4zoudWTO78P4Miuy.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/4e1842c6c439df43_jpg.rf.73254c6ab3ff3fb84647a62dcbfa21d3.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/52ecf401e54ac404_jpg.rf.44jBfZ4gSZdkxALgaVhF.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/52ecf401e54ac404_jpg.rf.c7ab17609617dfb0ff85fa6712e5f2fd.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/547919acfed4d238_jpg.rf.60vmXL5gkwMtj9mBeaWv.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/547919acfed4d238_jpg.rf.b54846dcc2213d01fe36dbcb81fefb79.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/547c1b1416d7b64d_jpg.rf.bc4e7a779ac5ccc58c74ce55a1218322.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/547c1b1416d7b64d_jpg.rf.N4nx2lSKxtzgVEUZJ00z.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/5b0f57b9bad38bc2_jpg.rf.7a9fc6b8d1b6dab10d7244fb653a0fde.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/5b0f57b9bad38bc2_jpg.rf.8ZoyARKuT9zOBVtbhPp1.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/5be78746b65e3113_jpg.rf.6d817c43a127fcbf8f611210df687b8b.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/5be78746b65e3113_jpg.rf.qc3I9muAlksMLfOvnhYA.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/5e61a07f1d23ec8d_jpg.rf.4aa34423e3852c263687db24ff5037ad.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/5e61a07f1d23ec8d_jpg.rf.PbjJNxe2uLsi1apYLyZo.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/63ee0ce9f69bf8e5_jpg.rf.b25ea9d2a6814412b2f0210a10eeb735.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/63ee0ce9f69bf8e5_jpg.rf.PnRjGBSWtdTYaYCq1Q6z.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/66f8fb08aec69f56_jpg.rf.404a4d9dd556b274ac93b3cb059e3d37.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/66f8fb08aec69f56_jpg.rf.NaMpZi6Ifg9qU1fiZH6d.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/6704ff10a79cf50f_jpg.rf.03b95bd8ac711d2eba2e5edaf09318b4.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/6704ff10a79cf50f_jpg.rf.HUVMdcaBm0CIvQtZz6YX.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/68caac3407b2275f_jpg.rf.56e5bb756dc420e55757ca4d5f816037.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/68caac3407b2275f_jpg.rf.FOPSy0WcdccWVGI3FSvO.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/6f6469b661188809_jpg.rf.aHKEwgPjl3iipK6BDAZ8.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/6f6469b661188809_jpg.rf.c5f9e3f7559d6aea7840adf1fe55e060.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/73eecdcf3e8b2d0a_jpg.rf.59855509e4ca058cc6355ef60e3cb761.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/73eecdcf3e8b2d0a_jpg.rf.ev74INR9KOYZVZH8Qj61.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/7693ecc1e8107ba8_jpg.rf.11StsEPjRmQfUeqacthC.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/7693ecc1e8107ba8_jpg.rf.717d3f9c52d69eb16f820555a21615ac.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/7bb1cf09506080dd_jpg.rf.8c33a77b541e58095b26500da8fc9e62.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/7bb1cf09506080dd_jpg.rf.DULBipxtFei5J536SXQq.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/87b33e9edd7ccafe_jpg.rf.2e085addf284beae7fa24757a37b9d06.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/87b33e9edd7ccafe_jpg.rf.iCVFu1WzOEuQp2rYceDH.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/8d7a89e438cd9f89_jpg.rf.4efd99c670fac48cc14e38abdfafcc38.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/8d7a89e438cd9f89_jpg.rf.XEHORqWAY08fRHbnJx8h.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/9eb47e708593623d_jpg.rf.7ba16a896b2c30c17fe8b08bea8b80b5.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/9eb47e708593623d_jpg.rf.mK7IKhwTFHAjapX34l6I.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/a238a0fee56f0d0c_jpg.rf.6cb17e15fc28f87e49d11244fffdd2cf.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/a238a0fee56f0d0c_jpg.rf.yt66zJ1kmNs2RRth4nyn.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/a951528227f53582_jpg.rf.6369c8ab35e842d116314fd61b5d1503.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/a951528227f53582_jpg.rf.EpXAOZAT1BLclrz3BrOd.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/aeb050c3f8cd4cd0_jpg.rf.729afccbdfbcef0b8ef050e00ee65ae9.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/aeb050c3f8cd4cd0_jpg.rf.RffYhefymbdhcKJS1qRq.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/c238ce6250dcd9d7_jpg.rf.b8b136041ac7d275070491373e31a253.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/c238ce6250dcd9d7_jpg.rf.MjSQ1CjyBoVLyEJrDKAw.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/ccda9fe055e7fb14_jpg.rf.5b2176e6c3903733bbfb53655f0966b0.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/ccda9fe055e7fb14_jpg.rf.qpuvhah7Z8cihR1hXZXD.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/cf8379de677b7911_jpg.rf.52ee6a4a07ef40aa726fc7664ddc48a6.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/cf8379de677b7911_jpg.rf.xaQzmM0IUk0w6kyL6OTK.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d0fa518d2d1f9de2_jpg.rf.87adfff15466b9b2859bdf9b87fdd003.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d0fa518d2d1f9de2_jpg.rf.s4BvuNg1aeFu3G7MTcEk.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d24ca593fdb348fc_jpg.rf.3d2d0b417e859b078d0a34b23267e7b7.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d24ca593fdb348fc_jpg.rf.WBJZJRTH5grK2LVifWBP.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d5a95b86f4ce76c1_jpg.rf.0fccda34c2ac653732e273966e2ea941.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d5a95b86f4ce76c1_jpg.rf.Nd1bUc0qpMgf5Fcm4U1t.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d5eee03017071328_jpg.rf.49C1MwmsirEBWNkycgWk.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d5eee03017071328_jpg.rf.519ddac135ec9b028391b060be3950df.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d77b53c86cdbdadf_jpg.rf.fe6325eb21e29e7f6effcf144c95d1f5.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d77b53c86cdbdadf_jpg.rf.OszD9zTOKsG6LblqcDbU.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d7fba63298a3e34e_jpg.rf.91b692d3646195dd6a70703664dc2fbd.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/d7fba63298a3e34e_jpg.rf.TO64I6RrM94nz9RbkeHW.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/da386cf96761ef58_jpg.rf.3fe7704d2d3bb730cf1d6f20a00bb394.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/da386cf96761ef58_jpg.rf.R27NNWvN3ZYHN4n3DiH4.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/e0911bf7f6fa1c50_jpg.rf.bd80218310032b8781fd4753c1073ce8.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/e0911bf7f6fa1c50_jpg.rf.YYIhMdsas9UzI44NSK2B.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/e7e8dc4cf52ecc62_jpg.rf.cb6599104a4e9db3fce1358e14ad9efc.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/e7e8dc4cf52ecc62_jpg.rf.VCNFFHYbgsYI62YaXji3.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/ebdb1c5cf58b8a86_jpg.rf.EfI0z3s3CbeZhsXHZGPU.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/ebdb1c5cf58b8a86_jpg.rf.fabdd2d8f43118743895eef45f4c4bc9.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/ee31b3fa576d6ee9_jpg.rf.3bad93d246d9f908e5dce1d440bc9b2a.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/ee31b3fa576d6ee9_jpg.rf.4TMmlE0UIg4Y7cGeXa7W.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/eeaaa970c01c0f77_jpg.rf.ac8f32cc012ee3f8ceaa1581b4652c8f.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/eeaaa970c01c0f77_jpg.rf.vlQz39le8IF31RdAXS1k.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/f46ff82400cf2c40_jpg.rf.bba96b761d22387c039487f9924d5130.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/f46ff82400cf2c40_jpg.rf.j2E6d7FUZl7RpqwdgZFI.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/fa4373131d980682_jpg.rf.fb4066e24ca14b29bcee16051cec2834.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/fa4373131d980682_jpg.rf.pB00042vjOPJWhwBgUvq.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/fd30ab5d0338b876_jpg.rf.5d116d87389b8bec0030033c36f92a18.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/train/images/fd30ab5d0338b876_jpg.rf.VRm3YzkXCYnr6egbKnaZ.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/0053860714da4340_jpg.rf.08dfd541dc4fba8e821160c5989f18d7.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/0053860714da4340_jpg.rf.W5imfEtsa9yRvs4xbBiq.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/041172adfae5695a_jpg.rf.1fbb787bac32648e8bf6dad3d0fe4157.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/041172adfae5695a_jpg.rf.QOUwpAdhK2BU2e1VvIRc.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/080a59534ba7d557_jpg.rf.7d43b48f7b72a761a19b21e6c3367403.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/080a59534ba7d557_jpg.rf.Ir2vdIUGO39gG21EuUcQ.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/13b1404f87507b51_jpg.rf.4bf682cfa4c84cff502d30594ce7f6fa.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/13b1404f87507b51_jpg.rf.Bb3wjg8dxJODh9w7ha5p.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/1f133e6ee29e99d0_jpg.rf.c3edd22ab67ab12d42c66fc9e14c0a1f.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/1f133e6ee29e99d0_jpg.rf.LSDdfZGLMPOupotMQr2C.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/2b06ed2955aa861d_jpg.rf.79b1cc8ca28f1097bfd95e086021e7e0.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/2b06ed2955aa861d_jpg.rf.MfBcPAS4Elz1QyZUsQmx.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/30de441d49bbeedd_jpg.rf.935b9b0506fda047ef745d1e15803eb5.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/30de441d49bbeedd_jpg.rf.xFHvT6eC2CujBe0FucIe.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/31b1c599fd0f2280_jpg.rf.520f8f5e622e094061858d4a203d0298.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/31b1c599fd0f2280_jpg.rf.9FbyuGPg6vbindnsI6Wz.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/41cb68a802f49e98_jpg.rf.7bc31337321906ea304a074b7ce5c62a.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/41cb68a802f49e98_jpg.rf.NM5om6Wlgqe7clhbnY9F.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/463a6c0582a8ef59_jpg.rf.36848963922cfa6dc4513bee9046bef2.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/463a6c0582a8ef59_jpg.rf.kkcQwje8JKyidyW02lns.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/4818e6162e7f47e0_jpg.rf.4502b1814e0a6d9540380aaf66d6dfaa.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/4818e6162e7f47e0_jpg.rf.g0HhMdE3HYKZRSMY03hc.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/4b10429375323247_jpg.rf.2106bb238ada77e354ff4861a532f33d.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/4b10429375323247_jpg.rf.P1mk9bEQhUPrPwIkNOH9.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/565e7dc789a437be_jpg.rf.eb810c22ca20085f21e256e714589145.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/565e7dc789a437be_jpg.rf.EbVD4t4mQFUeebiNfgHi.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/6748012dbea5b042_jpg.rf.52b4ea616d993ee16455c5633832fa8f.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/6748012dbea5b042_jpg.rf.rVqpItCspR7fXGMZNL3U.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/7268f458dc755b0c_jpg.rf.8d1c275a0c1a54c6ac1857da0a94a932.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/7268f458dc755b0c_jpg.rf.mxTH7obMjkZk3srVctve.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/741f24cb0476ebec_jpg.rf.1493c1d785991bad4e460e154530d756.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/741f24cb0476ebec_jpg.rf.9GqGLjIYDZRO3zCzERq3.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/75738d3d8b999eb0_jpg.rf.4KVdv0RzVOCB9Bu6Z31K.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/75738d3d8b999eb0_jpg.rf.bdba42b9707a6005668470bb4194730b.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/8426440240c36e50_jpg.rf.ce6bb9695f47752fe371817ce50fcac4.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/8426440240c36e50_jpg.rf.DTljEZ5YN68SKKRpDN91.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/91173b5d90e594b4_jpg.rf.f19443437a99f20cd070b9f06195ef9e.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/91173b5d90e594b4_jpg.rf.NaJmTaK8TLqlnRRBaWBl.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/ac03aa25bc294ae9_jpg.rf.0f773287b32588769a58393dd72900fb.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/ac03aa25bc294ae9_jpg.rf.yhDIMFwNrWa52ylx6Z2I.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/be613907a0a28d0a_jpg.rf.36ef2c64ce15b8493c719b28b592b114.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/be613907a0a28d0a_jpg.rf.ZdCMQrygPhXUH6NPwbgD.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/c5ba7ff344079f18_jpg.rf.6CeRXFK8HTHyUWAGZZZz.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/c5ba7ff344079f18_jpg.rf.d0aef9c630ab5f2e4cd84e979942ac14.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/cd06bf3b8dc15646_jpg.rf.46dc6fe2bc450d02309bc0aadfe0aa85.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/cd06bf3b8dc15646_jpg.rf.br8CqYlyL8ghqiwZSWQA.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/e6fc8c3669e7c657_jpg.rf.0cc9fcb5fe2ef6bca58a2e51b0ab205b.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/e6fc8c3669e7c657_jpg.rf.nJvS0vFjNd1EkX64Kp4q.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/fe64277a355adbc1_jpg.rf.9Xsenxwfua0mv9BbVflQ.jpg",
+    "reason": "excluded_class:Ambulance"
+  },
+  {
+    "source": "Cars Detection/valid/images/fe64277a355adbc1_jpg.rf.fabff45c8703e6fb44aeca38ef50ea26.jpg",
+    "reason": "excluded_class:Ambulance"
+  }
+]
