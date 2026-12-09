@@ -92,7 +92,9 @@ và \textbf{mAP@50--95 = 0.669}. Kết quả này cao hơn mô hình COCO gốc 
 fine-tune (0.668) và mô hình fine-tune trên bộ dữ liệu cũ 534 ảnh (0.519).
 Tuy nhiên, khi chạy trên video iHanoi, mô hình chỉ phát hiện trung bình
 \textbf{0.75 xe mỗi khung}, trong khi mô hình COCO gốc phát hiện 10.5 xe mỗi
-khung. Kết luận chính là điểm cao trên tập test chưa đủ để dùng cho camera
+khung. Đánh giá chéo với bộ 534 ảnh cho kết quả cùng chiều: trên ảnh chụp cận
+cảnh của bộ này, mô hình Roboflow chỉ đạt mAP@50 = 0.150, còn COCO gốc đạt 0.772.
+Kết luận chính là điểm cao trên tập test chưa đủ để dùng cho camera
 iHanoi; nhóm cần dữ liệu có nhãn gần với camera iHanoi hơn.
 
 % ============================================================
@@ -156,6 +158,12 @@ Output & Danh sách xe trong ảnh: khung bao $(x_1, y_1, x_2, y_2)$, loại xe
         Video kiểm tra trong báo cáo này là \texttt{Sequence.mp4}: 356 giây,
         640$\times$380, 24 khung/giây, nút giao dưới đường sắt trên cao.
         \todo{xác nhận tên camera và thời điểm ghi}
+  \item \textbf{Bộ 534 ảnh} (thư mục \texttt{data\_1/}): lấy từ bộ Kaggle
+        \emph{Cars Detection}~\cite{kaggle534} (1254 ảnh, giấy phép Apache 2.0).
+        Pipeline chuẩn bị của nhóm bỏ 186 ảnh có lớp Ambulance, bỏ 534 ảnh trùng
+        điểm ảnh (bản augmentation của cùng một ảnh gốc), đổi cỡ về
+        640$\times$480 có letterbox, rồi chia 374/107/53 ảnh (70/20/10\,\%).
+        Bộ này chỉ dùng làm baseline và để đánh giá chéo (mục~\ref{sec:cross}).
 \end{itemize}
 
 \subsection{Thu thập dữ liệu phù hợp}
@@ -354,6 +362,52 @@ kiểu độ phân giải: 1920$\times$1080 (1476 ảnh), 605$\times$806 (435 �
         cùng một camera, phù hợp với phát hiện ở mục chất lượng dữ liệu.
 \end{enumerate}
 
+\subsection{So sánh với bộ 534 ảnh}
+\label{sec:eda-534}
+Script \texttt{05\_data1\_analysis.py} chạy cùng các bước kiểm tra chất lượng và
+cùng các đặc trưng như trên cho bộ 534 ảnh.
+
+\paragraph{Chất lượng.} Không có file nhãn thiếu hay rỗng, không có dòng nhãn lỗi
+hoặc tọa độ ngoài $[0,1]$, không có ảnh trùng y hệt. Cả 534 ảnh đều có viền
+letterbox (ảnh gốc vuông 416$\times$416 đặt trong khung 640$\times$480), nên
+diện tích khung được tính lại theo phần ảnh thật. Khi tìm ảnh gần trùng, average-hash
+8$\times$8 như ở bộ Roboflow báo 74 cặp, nhưng xem bằng mắt thì đều là ảnh khác
+nhau: hash bị viền xám và bố cục ``trời sáng trên, đường tối dưới'' chi phối.
+Dùng perceptual hash trên phần ảnh thật, cặp gần nhất cách nhau 14 bit (ngưỡng
+trùng 10) và cũng là hai ảnh khác nhau. Như vậy bộ này không có rò rỉ giữa
+train/val/test. Chỉ có 5 khung quá nhỏ và 10 khung ô tô có tỉ lệ cạnh bất thường.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_data1_vs_roboflow.png}\\[4pt]
+\includegraphics[width=0.9\textwidth]{fig_data1_samples.jpg}
+\caption{Trên: so sánh bộ Roboflow và bộ 534 ảnh. Dưới: 8 ảnh test của bộ 534 ảnh
+  kèm nhãn.}
+\label{fig:data1}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Hai bộ dữ liệu khác nhau ở gần như mọi đặc trưng.}
+\label{tab:data1-compare}
+\begin{tabular}{@{}l>{\raggedleft\arraybackslash}p{4cm}>{\raggedleft\arraybackslash}p{4cm}@{}}
+\toprule
+ & \textbf{Roboflow} & \textbf{Bộ 534 ảnh} \\
+\midrule
+Số ảnh / số khung                    & 2012 / 15\,659 & 534 / 1068 \\
+Số xe mỗi ảnh (trung vị / trung bình) & 8 / 7.8       & 1 / 2.0 \\
+Tỉ lệ xe máy trong số khung          & 52.6\,\%      & 13.1\,\% \\
+Diện tích khung trung vị (\% ảnh)    & 0.53\,\%      & 7.6\,\% \\
+Kiểu ảnh                             & camera cố định, đường phố VN & ảnh chụp cận cảnh, chủ yếu nước ngoài \\
+\bottomrule
+\end{tabular}
+\end{table}
+Bộ 534 ảnh gồm ảnh chụp một vài chiếc xe ở cự ly gần (56\,\% số ảnh chỉ có một xe),
+xe máy hiếm, các lớp gần cân bằng. Khung bao to hơn khoảng 14 lần so với bộ Roboflow,
+và vị trí dọc không còn liên quan đến kích thước (Spearman 0.10, so với hiệu ứng
+phối cảnh rõ ở bộ Roboflow). Đây là hai miền dữ liệu khác nhau, và cả hai đều
+khác video iHanoi.
+
 % ============================================================
 \section{Phân tích và xây dựng mô hình (Modeling)}
 \label{sec:modeling}
@@ -478,6 +532,53 @@ luận trên GPU RTX 3050 khoảng 8.6 ms/ảnh (gồm tiền xử lý và hậu
         COCO gốc. Fine-tune trên dữ liệu không giống ảnh mục tiêu có thể làm mô hình tệ đi.
 \end{itemize}
 
+\subsection{Đánh giá chéo hai bộ dữ liệu}
+\label{sec:cross}
+Để biết mỗi mô hình tổng quát hóa ra sao, nhóm chạy cả ba mô hình trên tập test
+của bộ 534 ảnh (53 ảnh, 97 khung), cùng cách tính như trên
+(\texttt{05\_data1\_analysis.py}). Chỉ dùng tập test vì tập val của bộ 534 ảnh
+đã được dùng khi huấn luyện mô hình ``Bộ 534 ảnh''.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_cross_dataset.png}
+\caption{mAP@50 của ba mô hình trên tập test của hai bộ dữ liệu.}
+\label{fig:cross}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Ma trận đánh giá chéo (mAP@50 / mAP@50--95).}
+\label{tab:cross}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Test Roboflow} & \textbf{Test bộ 534 ảnh} \\
+\midrule
+COCO zero-shot   & 0.668 / 0.435 & \textbf{0.772} / \textbf{0.592} \\
+Bộ 534 ảnh       & 0.519 / 0.324 & 0.569 / 0.353 \\
+Roboflow (chính) & \textbf{0.867} / \textbf{0.669} & 0.150 / 0.092 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item \textbf{Mô hình Roboflow sụp đổ ngoài miền dữ liệu của nó:} mAP@50 giảm
+        từ 0.867 xuống 0.150. Xem trực tiếp dự đoán thì đây không phải lỗi ánh xạ
+        lớp: mô hình bỏ sót xe chiếm gần cả khung hình (xe buýt cận cảnh bị bỏ qua)
+        và nhận nhầm xe máy cận cảnh thành ô tô. Ở mức ngưỡng 0.25 nó chỉ đưa ra
+        45 khung cho 97 xe thật. Mô hình đã học ``xe là vật nhỏ trên đường phố nhìn
+        từ trên cao'' và quên kiểu ảnh mà COCO có.
+  \item \textbf{Fine-tune trên 374 ảnh cũng làm hỏng mô hình ngay trên miền của nó:}
+        mô hình ``Bộ 534 ảnh'' đạt 0.569 trên chính tập test của bộ đó, thấp hơn
+        COCO gốc (0.772). Lớp xe tải giảm mạnh nhất (mAP@50 = 0.20). Với vài trăm ảnh,
+        fine-tune toàn bộ mô hình làm mất kiến thức tiền huấn luyện nhiều hơn là học thêm.
+  \item \textbf{COCO gốc ổn định nhất trên cả hai miền} (0.668 và 0.772), cùng kết
+        luận với video iHanoi. Ảnh của bộ 534 ảnh giống ảnh COCO (ảnh chụp đời
+        thường, xe to, ở giữa ảnh), nên COCO gốc làm tốt nhất ở đó.
+  \item Tập test bộ 534 ảnh nhỏ (97 khung, 12--13 khung cho mỗi lớp xe máy, xe tải,
+        xe buýt), nên số theo từng lớp dao động lớn. Kết luận dựa trên khoảng cách
+        lớn giữa các mô hình, không dựa trên chênh lệch nhỏ.
+\end{itemize}
+
 \subsection{Phân tích hạn chế và sai số}
 \paragraph{Theo loại ảnh.} Mô hình yếu hơn rõ trên ảnh camera giao thông
 1920$\times$1080 (mAP@50 = 0.700, 221 ảnh) so với ảnh 605 px (0.892, 81 ảnh).
@@ -558,6 +659,10 @@ iHanoi mờ. Muốn dùng được trên iHanoi, nhóm cần dữ liệu có nh�
   \item Ảnh camera giao thông cố định khó hơn ảnh chụp gần, đúng loại ảnh mà dự án cần.
   \item Chọn dữ liệu quan trọng hơn chọn mô hình: cùng YOLO26s, đổi dữ liệu từ bộ
         534 ảnh sang Roboflow làm mAP@50 tăng từ 0.519 lên 0.867.
+  \item Fine-tune làm mô hình chuyên hóa vào miền của dữ liệu huấn luyện và mất
+        khả năng ngoài miền: mô hình Roboflow đạt 0.867 trên Roboflow nhưng chỉ
+        0.150 trên bộ 534 ảnh. Khi fine-tune cho iHanoi nên trộn thêm dữ liệu đa dạng
+        hoặc đóng băng một phần backbone để giữ kiến thức COCO.
 \end{enumerate}
 
 \subsection{Đề xuất ứng dụng thực tế}
@@ -575,7 +680,7 @@ iHanoi mờ. Muốn dùng được trên iHanoi, nhóm cần dữ liệu có nh�
 \begin{itemize}
   \item Mô hình \texttt{runs/vehicle\_v1\_yolo26s/weights/best.pt}.
   \item Script phát hiện, theo dõi và đếm xe trên video: \texttt{video\_realtime/run\_video.py}.
-  \item Các script tái lập toàn bộ phân tích trong báo cáo: \texttt{ds\_project/01}--\texttt{04}.
+  \item Các script tái lập toàn bộ phân tích trong báo cáo: \texttt{ds\_project/01}--\texttt{05}.
         Kết quả và biểu đồ nằm ở \texttt{ds\_project/outputs/}.
 \end{itemize}
 
@@ -583,6 +688,9 @@ iHanoi mờ. Muốn dùng được trên iHanoi, nhóm cần dữ liệu có nh�
 \bibitem{roboflow} label-tfnxz. \emph{vietnam-vehicle-detection}, phiên bản 1.
   Roboflow Universe, giấy phép CC BY 4.0. Truy cập 30/09/2026.
   \url{https://universe.roboflow.com/label-tfnxz/vietnam-vehicle-detection-f4g7z}
+\bibitem{kaggle534} A. Wagih. \emph{Cars Detection}, phiên bản 1. Kaggle,
+  giấy phép Apache 2.0. Tải ngày 27/10/2026.
+  \url{https://www.kaggle.com/datasets/abdallahwagih/cars-detection}
 \bibitem{ultralytics} Ultralytics. \emph{Ultralytics YOLO}.
   \url{https://github.com/ultralytics/ultralytics}
 \end{thebibliography}
