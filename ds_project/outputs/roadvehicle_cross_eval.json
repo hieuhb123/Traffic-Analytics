@@ -1,0 +1,202 @@
+{
+  "vehicle_v1 (VN) | VN test": {
+    "P": 0.8691,
+    "R": 0.8536,
+    "mAP50": 0.8854,
+    "mAP5095": 0.6836,
+    "per_class_mAP5095": {
+      "car": 0.7695,
+      "motorcycle": 0.6416,
+      "truck": 0.7142,
+      "bus": 0.609
+    },
+    "per_class_AP50": {
+      "car": 0.9448,
+      "motorcycle": 0.9304,
+      "truck": 0.8888,
+      "bus": 0.7777
+    }
+  },
+  "vehicle_v1 (VN) | BD valid": {
+    "P": 0.4709,
+    "R": 0.219,
+    "mAP50": 0.2164,
+    "mAP5095": 0.1012,
+    "per_class_mAP5095": {
+      "car": 0.2632,
+      "motorcycle": 0.0916,
+      "truck": 0.0165,
+      "bus": 0.0334
+    },
+    "per_class_AP50": {
+      "car": 0.4884,
+      "motorcycle": 0.289,
+      "truck": 0.0284,
+      "bus": 0.0598
+    }
+  },
+  "roadvehicle (BD) | VN test": {
+    "P": 0.6277,
+    "R": 0.6271,
+    "mAP50": 0.6371,
+    "mAP5095": 0.4261,
+    "per_class_mAP5095": {
+      "car": 0.5676,
+      "motorcycle": 0.3733,
+      "truck": 0.3559,
+      "bus": 0.4074
+    },
+    "per_class_AP50": {
+      "car": 0.8254,
+      "motorcycle": 0.6835,
+      "truck": 0.498,
+      "bus": 0.5415
+    }
+  },
+  "roadvehicle (BD) | BD valid": {
+    "P": 0.7458,
+    "R": 0.5935,
+    "mAP50": 0.6701,
+    "mAP5095": 0.4056,
+    "per_class_mAP5095": {
+      "car": 0.594,
+      "motorcycle": 0.194,
+      "truck": 0.348,
+      "bus": 0.4863
+    },
+    "per_class_AP50": {
+      "car": 0.8653,
+      "motorcycle": 0.5443,
+      "truck": 0.5429,
+      "bus": 0.7278
+    }
+  },
+  "coco yolo26s | VN test": {
+    "P": 0.6858,
+    "R": 0.6346,
+    "mAP50": 0.687,
+    "mAP5095": 0.4406,
+    "per_class_mAP5095": {
+      "car": 0.6192,
+      "motorcycle": 0.1914,
+      "bus": 0.5149,
+      "truck": 0.437
+    },
+    "per_class_AP50": {
+      "car": 0.8468,
+      "motorcycle": 0.6212,
+      "bus": 0.7114,
+      "truck": 0.5687
+    }
+  },
+  "coco yolo26s | BD valid": {
+    "P": 0.6297,
+    "R": 0.5204,
+    "mAP50": 0.575,
+    "mAP5095": 0.3314,
+    "per_class_mAP5095": {
+      "car": 0.4837,
+      "motorcycle": 0.2522,
+      "bus": 0.3519,
+      "truck": 0.2377
+    },
+    "per_class_AP50": {
+      "car": 0.7924,
+      "motorcycle": 0.6085,
+      "bus": 0.5334,
+      "truck": 0.3658
+    }
+  },
+  "kitti (KITTI) | BD valid": {
+    "P": 0.2528,
+    "R": 0.1351,
+    "mAP50": 0.1277,
+    "mAP5095": 0.0612,
+    "per_class_mAP5095": {
+      "car": 0.231,
+      "motorcycle": 0.0,
+      "truck": 0.0137,
+      "bus": 0.0
+    },
+    "per_class_AP50": {
+      "car": 0.4807,
+      "motorcycle": 0.0,
+      "truck": 0.03,
+      "bus": 0.0
+    }
+  },
+  "kitti (KITTI) | VN test": {
+    "P": 0.2276,
+    "R": 0.0982,
+    "mAP50": 0.0986,
+    "mAP5095": 0.0606,
+    "per_class_mAP5095": {
+      "car": 0.231,
+      "motorcycle": 0.0,
+      "truck": 0.0113,
+      "bus": 0.0
+    },
+    "per_class_AP50": {
+      "car": 0.3562,
+      "motorcycle": 0.0,
+      "truck": 0.0383,
+      "bus": 0.0
+    }
+  },
+  "kitti (KITTI) | KITTI val": {
+    "P": 0.9587,
+    "R": 0.9532,
+    "mAP50": 0.9755,
+    "mAP5095": 0.8305,
+    "per_class_mAP5095": {
+      "car": 0.8177,
+      "truck": 0.8433
+    },
+    "per_class_AP50": {
+      "car": 0.9747,
+      "truck": 0.9764
+    }
+  },
+  "vehicle_v1 (VN) | KITTI val": {
+    "P": 0.4756,
+    "R": 0.3139,
+    "mAP50": 0.2857,
+    "mAP5095": 0.1678,
+    "per_class_mAP5095": {
+      "car": 0.3054,
+      "truck": 0.0303
+    },
+    "per_class_AP50": {
+      "car": 0.5275,
+      "truck": 0.0439
+    }
+  },
+  "roadvehicle (BD) | KITTI val": {
+    "P": 0.6308,
+    "R": 0.5393,
+    "mAP50": 0.5264,
+    "mAP5095": 0.2914,
+    "per_class_mAP5095": {
+      "car": 0.366,
+      "truck": 0.2167
+    },
+    "per_class_AP50": {
+      "car": 0.7144,
+      "truck": 0.3383
+    }
+  },
+  "coco yolo26s | KITTI val": {
+    "P": 0.5308,
+    "R": 0.4898,
+    "mAP50": 0.4822,
+    "mAP5095": 0.288,
+    "per_class_mAP5095": {
+      "car": 0.44,
+      "truck": 0.136
+    },
+    "per_class_AP50": {
+      "car": 0.7673,
+      "truck": 0.1971
+    }
+  }
+}
