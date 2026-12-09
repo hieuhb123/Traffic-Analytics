@@ -27,6 +27,8 @@ def parse_args():
     p.add_argument("--line", type=float, default=0.6, help="vị trí vạch đếm theo chiều cao (0-1)")
     p.add_argument("--tracker", default="bytetrack.yaml")
     p.add_argument("--show", action="store_true", help="hiện cửa sổ xem trực tiếp")
+    p.add_argument("--classes", type=int, nargs="+", default=None,
+                   help="chỉ giữ các class id này (vd model COCO: 2 3 5 7 = car motorcycle bus truck)")
     return p.parse_args()
 
 
@@ -53,8 +55,9 @@ def main():
     counts = defaultdict(int)         # class -> số xe qua vạch
     n_frames, t0 = 0, time.time()
 
+    shown = a.classes if a.classes is not None else sorted(names)
     for r in model.track(src, stream=True, persist=True, conf=a.conf, imgsz=a.imgsz,
-                         tracker=a.tracker, verbose=False):
+                         tracker=a.tracker, classes=a.classes, verbose=False):
         frame = r.orig_img.copy()
         n_frames += 1
         if r.boxes is not None and r.boxes.id is not None:
@@ -74,7 +77,7 @@ def main():
         cv2.line(frame, (0, line_y), (w, line_y), (0, 0, 255), 2)
         live_fps = n_frames / (time.time() - t0)
         lines = [f"FPS: {live_fps:.1f}", f"Tong: {sum(counts.values())}"] + \
-                [f"{names[k]}: {counts[k]}" for k in sorted(names)]
+                [f"{names[k]}: {counts[k]}" for k in shown]
         cv2.rectangle(frame, (8, 8), (200, 18 + 24 * len(lines)), (0, 0, 0), -1)
         for i, t in enumerate(lines):
             cv2.putText(frame, t, (16, 32 + 24 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
