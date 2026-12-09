@@ -2,6 +2,9 @@
 runs/**/weights/epoch*.pt
 data_old/
 
+# Dataset ngoài dùng cho đánh giá chéo (tải lại / tạo lại bằng ds_project/06-09_*.py)
+/data_*/
+
 # LaTeX build artifacts
 report/**/*.aux
 report/**/*.fdb_latexmk
@@ -35,6 +38,16 @@ data/data_train.yaml
 
 # Logs
 runs/logs/
+
+# Công cụ xem/thu thập camera (chạy cục bộ, không đưa lên git)
+/colectdata/
+
+# Video ghi từ camera và video chạy thử mô hình: file lớn, vượt giới hạn GitHub
+recordings/
+video_realtime/*.mp4
+
+# Thư mục tạm của đánh giá chéo (tạo lại khi chạy script; số liệu đã lưu ở ds_project/outputs/*cross_eval.json)
+runs/cross_eval/
 *.log
 
 # Secrets / tracking tools
