@@ -1,0 +1,134 @@
+{
+  "boxes_total": 15659,
+  "boxes_per_class_per_split": {
+    "train": {
+      "car": 5035,
+      "motorcycle": 6143,
+      "truck": 406,
+      "bus": 125
+    },
+    "val": {
+      "car": 722,
+      "motorcycle": 827,
+      "truck": 48,
+      "bus": 16
+    },
+    "test": {
+      "car": 975,
+      "motorcycle": 1263,
+      "truck": 72,
+      "bus": 27
+    }
+  },
+  "class_share_train_pct": {
+    "car": 43.0,
+    "motorcycle": 52.5,
+    "truck": 3.5,
+    "bus": 1.1
+  },
+  "objects_per_image": {
+    "count": 2012.0,
+    "mean": 7.78,
+    "std": 3.9,
+    "min": 1.0,
+    "25%": 5.0,
+    "50%": 8.0,
+    "75%": 10.0,
+    "max": 25.0
+  },
+  "images_with_class_pct": {
+    "car": 87.6,
+    "motorcycle": 95.0,
+    "truck": 20.4,
+    "bus": 7.3
+  },
+  "short_side_640_median": {
+    "car": 35.3,
+    "motorcycle": 26.0,
+    "truck": 55.6,
+    "bus": 92.4
+  },
+  "rel_area_median_pct": {
+    "car": 0.606,
+    "motorcycle": 0.469,
+    "truck": 1.632,
+    "bus": 4.004
+  },
+  "aspect_median": {
+    "car": 1.15,
+    "motorcycle": 0.52,
+    "truck": 0.87,
+    "bus": 0.83
+  },
+  "image_level_corr": {
+    "n_car": {
+      "n_car": 1.0,
+      "n_motorcycle": 0.033,
+      "n_truck": 0.04,
+      "n_bus": 0.011,
+      "n_objects": 0.66
+    },
+    "n_motorcycle": {
+      "n_car": 0.033,
+      "n_motorcycle": 1.0,
+      "n_truck": -0.028,
+      "n_bus": 0.081,
+      "n_objects": 0.753
+    },
+    "n_truck": {
+      "n_car": 0.04,
+      "n_motorcycle": -0.028,
+      "n_truck": 1.0,
+      "n_bus": 0.027,
+      "n_objects": 0.156
+    },
+    "n_bus": {
+      "n_car": 0.011,
+      "n_motorcycle": 0.081,
+      "n_truck": 0.027,
+      "n_bus": 1.0,
+      "n_objects": 0.151
+    },
+    "n_objects": {
+      "n_car": 0.66,
+      "n_motorcycle": 0.753,
+      "n_truck": 0.156,
+      "n_bus": 0.151,
+      "n_objects": 1.0
+    }
+  },
+  "box_level_corr": {
+    "cx": {
+      "cx": 1.0,
+      "cy": 0.169,
+      "rel_area": -0.015,
+      "aspect": 0.188
+    },
+    "cy": {
+      "cx": 0.169,
+      "cy": 1.0,
+      "rel_area": 0.446,
+      "aspect": -0.2
+    },
+    "rel_area": {
+      "cx": -0.015,
+      "cy": 0.446,
+      "rel_area": 1.0,
+      "aspect": 0.041
+    },
+    "aspect": {
+      "cx": 0.188,
+      "cy": -0.2,
+      "rel_area": 0.041,
+      "aspect": 1.0
+    }
+  },
+  "median_rel_area_pct_by_vertical_band": {
+    "(-0.001, 0.2]": 0.195,
+    "(0.2, 0.4]": 0.389,
+    "(0.4, 0.6]": 1.062,
+    "(0.6, 0.8]": 2.182,
+    "(0.8, 1.0]": 2.615
+  },
+  "corr_cy_vs_rel_area_spearman": 0.687
+}

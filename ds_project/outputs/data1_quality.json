@@ -1,0 +1,44 @@
+{
+  "source": "https://www.kaggle.com/datasets/abdallahwagih/cars-detection",
+  "license": "Apache 2.0",
+  "pipeline": {
+    "source_images": 1254,
+    "rejected_images": 186,
+    "accepted_images_before_deduplication": 1068,
+    "duplicates_removed": 534,
+    "prepared_images": 534,
+    "rejection_reasons": {
+      "excluded_class": 186
+    }
+  },
+  "images_total": 534,
+  "images_per_split": {
+    "train": 374,
+    "val": 107,
+    "test": 53
+  },
+  "resolutions": {
+    "640x480": 534
+  },
+  "images_with_letterbox_padding": 534,
+  "content_aspect_median": 1.0,
+  "missing_label_file": 0,
+  "empty_label_file": 0,
+  "orphan_labels": 0,
+  "malformed_rows": 0,
+  "bad_class_id": 0,
+  "out_of_range_coords": 0,
+  "duplicate_box_rows": 0,
+  "exact_duplicate_image_groups": 0,
+  "near_dup_hash": "phash",
+  "near_dup_threshold": 10,
+  "near_duplicate_pairs": 0,
+  "min_phash_distance": 14,
+  "near_duplicate_pairs_across_splits": 0,
+  "near_duplicate_examples": [],
+  "tiny_boxes": 5,
+  "aspect_outliers": 10,
+  "aspect_outliers_by_class": {
+    "car": 10
+  }
+}

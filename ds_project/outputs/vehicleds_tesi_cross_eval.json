@@ -1,0 +1,38 @@
+{
+  "vehicleds | vehicleds valid": {
+    "P": 0.926,
+    "R": 0.9039,
+    "mAP50": 0.9515,
+    "mAP5095": 0.7249
+  },
+  "vehicleds | tesi test": {
+    "P": 0.7285,
+    "R": 0.4858,
+    "mAP50": 0.5399,
+    "mAP5095": 0.2822
+  },
+  "tesi | vehicleds valid": {
+    "P": 0.8161,
+    "R": 0.7406,
+    "mAP50": 0.8097,
+    "mAP5095": 0.5278
+  },
+  "tesi | tesi test": {
+    "P": 0.9041,
+    "R": 0.8438,
+    "mAP50": 0.9219,
+    "mAP5095": 0.6376
+  },
+  "coco yolo26s | vehicleds valid": {
+    "P": 0.8351,
+    "R": 0.7248,
+    "mAP50": 0.8177,
+    "mAP5095": 0.5455
+  },
+  "coco yolo26s | tesi test": {
+    "P": 0.766,
+    "R": 0.5585,
+    "mAP50": 0.663,
+    "mAP5095": 0.349
+  }
+}

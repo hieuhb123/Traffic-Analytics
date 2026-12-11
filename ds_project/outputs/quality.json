@@ -1,0 +1,122 @@
+{
+  "images_total": 2012,
+  "images_per_split": {
+    "train": 1509,
+    "test": 302,
+    "val": 201
+  },
+  "resolutions": {
+    "1920x1080": 1476,
+    "605x806": 435,
+    "605x605": 101
+  },
+  "missing_label_file": 0,
+  "empty_label_file": 0,
+  "orphan_labels": 0,
+  "malformed_rows": 0,
+  "bad_class_id": 0,
+  "out_of_range_coords": 1,
+  "duplicate_box_rows": 0,
+  "exact_duplicate_image_groups": 0,
+  "near_duplicate_image_groups": 126,
+  "near_duplicate_groups_across_splits": 75,
+  "scene_threshold_hash_dist": 4,
+  "val_test_scene_overlap_with_train": {
+    "val": {
+      "seen_scene": 146,
+      "new_scene": 55
+    },
+    "test": {
+      "seen_scene": 215,
+      "new_scene": 87
+    }
+  },
+  "near_duplicate_examples": [
+    [
+      "train/image-110-_jpg.rf.8cd5c9739a621c50606eeaf658938e51.jpg",
+      "test/image-119-_jpg.rf.e26ba5a397bd3999ae7cf39ef78a42d9.jpg"
+    ],
+    [
+      "train/image-111-_jpg.rf.bacb548f0cefc0bc98b131c83833de8c.jpg",
+      "train/image-131-_jpg.rf.fa4f1ff09f565681b24051a58bf5de35.jpg"
+    ],
+    [
+      "train/image-116-_jpg.rf.3bb1b4626e1828b9cc0decdf4dce10fd.jpg",
+      "test/image-92-_jpg.rf.b5703550b958b034ee512ed3aa2e3b50.jpg"
+    ],
+    [
+      "train/image-1239-_jpg.rf.66477a5506dc6e53972b28fe3d4cc912.jpg",
+      "train/image-1242-_jpg.rf.2f7dc236bbeac6a9911075e3546cf02b.jpg",
+      "train/image-1260-_jpg.rf.3445b7cd39925c5ff8946e6474cfc808.jpg",
+      "train/image-1263-_jpg.rf.1824f1791d4df3cdd3b6d46fa45c320c.jpg",
+      "train/image-1265-_jpg.rf.5149853b624e8acc53317600bbe33cac.jpg",
+      "train/image-1266-_jpg.rf.9262b7c7078840c3cd70e943d311010b.jpg",
+      "train/image-1267-_jpg.rf.c9d5cf4677f2c13c0403ce3bf839533c.jpg",
+      "train/image-1270-_jpg.rf.ea3b82da8406dfa631e1a6e58746cafc.jpg",
+      "train/image-1271-_jpg.rf.61decde6b034e7eb947b5bf629347580.jpg",
+      "train/image-1272-_jpg.rf.d8e0a37776fa38fce9bec33c0ac3e9cc.jpg",
+      "train/image-1274-_jpg.rf.3417ab59845e6f527c32b44593b71429.jpg",
+      "train/image-1275-_jpg.rf.d7eb09473c79939ba2556ee92ef24948.jpg",
+      "train/image-1276-_jpg.rf.3b95d51a721e33c022abba175366effb.jpg",
+      "train/image-1279-_jpg.rf.1e34cffbcbc8c192d6faef1852662c30.jpg",
+      "train/image-1280-_jpg.rf.926b43afdcd89c94d08bcce73055bf42.jpg",
+      "train/image-1284-_jpg.rf.1cd4184e95552960471492063d8751dc.jpg",
+      "train/image-1287-_jpg.rf.49f8ce8f115f5ea8bd7b573562b88e5c.jpg",
+      "val/image-1248-_jpg.rf.334521e7d218ac743d6eb2c4015d3e89.jpg",
+      "val/image-1268-_jpg.rf.859e5773d40802740f61a2d0456943b0.jpg",
+      "val/image-1269-_jpg.rf.8883632f74ec35fa2ff7446ae9f3b5a5.jpg",
+      "val/image-1273-_jpg.rf.de41c417cd9c6e71c22e0d342afc4a97.jpg",
+      "val/image-1285-_jpg.rf.f6ba6715502015ba7d45f493b7120b51.jpg",
+      "val/image-1709-_jpg.rf.20dc5269f5cc4ac0263e005788ac98df.jpg",
+      "test/image-1252-_jpg.rf.06d39c0e2b7dff3c9b7e4c977980373d.jpg",
+      "test/image-1303-_jpg.rf.e265586f21604b1175e83059177696f4.jpg"
+    ],
+    [
+      "train/image-1240-_jpg.rf.34db252a9ed5238619044ea828625ca3.jpg",
+      "train/image-1243-_jpg.rf.fc1506395df56aeaafe6c23a121d37d9.jpg",
+      "train/image-1244-_jpg.rf.81b9d472544f60105acf9523a1362955.jpg",
+      "train/image-1245-_jpg.rf.c2b82b35f0eb8b71002d1b2ff4b948af.jpg",
+      "train/image-1246-_jpg.rf.cf0bae5d8fc316782684c08d522b43ba.jpg",
+      "train/image-1247-_jpg.rf.28d82be5c5558f4ee99e1305a8abba36.jpg",
+      "train/image-1249-_jpg.rf.c2ad311dd520be316fdf1c3dea7f0d25.jpg",
+      "train/image-1250-_jpg.rf.8200b41e1a9a1e2f4f4f8a6a3a626ffa.jpg",
+      "train/image-1253-_jpg.rf.2850918a4d369103d9a88aa3e6f08035.jpg",
+      "train/image-1254-_jpg.rf.f77e9fd7e6b39a94de130c2f57c7b6f1.jpg",
+      "train/image-1256-_jpg.rf.40cc42a85f34ca09cc70a77dec06c786.jpg",
+      "train/image-1257-_jpg.rf.9e128e9f008dbb19028cea721cc6151b.jpg",
+      "train/image-1258-_jpg.rf.40b8f8a184bfb0ecb17c277e355e52e8.jpg",
+      "train/image-1259-_jpg.rf.fdb692afaafa07012ea296c487476e96.jpg",
+      "train/image-1286-_jpg.rf.2893449b59bfd7242df73cbd9db6be53.jpg",
+      "train/image-1289-_jpg.rf.d1ed94adad33a920ddd36eb74cd58f85.jpg",
+      "train/image-1297-_jpg.rf.784bee29737a3d4c33e2ee8a76056fb2.jpg",
+      "train/image-1702-_jpg.rf.274f0dca02c92b439b9cb870efba1c89.jpg",
+      "train/image-1703-_jpg.rf.1cc698c4a4b9939ee7413aa86d5205c1.jpg",
+      "train/image-1705-_jpg.rf.3ac64f4a3c8b29a26db09d73f9eee954.jpg",
+      "train/image-1707-_jpg.rf.376462494a6314b0f7d18e8421108c47.jpg",
+      "train/image-1714-_jpg.rf.5c6ab3e1f6ee31784c13f7fd9c76f4d2.jpg",
+      "train/image-1716-_jpg.rf.76e4f5f8771e572590edb68dc25a7b55.jpg",
+      "train/image-1717-_jpg.rf.363538c63d75b1537068268935a60386.jpg",
+      "train/image-1722-_jpg.rf.c02c07b4be6ac86e53245ef04659ee5b.jpg",
+      "train/image-1726-_jpg.rf.80f0f85feee7cb9d0dbec299bc67c418.jpg",
+      "train/image-1728-_jpg.rf.1f06d55f2233c1b4d56c4a4c9e57931a.jpg",
+      "train/image-1729-_jpg.rf.72e9c72587ab8480e825432bfb11019f.jpg",
+      "train/image-1730-_jpg.rf.20b06a33b0d7f54d03ba669ff91b8617.jpg",
+      "val/image-1700-_jpg.rf.c7c8c92c005e6d25c4bdf3e2a21f4439.jpg",
+      "test/image-1262-_jpg.rf.0a1757d0dcf7ba985431eb2afa585bea.jpg",
+      "test/image-1283-_jpg.rf.cf0df125ca34c1262e367f24acb4160d.jpg",
+      "test/image-1713-_jpg.rf.208173170eb430f68637ad034f477199.jpg"
+    ]
+  ],
+  "tiny_boxes": 101,
+  "tiny_boxes_by_class": {
+    "motorcycle": 54,
+    "car": 46,
+    "truck": 1
+  },
+  "aspect_outliers": 13,
+  "aspect_outliers_by_class": {
+    "car": 11,
+    "motorcycle": 2
+  },
+  "tiny_threshold_px_at_640": 8
+}

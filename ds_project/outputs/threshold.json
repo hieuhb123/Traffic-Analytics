@@ -1,0 +1,24 @@
+{
+  "chosen_on": "val",
+  "best_conf": 0.581,
+  "val_at_best": {
+    "precision": 0.8642,
+    "recall": 0.8178,
+    "f1": 0.8401
+  },
+  "test_at_best": {
+    "precision": 0.854,
+    "recall": 0.835,
+    "f1": 0.843
+  },
+  "test_at_0.35_script_default": {
+    "precision": 0.7998,
+    "recall": 0.8711,
+    "f1": 0.8333
+  },
+  "test_at_0.25_ultralytics_default": {
+    "precision": 0.7786,
+    "recall": 0.8879,
+    "f1": 0.8288
+  }
+}

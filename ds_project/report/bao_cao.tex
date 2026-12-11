@@ -1,0 +1,748 @@
+% ============================================================
+% Phát hiện và đếm xe từ camera giao thông Hà Nội -- Nhóm 13
+% Biên dịch bằng XeLaTeX (hoặc LuaLaTeX):  xelatex bao_cao.tex  (chạy 2 lần)
+% Hình lấy từ ../outputs/, sinh bởi các script trong ds_project/ (01--24).
+% Bố cục theo dàn ý report/Introduction.docx.
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\usepackage{xurl}
+\usepackage[colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black, citecolor=blue!50!black]{hyperref}
+
+\graphicspath{{../outputs/}}
+\newcommand{\projecttitle}{Phát hiện và đếm xe từ camera giao thông Hà Nội}
+\setlist{itemsep=2pt, topsep=4pt}
+\captionsetup{font=small, labelfont=bf}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\projecttitle}
+\rhead{\small Nhóm 13}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\large Đại học Bách khoa Hà Nội\par}
+\vspace{0.3cm}
+{\large Nhập môn Khoa học Dữ liệu -- IntroDS 20261 (176080)\par}
+\vspace{2.2cm}
+{\Huge\bfseries \projecttitle\par}
+\vspace{0.6cm}
+{\Large Từ dữ liệu công khai đến mô hình học trên chính camera iHanoi\par}
+\vspace{2cm}
+{\Large\bfseries Nhóm 13\par}
+\vspace{0.6cm}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} \\
+\midrule
+1 & Nguyễn Đức Anh        & 20226009 \\
+2 & Vũ Ngọc Dũng          & 20226032 \\
+3 & Đinh Ngọc Lập Thành   & 20226000 \\
+4 & Nguyễn Trung Hiếu     & 20225971 \\
+5 & Hoàng Đăng Khôi       & 20225980 \\
+6 & Trần Huy Hoàng        & 20225973 \\
+7 & Nguyễn Hải Đăng       & 20226019 \\
+8 & Trần Nguyễn Hải Đăng  & 20226020 \\
+9 & Trần Hữu Đức          & 20225963 \\
+\bottomrule
+\end{tabular}
+\vfill
+{\large Hà Nội, 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+Nhóm xây dựng mô hình phát hiện bốn loại xe (ô tô, xe máy, xe tải, xe buýt) cho
+camera giao thông Hà Nội. Mô hình YOLO26s fine-tune trên bộ dữ liệu công khai
+\emph{vietnam-vehicle-detection} đạt mAP@50 = 0.885 trên tập test của chính bộ đó,
+nhưng trên 215 khung hình thật từ 23 camera iHanoi (nhãn do nhóm sửa tay) nó
+\textbf{bỏ sót khoảng 62\,\% số xe}. Trộn thêm ba bộ dữ liệu nước ngoài chỉ cải thiện
+ít (bỏ sót xe máy 61\,\%). Nhóm vì vậy chuyển sang học trên chính miền dữ liệu đích:
+quay trực tiếp 120 video 5 phút từ các camera iHanoi, lọc tự động khung mờ, lỗi giải
+mã, màn hình xám/xanh và khung trùng, giữ 7203 ảnh từ 100 camera, gán nhãn bằng mô hình
+lớn YOLO26x rồi huấn luyện lại YOLO26s. Các camera dùng để đánh giá bị loại khỏi tập
+huấn luyện. Mô hình mới (gọi là \emph{model HN}) giảm tỉ lệ bỏ sót xe máy từ 61\,\%
+xuống \textbf{20\,\%} và ô tô từ 46\,\% xuống \textbf{19\,\%}, trong khi điểm trên tập
+test Việt Nam cũ chỉ giảm nhẹ (mAP@50--95 từ 0.694 xuống 0.677). Xe tải vẫn là lớp yếu
+nhất (bỏ sót 47\,\%, nhầm lớp 23\,\%).
+
+% ============================================================
+\section{Giới thiệu (Introduction)}
+\label{sec:intro}
+
+\subsection{Lý do chọn đề tài}
+Giao thông Hà Nội đông, thay đổi liên tục trong ngày và có đặc thù riêng:
+\textbf{xe máy chiếm đa số}, đi sát nhau, trộn lẫn với ô tô, xe buýt và xe tải.
+Thành phố có mạng hơn 300 camera giao thông công khai qua ứng dụng \textbf{iHanoi},
+nhưng hình ảnh thô chưa cho biết có bao nhiêu xe, loại xe nào, đường có đang ùn tắc
+hay không. Đếm tay không làm được ở quy mô hàng trăm camera chạy liên tục.
+
+Nhóm chọn đề tài này vì ba lý do. Thứ nhất, đây là dữ liệu thật, cập nhật liên tục và
+gắn với một vấn đề đô thị cụ thể. Thứ hai, bài toán đi qua đủ các bước của một dự án
+khoa học dữ liệu: thu thập, làm sạch, gán nhãn, mô hình hóa và đánh giá trung thực.
+Thứ ba, đặc thù giao thông Việt Nam làm cho các mô hình có sẵn không dùng được ngay;
+đây là chỗ mà việc hiểu dữ liệu quyết định kết quả nhiều hơn việc chọn mô hình.
+
+\subsection{Tổng quan nghiên cứu liên quan (Literature research)}
+
+\paragraph{Người ta đã làm thế nào: phương pháp.}
+Phát hiện xe là một trường hợp của bài toán phát hiện đối tượng (object detection).
+Có hai họ phương pháp chính:
+\begin{itemize}
+  \item \textbf{Hai bước}, tiêu biểu là Faster R-CNN~\cite{fasterrcnn}: một mạng đề
+        xuất vùng có thể chứa vật, sau đó phân loại và chỉnh lại từng vùng. Chính xác
+        nhưng chậm hơn.
+  \item \textbf{Một bước}, tiêu biểu là họ YOLO~\cite{yolo}: dự đoán trực tiếp khung
+        bao và lớp trên một lưới đặc trưng trong một lần chạy mạng. Các phiên bản gần
+        đây của Ultralytics~\cite{ultralytics} là lựa chọn phổ biến cho ứng dụng thời
+        gian thực vì cân bằng tốt giữa tốc độ và độ chính xác. Hướng dùng Transformer
+        như DETR~\cite{detr} bỏ được bước NMS nhưng cần nhiều dữ liệu và tính toán hơn.
+\end{itemize}
+Để \textbf{đếm xe} trên video, cách làm phổ biến là ghép bộ phát hiện với bộ theo dõi
+nhiều đối tượng như SORT~\cite{sort} hoặc ByteTrack~\cite{bytetrack}, gán cho mỗi xe
+một mã theo dõi rồi đếm khi xe đi qua một vạch ảo.
+
+\paragraph{Người ta đã làm thế nào: dữ liệu.}
+Các bộ dữ liệu lớn có nhãn xe gồm COCO~\cite{coco} (ảnh đời thường, 80 lớp, có car,
+motorcycle, bus, truck), KITTI~\cite{kitti} (camera gắn trên ô tô, châu Âu) và
+UA-DETRAC~\cite{detrac} (camera giao thông cố định ở Trung Quốc, gần như không có xe
+máy). Với giao thông nhiều xe máy, các nhóm thường tự gán nhãn và chia sẻ trên
+Roboflow Universe, ví dụ bộ \emph{vietnam-vehicle-detection}~\cite{roboflow}. Các bộ
+này thường nhỏ (vài nghìn ảnh), chia train/test theo ảnh chứ không theo camera, nên
+điểm test dễ cao hơn hiệu năng thật trên camera mới.
+
+\paragraph{Khi thiếu nhãn trên miền đích.}
+Khi mô hình được huấn luyện trên một miền dữ liệu nhưng dùng ở miền khác, hiệu năng
+giảm mạnh (domain shift). Một cách xử lý phổ biến là \textbf{tự gán nhãn giả}
+(pseudo-labeling) bằng một mô hình lớn hơn rồi huấn luyện mô hình nhỏ trên nhãn đó.
+Đây là ý tưởng của chưng cất tri thức (knowledge distillation)~\cite{distill} và của
+self-training kiểu Noisy Student~\cite{noisystudent}: mô hình ``thầy'' lớn gán nhãn
+cho dữ liệu chưa có nhãn, mô hình ``trò'' nhỏ học lại và có thể vượt thầy ở những chỗ
+thầy không chắc chắn. Nhóm áp dụng ý tưởng này ở mục~\ref{sec:methods}.
+
+\subsection{Mục tiêu và phạm vi}
+\textbf{Câu hỏi nghiên cứu:} làm thế nào để có một mô hình nhỏ, chạy thời gian thực,
+phát hiện đủ tốt bốn loại xe trên camera iHanoi, khi không có sẵn dữ liệu có nhãn
+từ chính các camera này?
+
+\begin{itemize}
+  \item \textbf{Bốn lớp xe:} car, motorcycle, truck, bus.
+  \item \textbf{Ràng buộc:} mô hình phải chạy được trên GPU laptop 4 GB (RTX 3050).
+  \item \textbf{Đánh giá:} trên khung hình thật của camera iHanoi, với nhãn do nhóm
+        sửa tay, ở những camera mô hình chưa từng thấy khi huấn luyện.
+  \item \textbf{Ngoài phạm vi:} vận hành camera, dự báo lưu lượng, nhận dạng biển số.
+\end{itemize}
+
+% ============================================================
+\section{Chuẩn bị dữ liệu (Data Preparation)}
+\label{sec:data}
+
+\subsection{Cách chuẩn bị dữ liệu}
+
+\subsubsection{Các nguồn dữ liệu}
+\begin{table}[H]
+\centering
+\caption{Các nguồn dữ liệu dùng trong dự án.}
+\label{tab:sources}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Nguồn} & \textbf{Quy mô} & \textbf{Vai trò} \\
+\midrule
+Roboflow \emph{vietnam-vehicle-detection} v1~\cite{roboflow} & 2012 ảnh & Bộ có nhãn 4 lớp duy nhất về giao thông Việt Nam; nòng cốt của các mô hình \\
+\emph{Road Vehicle Images} (Bangladesh)~\cite{bdroad} & 2704 ảnh train & 21 lớp, gộp về 4 lớp; bổ sung nhiều xe buýt, xe tải \\
+\emph{vehicledataset} (Malaysia)~\cite{vehicleds} & 2400 ảnh & Camera giao thông; 2 lớp motorcycle / vehicle \\
+\emph{tesi} (Montreal)~\cite{tesi} & 1439 ảnh & Camera đặt cao; lớp vehicle, bus \\
+Kaggle \emph{Cars Detection}~\cite{kaggle534} & 534 ảnh & Ảnh chụp cận cảnh; chỉ làm baseline và đánh giá chéo \\
+\textbf{Camera iHanoi} (quay trực tiếp) & 322 camera, 120 video & Miền dữ liệu đích: tập huấn luyện HN và hai tập đánh giá \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Thu thập video camera iHanoi}
+Lúc đầu nhóm ghi màn hình luồng camera trong trình duyệt. Cách này chỉ được khoảng
+4.8 khung/giây khi ghi nhiều camera cùng lúc, và hình bị nhòe ở các đoạn mạng chập
+chờn. Nhóm vì vậy viết công cụ \texttt{record\_direct.py} đọc thẳng luồng gốc:
+\begin{itemize}
+  \item Danh sách camera lấy từ API công khai của hệ thống: 322 camera, khoảng 169
+        camera trực tuyến tại thời điểm quay.
+  \item Mỗi camera phát luồng video HEVC 1920$\times$1080 qua WebSocket. Công cụ nhận
+        các gói NAL, ghép lại thành dòng H.265 và đóng gói MP4 không mã hóa lại.
+        Video thu được có tốc độ gốc 12--25 khung/giây, sạch hơn nhiều so với ghi màn hình.
+  \item Chỉ bắt đầu ghi từ khung khóa (keyframe) đầu tiên để tránh khung bị vỡ hình.
+  \item Quay song song 20 camera một lúc.
+\end{itemize}
+Toàn bộ chuỗi thu thập và huấn luyện được tự động hóa (\texttt{23\_hn\_pipeline.py})
+và chạy theo lịch lúc 7:00 ngày 11/12/2026. Máy chủ camera trả lỗi 500 đến 8:00, công
+cụ tự thử lại mỗi 30 phút và bắt đầu quay lúc 8:30. Kết quả: \textbf{120 video, mỗi
+video 5 phút}, tổng 6.1 GB (49 camera trực tuyến khác bị ngắt kết nối hoặc hết thời
+gian chờ). Hình~\ref{fig:pipeline} tóm tắt chuỗi xử lý.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.45cm,
+  box/.style={draw, rounded corners=3pt, minimum width=2.05cm, minimum height=1.05cm,
+              align=center, font=\footnotesize, fill=blue!6},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+  \node[box] (rec) {Quay 120 cam\\5 phút, HEVC};
+  \node[box, right=of rec] (scan) {Lấy khung\\mỗi 3 giây};
+  \node[box, right=of scan] (flt) {Lọc chất\\lượng, trùng};
+  \node[box, right=of flt] (lab) {YOLO26x\\gán nhãn};
+  \node[box, below=of lab] (spl) {Chia theo\\camera 90/10};
+  \node[box, left=of spl] (tr) {Huấn luyện\\YOLO26s};
+  \node[box, left=of tr] (ev) {Đánh giá trên\\23 cam riêng};
+  \draw[arr] (rec) -- (scan); \draw[arr] (scan) -- (flt); \draw[arr] (flt) -- (lab);
+  \draw[arr] (lab) -- (spl); \draw[arr] (spl) -- (tr); \draw[arr] (tr) -- (ev);
+\end{tikzpicture}
+\caption{Chuỗi xử lý tự động từ camera đến mô hình HN.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Khám phá và làm sạch dữ liệu (EDA + Clean)}
+
+\subsubsection{Bộ Roboflow Việt Nam}
+Script \texttt{01\_preprocess\_eda.py} kiểm tra toàn bộ 2012 ảnh và 15\,659 khung bao.
+Dữ liệu sạch về định dạng: không có ảnh thiếu nhãn, không có dòng nhãn lỗi, không có
+ảnh trùng MD5; chỉ một khung có tọa độ ngoài ảnh (đã loại). File \texttt{data.yaml}
+gốc chỉ ghi tên lớp là \texttt{'0'..'3'}; nhóm cắt ảnh theo từng khung để xác định
+0 = car, 1 = motorcycle, 2 = truck, 3 = bus. Ba đặc điểm quan trọng
+(Bảng~\ref{tab:class-dist}, Hình~\ref{fig:eda}):
+\begin{enumerate}
+  \item \textbf{Mất cân bằng lớp nặng:} xe máy 52.5\,\%, ô tô 43\,\%, xe tải 3.5\,\%,
+        xe buýt chỉ 1.1\,\% số khung huấn luyện (125 khung).
+  \item \textbf{Xe máy nhỏ nhất:} cạnh ngắn trung vị chỉ 26 px khi ảnh đưa về 640 px.
+        Hiệu ứng phối cảnh rõ: diện tích xe tăng khoảng 13 lần từ phía trên xuống phía
+        dưới ảnh (Spearman $\rho = 0.69$ giữa vị trí dọc và diện tích).
+  \item \textbf{Rò rỉ cảnh:} 146/201 ảnh val và 215/302 ảnh test cùng cảnh camera với
+        ảnh train (average-hash), vì nhà cung cấp chia theo ảnh chứ không theo camera.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Số khung bao theo lớp của bộ Roboflow Việt Nam.}
+\label{tab:class-dist}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Lớp} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Cạnh ngắn trung vị (px, ảnh 640)} \\
+\midrule
+car        & 5035 & 722 & 975  & 35.3 \\
+motorcycle & 6143 & 827 & 1263 & 26.0 \\
+truck      & 406  & 48  & 72   & 55.6 \\
+bus        & 125  & 16  & 27   & 92.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{fig_class_distribution.png}\caption{Số khung theo lớp (thang log)}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{fig_box_size_by_class.png}\caption{Kích thước khung theo lớp}\end{subfigure}
+\begin{subfigure}{0.40\textwidth}\includegraphics[width=\linewidth]{fig_box_center_heatmap.png}\caption{Vị trí tâm xe}\end{subfigure}
+\begin{subfigure}{0.58\textwidth}\includegraphics[width=\linewidth]{fig_size_vs_position.png}\caption{Diện tích xe theo vị trí dọc}\end{subfigure}
+\caption{Khám phá bộ Roboflow Việt Nam.}
+\label{fig:eda}
+\end{figure}
+
+\subsubsection{Bộ dữ liệu trộn}
+Để có thêm xe buýt, xe tải và nhiều kiểu camera, nhóm trộn bộ Việt Nam với ba bộ nước
+ngoài (\texttt{12\_build\_mix\_dataset.py}). Khó khăn chính là các bộ dùng hệ lớp
+khác nhau, có bộ chỉ có một lớp \emph{vehicle}. Cách làm sạch và thống nhất nhãn:
+\begin{itemize}
+  \item \textbf{Bangladesh:} gộp 21 lớp về 4 lớp (suv, taxi, van $\to$ car;
+        pickup $\to$ truck; minibus $\to$ bus\dots), bỏ xe ba bánh, xích lô, xe đạp.
+  \item \textbf{Malaysia và Montreal:} \emph{giữ nguyên tọa độ khung do người gán},
+        chỉ chọn lại lớp cho khung \emph{vehicle} bằng mô hình thầy YOLO26x (COCO):
+        nếu khung của thầy khớp khung gốc (IoU $\ge 0.5$) thì lấy lớp của thầy, nếu
+        không thì mặc định là car. Ảnh có hơn 30\,\% khung không khớp bị bỏ (100 ảnh
+        Malaysia, 561 ảnh Montreal), vì đó thường là ảnh mờ mà thầy không nhìn rõ.
+  \item Bỏ các lớp không phải xe (cọc, rào chắn, người đi bộ, xe đạp).
+  \item Bộ Việt Nam được lặp 3 lần trong tập train để không bị lấn át.
+\end{itemize}
+Sau khi trộn, tập train có \textbf{11\,070 ảnh} với 65\,603 ô tô, 30\,819 xe máy,
+6583 xe tải và 4066 xe buýt; số xe buýt tăng khoảng 30 lần so với bộ Việt Nam.
+Nhóm vẽ ảnh kiểm tra nhãn theo từng nguồn (Hình~\ref{fig:mixcheck}) để phát hiện lỗi
+ánh xạ; ví dụ việc bổ sung xe máy tự động cho bộ Montreal bị tắt vì gán nhầm người
+đi bộ thành xe máy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_mix_label_check.jpg}
+\caption{Ảnh kiểm tra nhãn của bộ trộn sau khi chọn lại lớp bằng mô hình thầy.}
+\label{fig:mixcheck}
+\end{figure}
+
+\subsubsection{Khung hình camera iHanoi}
+Video camera có nhiều kiểu lỗi mà bộ dữ liệu công khai không có. Script
+\texttt{21\_scan\_hn\_frames.py} giải mã tuần tự từng video, lấy một khung mỗi 3 giây
+(9001 khung ứng viên) và tính các chỉ số chất lượng cho từng khung. Script
+\texttt{22\_select\_hn\_train.py} lọc theo các quy tắc sau:
+\begin{table}[H]
+\centering
+\caption{Quy tắc lọc khung hình camera.}
+\label{tab:filters}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Lỗi} & \textbf{Cách phát hiện} \\
+\midrule
+Lỗi giải mã & Bộ giải mã báo lỗi; mọi khung sau đó đến khung khóa kế tiếp đều bị coi là hỏng \\
+Màn hình xám & Ảnh thu về 160$\times$90, chia ô 10$\times$10: độ sáng gần 128 ($|m-128|<4$) và độ lệch chuẩn trong ô $<1$ trên hơn 2\,\% diện tích \\
+Màn hình xanh & Kênh G $> 80$, R và B $< 45$, vùng phẳng chiếm hơn 1\,\% \\
+Đứng hình & Dưới 30 điểm ảnh thay đổi (ở 640$\times$360) so với khung 2 giây sau \\
+Quá tối & Độ sáng trung bình $< 35$ \\
+Mờ, nhòe & Phương sai Laplacian $<$ 50\,\% trung vị của chính camera đó, hoặc dưới phân vị 5\,\% toàn bộ \\
+Trùng & Ảnh thu nhỏ khác ảnh trước $< 3$ mức xám trung bình \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Ngưỡng mờ tính \emph{theo từng camera} vì mỗi camera có độ nét riêng: một ngưỡng
+chung sẽ loại hết các camera kém nét và giữ cả khung nhòe của camera nét. Chỉ giữ
+10\,\% số khung không có xe. Mỗi camera được tối đa 150 khung; phân bổ theo kiểu
+``đổ nước'' để camera nhiều khung tốt không lấn át, và 1/3 chỉ tiêu của mỗi camera
+dành cho các khung có nhiều xe buýt, xe tải nhất (bù cho hai lớp hiếm).
+
+\paragraph{Gán nhãn bằng mô hình thầy.} Khung được giữ lại được gán nhãn bằng
+YOLO26x (COCO, ảnh 1280 px, ngưỡng 0.2) với ba quy tắc làm sạch:
+(i) gộp các khung khác lớp chồng lên cùng một xe (IoU $\ge 0.6$), giữ lớp có độ tin
+cậy cao hơn, nhưng hạ ưu tiên bus $\to$ truck và truck $\to$ car (nhân 0.5) vì thầy
+hay nhầm theo chiều này; (ii) chỉ giữ khung có độ tin cậy $\ge 0.3$; (iii) nới khung
+xe máy để bao cả người lái chồng lên nó, cho khớp cách gán nhãn của bộ Việt Nam.
+Hình~\ref{fig:hnlabel} là một khung ví dụ.
+
+\paragraph{Chống rò rỉ.} Toàn bộ camera có trong hai tập đánh giá (25 mã camera) bị
+loại khỏi tập huấn luyện HN. Tập train/val HN chia theo camera (90 camera / 10 camera)
+chứ không theo ảnh.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_hn_label_sample.jpg}
+\caption{Một khung huấn luyện HN với nhãn do YOLO26x gán (xanh dương: xe máy, xanh
+lá: ô tô). Thầy bỏ sót vài xe máy ở xa phía trên ảnh.}
+\label{fig:hnlabel}
+\end{figure}
+
+\subsubsection{Tập đánh giá trên camera thật}
+Đây là phần quan trọng nhất của dữ liệu, vì mọi kết luận đều dựa vào nó.
+\begin{itemize}
+  \item \textbf{Tập 1 (100 khung, 2 camera):} 50 khung cách đều từ mỗi video của
+        Minh Khai -- Tam Trinh (C140.15) và Phan Đình Phùng -- Cửa Bắc (C053.07).
+        Nhãn nháp từ YOLO26x, sau đó rà soát từng khung nghi vấn (xe tải/buýt, chỗ
+        mô hình và nhãn nháp không khớp) bằng ảnh cắt: 43 khung bao đổi lớp, 23 khung
+        bao bị xóa (vật tĩnh bị nhận nhầm là xe), 289 xe bị thiếu được thêm vào.
+  \item \textbf{Tập 2 (215 khung, 23 camera):} với mỗi camera chọn tới 12 khung chất
+        lượng tốt, cách nhau ít nhất 20 giây, ưu tiên khung có xe buýt, xe tải
+        (\texttt{18\_build\_eval2.py}). Nhóm sửa tay toàn bộ nhãn trên Roboflow
+        (thêm hoặc vẽ lại khoảng 430 khung bao, đổi 80 xe tải thành ô tô\dots). Kết quả: 1719 ô tô,
+        2342 xe máy, 402 xe tải, 154 xe buýt.
+\end{itemize}
+Tập 2 là thước đo chính của báo cáo. Hai tập đánh giá đều xuất phát từ nhãn nháp của
+YOLO26x, nên có thể còn thiên về những xe mà YOLO26x nhìn thấy (xem
+mục~\ref{sec:phenomena}).
+
+\subsection{Thống kê cuối cùng}
+\begin{table}[H]
+\centering
+\caption{Các bộ dữ liệu sau khi chuẩn bị.}
+\label{tab:final}
+\small
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Bộ} & \textbf{Ảnh} & \textbf{Camera} & \textbf{car} & \textbf{motorcycle} & \textbf{truck} & \textbf{bus} \\
+\midrule
+Roboflow VN train                 & 1509  & --  & 5035   & 6143    & 406  & 125  \\
+Trộn, train (VN lặp 3 lần)        & 11\,070 & -- & 65\,603 & 30\,819 & 6583 & 4066 \\
+HN (camera iHanoi, nhãn YOLO26x)  & 7203  & 100 & 74\,032 & 119\,869 & 5455 & 3416 \\
+\quad trong đó train / val        & 6503 / 700 & 90 / 10 & & & & \\
+\midrule
+Đánh giá 1 (sửa nhãn nháp)        & 100   & 2   & 1202   & 1802    & 190  & 37   \\
+Đánh giá 2 (sửa tay toàn bộ)      & 215   & 23  & 1719   & 2342    & 402  & 154  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bộ HN có trung bình 28 xe mỗi ảnh và 59\,\% là xe máy, đúng đặc thù Hà Nội và khác hẳn
+các bộ công khai. Số ảnh mỗi camera chênh lệch nhiều (Hình~\ref{fig:hndata}): camera
+nét, đông xe được gần 100 ảnh, camera mờ hoặc vắng chỉ được vài ảnh. Lọc mờ loại nhiều
+nhất (379 khung); lỗi giải mã và màn hình xám/xanh rất ít nhờ quay trực tiếp luồng gốc.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_hn_dataset.png}
+\caption{Bộ HN: số ảnh mỗi camera và số khung bị loại theo lý do.}
+\label{fig:hndata}
+\end{figure}
+
+% ============================================================
+\section{Phát biểu bài toán (Problem Formulation)}
+\label{sec:problem}
+
+\subsection{Input và Output}
+\begin{itemize}
+  \item \textbf{Input:} một khung hình $I \in [0,255]^{H \times W \times 3}$ lấy từ video
+        camera iHanoi (thường $1920 \times 1080$).
+  \item \textbf{Output:} tập các xe phát hiện được
+        \[
+          \hat{Y} = f_\theta(I) = \{(\hat{b}_j, \hat{c}_j, \hat{s}_j)\}_{j=1}^{\hat{N}},
+        \]
+        trong đó $\hat{b}_j = (x_1, y_1, x_2, y_2)$ là khung bao, $\hat{c}_j \in
+        \mathcal{C} = \{\text{car}, \text{motorcycle}, \text{truck}, \text{bus}\}$ là
+        loại xe, $\hat{s}_j \in [0,1]$ là độ tin cậy. Chỉ giữ các xe có
+        $\hat{s}_j \ge \tau$ (ngưỡng tin cậy, $\tau = 0.35$).
+  \item Trên video, mỗi xe còn có mã theo dõi $k$; số xe loại $c$ qua vạch đếm trong
+        khoảng thời gian $T$ là
+        $N_c(T) = \big|\{k : \hat{c}_k = c,\ \text{tâm xe } k \text{ cắt vạch trong } T\}\big|$.
+\end{itemize}
+
+\subsection{Mục tiêu học}
+Cho tập huấn luyện $\mathcal{D} = \{(I_i, Y_i)\}$ với $Y_i$ là nhãn thật (hoặc nhãn giả
+do mô hình thầy gán), ta tìm tham số
+\[
+  \theta^* = \arg\min_\theta \frac{1}{|\mathcal{D}|} \sum_{i}
+  \Big[\lambda_{\text{box}} \mathcal{L}_{\text{box}} + \lambda_{\text{cls}} \mathcal{L}_{\text{cls}}\Big]\big(f_\theta(I_i), Y_i\big),
+\]
+trong đó $\mathcal{L}_{\text{box}}$ đo độ lệch khung bao (dựa trên IoU) và
+$\mathcal{L}_{\text{cls}}$ là hàm mất mát phân loại, như cài đặt trong Ultralytics.
+
+Với mô hình HN, nhãn $Y_i$ của ảnh camera là \emph{nhãn giả}
+$\tilde{Y}_i = g(T(I_i))$, với $T$ là mô hình thầy YOLO26x và $g$ là các quy tắc làm sạch
+ở mục~\ref{sec:data}. Điều ta thực sự muốn là sai số nhỏ trên phân phối khung hình của
+\emph{camera chưa thấy}, $\mathbb{E}_{I \sim P_{\text{cam mới}}}[\ell(f_\theta(I), Y)]$,
+nên đánh giá luôn làm trên camera bị loại khỏi tập huấn luyện.
+
+\subsection{Ràng buộc}
+Mô hình $f_\theta$ phải chạy được thời gian thực trên GPU 4 GB, nên nhóm dùng bản
+\emph{small} (khoảng 9.5 triệu tham số). Mô hình thầy $T$ lớn hơn nhiều và chỉ dùng
+ngoại tuyến để gán nhãn.
+
+% ============================================================
+\section{Phương pháp (Methods)}
+\label{sec:methods}
+
+\subsection{Mô hình}
+Nhóm dùng \textbf{YOLO26s} (Ultralytics~\cite{ultralytics}) cho mọi mô hình học trò:
+phát hiện một bước nên nhanh, chạy được trên GPU laptop, và có trọng số huấn luyện
+trước trên COCO vốn đã có bốn lớp xe. Mô hình thầy là \textbf{YOLO26x} COCO, bản lớn
+nhất cùng họ, chạy ở ảnh 1280 px.
+
+\subsection{Các mô hình được so sánh}
+Mỗi mô hình khởi tạo từ mô hình trước nó:
+\begin{enumerate}
+  \item \textbf{COCO YOLO26s (baseline):} không fine-tune, chỉ ánh xạ 4 lớp COCO.
+  \item \textbf{Model VN:} fine-tune trên Roboflow Việt Nam (1509 ảnh, tối đa 100
+        epoch, tốt nhất ở epoch 82).
+  \item \textbf{Model trộn:} khởi tạo từ model VN, huấn luyện trên bộ trộn 11\,070 ảnh,
+        tối đa 40 epoch, dừng sớm ở epoch 33 (tốt nhất epoch 23), khoảng 2.5 giờ.
+        Chọn checkpoint theo tập val Việt Nam.
+  \item \textbf{Model HN:} khởi tạo từ model trộn, huấn luyện trên bộ trộn cộng 6503
+        ảnh camera iHanoi, tối đa 25 epoch, dừng sớm ở epoch 19 (tốt nhất epoch 11),
+        khoảng 2.3 giờ. Tập val gồm val Việt Nam và 700 ảnh của 10 camera HN riêng.
+\end{enumerate}
+Các mô hình đều dùng ảnh 640 px, batch 8, AdamW, augmentation mặc định của Ultralytics
+(mosaic, lật ngang, co giãn, HSV), trên RTX 3050 Laptop 4 GB.
+
+Lý do dùng nhãn giả thay vì gán tay: gán tay 7203 ảnh với gần 200\,000 xe vượt quá sức
+của nhóm, trong khi YOLO26x phát hiện xe trên camera iHanoi tốt hơn nhiều so với mọi
+mô hình nhỏ (Bảng~\ref{tab:eval2}). Mô hình nhỏ học từ nhãn của thầy trên đúng miền ảnh
+đích sẽ học được cách thầy nhìn xe ở góc camera Hà Nội, mà vẫn chạy nhanh.
+
+\subsection{Tối ưu lúc suy luận}
+Trên tập đánh giá 1, nhóm thử với model trộn: kích thước ảnh đầu vào (640, 960, 1280),
+cắt ảnh thành 4 ô (tiling), ngưỡng riêng cho xe buýt (0.5--0.7) và bỏ phiếu lớp theo
+mã theo dõi trên video (\texttt{15\_inference\_tuning.py}). Với model HN, nhóm so sánh
+lại ảnh 640 và 1280 trên tập đánh giá 2.
+
+\subsection{Theo dõi và đếm xe}
+Script \texttt{video\_realtime/run\_video.py} chạy mô hình trên video, theo dõi xe bằng
+ByteTrack~\cite{bytetrack}, đếm mỗi mã xe một lần khi tâm xe cắt vạch ngang, và lưu
+video có vẽ khung.
+
+% ============================================================
+\section{Kết quả (Results)}
+\label{sec:results}
+
+\subsection{Thước đo (Measure)}
+\paragraph{Trên các bộ dữ liệu công khai} (có nhãn đầy đủ): precision, recall,
+mAP@50 (độ chính xác trung bình ở ngưỡng IoU 0.5) và mAP@50--95 (trung bình trên các
+ngưỡng IoU 0.5--0.95).
+
+\paragraph{Trên khung hình camera.} mAP khó diễn giải với người dùng, nên nhóm dùng ba
+tỉ lệ dễ hiểu cho từng lớp $c$. Ghép mỗi xe thật với khung dự đoán theo IoU
+$\ge 0.5$ (xe máy $\ge 0.3$, vì nhãn có thể bao hoặc không bao người lái); bỏ qua xe
+thật cao dưới 12 px (quá xa):
+\[
+\text{Bỏ sót}_c = \frac{\#\{\text{xe thật lớp } c \text{ không có khung nào}\}}{\#\{\text{xe thật lớp } c\}},
+\]
+\[
+\text{Nhầm lớp}_c = \frac{\#\{\text{xe thật lớp } c \text{ có khung nhưng sai lớp}\}}{\#\{\text{xe thật lớp } c\}},
+\]
+\[
+\text{Báo sai}_c = \frac{\#\{\text{khung lớp } c \text{ không ứng với xe thật lớp } c\}}{\#\{\text{khung mô hình gán lớp } c\}}.
+\]
+Bỏ sót ảnh hưởng trực tiếp đến số đếm, nên là thước đo được quan tâm nhất. Nhóm báo
+cáo thêm riêng cho \emph{xe gần} (cao $\ge 48$ px), là những xe mà người xem nhìn rõ và
+một mô hình tốt không được bỏ sót.
+
+\subsection{Hiệu năng và các hiện tượng quan sát được}
+\label{sec:phenomena}
+
+\subsubsection{Điểm cao trên tập test không chuyển thành hiệu năng trên camera}
+\begin{table}[H]
+\centering
+\caption{Kết quả trên tập test Roboflow Việt Nam (302 ảnh), đo bằng \texttt{model.val} của Ultralytics. Dòng COCO đo bằng script \texttt{02\_evaluate.py} (cách gom ảnh hơi khác; cùng cách đó model VN được 0.867 / 0.669).}
+\label{tab:vntest}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP@50} & \textbf{mAP@50--95} \\
+\midrule
+COCO YOLO26s & -- & -- & 0.668 & 0.435 \\
+Model VN     & 0.869 & 0.854 & 0.885 & 0.684 \\
+Model trộn   & 0.870 & 0.832 & \textbf{0.892} & \textbf{0.694} \\
+Model HN     & -- & -- & 0.873 & 0.677 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trên tập test cùng nguồn, model VN và model trộn đạt mAP@50 gần 0.89. Nhưng trên khung
+hình camera iHanoi, chúng bỏ sót hơn một nửa số xe (Bảng~\ref{tab:eval2}): model VN bỏ
+sót 62\,\% ô tô và 62\,\% xe máy, kém cả COCO gốc chưa fine-tune ở ô tô. Đánh giá chéo
+trước đó cũng cho thấy hiện tượng này: model VN chỉ đạt mAP@50 = 0.150 trên bộ ảnh cận
+cảnh Kaggle, trong khi COCO gốc đạt 0.772. Fine-tune trên một bộ nhỏ làm mô hình chuyên
+hóa vào miền ảnh của bộ đó. Nguyên nhân chính là \textbf{khác miền}: ảnh Roboflow sắc
+nét, góc chụp khác, trong khi camera iHanoi có nhiều góc đặt, độ nét và ánh sáng khác
+nhau.
+
+\subsubsection{Trộn dữ liệu nước ngoài cải thiện ít}
+Trên tập đánh giá 1, mọi mô hình học từ một bộ công khai đều bỏ sót nhiều
+(Bảng~\ref{tab:eval1}). Mô hình 1--2 lớp học từ camera Malaysia/Montreal bỏ sót ít hơn
+(24--33\,\%) nhưng không phân biệt loại xe. Model trộn tốt hơn từng nguồn riêng lẻ nhưng
+vẫn bỏ sót 53\,\% xe máy và 47\,\% ô tô.
+
+\begin{table}[H]
+\centering
+\caption{Tập đánh giá 1 (100 khung, 2 camera). Ô: bỏ sót / nhầm lớp / báo sai (\%).
+\emph{vehicle} = ô tô + xe tải + xe buýt, cho các mô hình không phân biệt loại xe.}
+\label{tab:eval1}
+\small
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{xe máy} & \textbf{ô tô} & \textbf{xe tải} & \textbf{xe buýt} \\
+\midrule
+vehicledataset (2 lớp)  & 23.8 / 2.3 / 28.9 & \multicolumn{3}{c}{vehicle: 33.3 / 0.1 / 32.6} \\
+tesi (1 lớp)            & -- & \multicolumn{3}{c}{vehicle: 30.6 / 0.0 / 23.5} \\
+Model VN                & 62.7 / 0.1 / 5.1  & 73.3 / 0.2 / 10.4 & 70.5 / 14.7 / 20.0 & 59.5 / 8.1 / 75.5 \\
+Bangladesh              & 77.8 / 0.1 / 12.1 & 60.2 / 0.3 / 5.4  & 76.8 / 10.0 / 13.8 & 54.1 / 10.8 / 43.5 \\
+COCO YOLO26s            & 55.4 / 0.1 / 3.0  & 55.7 / 0.8 / 6.3  & 66.3 / 6.8 / 26.1  & 45.9 / 0.0 / 42.9 \\
+Model trộn              & 53.1 / 0.5 / 6.8  & 47.1 / 0.3 / 7.6  & 50.0 / 20.5 / 12.5 & 48.6 / 5.4 / 67.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Tăng kích thước ảnh giúp model trộn, nhưng không đủ}
+Với model trộn, tăng ảnh đầu vào từ 640 lên 1280 px giảm bỏ sót xe máy từ 53\,\% xuống
+38\,\% và ô tô từ 47\,\% xuống 27\,\% trên tập đánh giá 1, mà thời gian xử lý gần như
+không đổi (khoảng 32 ms/khung trên RTX 3050, gồm cả đọc ảnh). Cắt ảnh thành 4 ô giảm
+bỏ sót thêm chút ít nhưng chậm gấp 3 lần và báo sai tăng mạnh. Đặt ngưỡng riêng 0.6
+cho xe buýt giảm báo sai xe buýt từ 45\,\% xuống 29\,\%. Điều này cho thấy mô hình
+\emph{có} nhìn thấy nhiều xe nhỏ hơn khi ảnh to hơn, nhưng vấn đề gốc vẫn là khác miền.
+
+\subsubsection{Học trên chính camera iHanoi giảm mạnh tỉ lệ bỏ sót}
+\begin{table}[H]
+\centering
+\caption{Tập đánh giá 2 (215 khung, 23 camera chưa thấy khi huấn luyện, nhãn sửa tay).
+Ô: bỏ sót / nhầm lớp / báo sai (\%).}
+\label{tab:eval2}
+\small
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{ô tô} (1719) & \textbf{xe máy} (2342) & \textbf{xe tải} (402) & \textbf{xe buýt} (154) \\
+\midrule
+Model VN 640           & 62.4 / 0.9 / 19.7 & 62.1 / 0.1 / 7.9  & 68.7 / 22.6 / 45.3 & 61.7 / 15.6 / 25.5 \\
+COCO YOLO26s 640       & 48.0 / 1.4 / 11.6 & 62.6 / 0.3 / 6.0  & 56.7 / 11.9 / 33.0 & 57.1 / 7.8 / 18.2 \\
+Model trộn 640         & 45.8 / 0.3 / 17.0 & 61.2 / 0.4 / 8.6  & 59.7 / 26.1 / 21.9 & 56.5 / 10.4 / 16.4 \\
+Model trộn 1280        & 29.6 / 0.8 / 21.0 & 50.7 / 0.9 / 11.3 & 51.2 / 28.1 / 28.4 & 43.5 / 15.6 / 22.2 \\
+\textbf{Model HN 640}  & \textbf{18.8} / 1.0 / 21.4 & \textbf{19.8} / 0.6 / 20.7 & \textbf{46.5} / 23.4 / 23.9 & \textbf{34.4} / 14.3 / 12.2 \\
+Model HN 1280          & 14.1 / 1.1 / 26.9 & 17.9 / 0.7 / 29.0 & 45.8 / 20.4 / 28.8 & 26.0 / 11.0 / 11.0 \\
+\midrule
+YOLO26x thầy 1280      & 7.9 / 1.9 / 5.2   & 23.4 / 0.6 / 3.2  & 26.9 / 5.7 / 18.6  & 16.9 / 2.6 / 8.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_hn_vs_mix.png}
+\caption{Tỉ lệ bỏ sót và báo sai trên tập đánh giá 2.}
+\label{fig:hnvsmix}
+\end{figure}
+
+Đây là kết quả chính của dự án (Bảng~\ref{tab:eval2}, Hình~\ref{fig:hnvsmix}). So với
+model trộn ở cùng kích thước ảnh 640, model HN:
+\begin{itemize}
+  \item giảm bỏ sót xe máy từ 61.2\,\% xuống \textbf{19.8\,\%} và ô tô từ 45.8\,\%
+        xuống \textbf{18.8\,\%};
+  \item với xe gần (cao $\ge 48$ px), bỏ sót xe máy chỉ còn 13.8\,\% (model trộn: 45\,\%)
+        và ô tô 9.3\,\% (model trộn: 20.8\,\%);
+  \item cải thiện ở \emph{mọi} camera có từ 50 xe máy trở lên: ví dụ Chùa Bộc
+        (C133.06) từ 69.7\,\% xuống 31.7\,\%, Âu Cơ (C079.06) từ 70.9\,\% xuống 9.1\,\%,
+        Huỳnh Thúc Kháng (C136.09) từ 61.1\,\% xuống 14.1\,\%;
+  \item về xe máy, \textbf{trò bỏ sót ít hơn thầy} (19.8\,\% so với 23.4\,\%), dù chỉ
+        học từ nhãn của thầy và chạy ở ảnh nhỏ hơn 4 lần về diện tích.
+\end{itemize}
+Model HN chỉ giảm nhẹ trên tập test Việt Nam cũ (mAP@50--95 từ 0.694 xuống 0.677,
+Bảng~\ref{tab:vntest}), tức là học thêm miền mới mà không quên nhiều miền cũ.
+
+\subsubsection{Báo sai tăng: phần lớn là xe thật chưa có trong nhãn}
+Tỉ lệ báo sai xe máy của model HN tăng từ 8.6\,\% lên 20.7\,\%. Nhóm kiểm tra 471 khung
+xe máy không khớp nhãn nào (trên 2359 khung): chỉ 10 khung là trùng lặp, 116 khung chồng
+lên một xe thật khác, còn 345 khung không có xe thật nào gần đó. Xem bằng mắt thì gần
+như tất cả là \textbf{xe máy thật bị thiếu trong nhãn}, chủ yếu ở xa hoặc bị che một
+phần; chỉ 1--2 trường hợp là người đi bộ. Nghĩa là con số báo sai đang \emph{phóng đại}
+lỗi của model HN, và tỉ lệ bỏ sót thật của các mô hình khác có thể còn cao hơn bảng.
+
+\subsubsection{Các hiện tượng khác}
+\begin{itemize}
+  \item \textbf{Xe tải vẫn yếu:} bỏ sót 46.5\,\% và nhầm lớp 23.4\,\%, chủ yếu nhầm
+        thành ô tô (xe tải nhỏ, xe bán tải). Ranh giới car/truck cũng không thống nhất
+        giữa các bộ dữ liệu; chính nhóm đã sửa 80 nhãn xe tải thành ô tô trên tập đánh
+        giá 2. Thầy YOLO26x cũng bỏ sót 27\,\% xe tải, nên trò khó vượt.
+  \item \textbf{Ảnh 1280 không còn cần với model HN:} bỏ sót giảm thêm ít (xe máy
+        19.8 $\to$ 17.9\,\%) nhưng báo sai tăng mạnh (20.7 $\to$ 29.0\,\%) và với xe gần,
+        bỏ sót còn tăng (13.8 $\to$ 18.7\,\%). Model HN đã học được xe nhỏ ở 640 px, nên
+        nhóm chọn ảnh 640 (nhanh hơn).
+  \item \textbf{Camera vắng hoặc ban đêm:} ở vài camera ít xe (C070.10, C103.06,
+        C106.09, C186.14), bỏ sót ô tô của model HN không giảm, có chỗ còn tăng. Số xe ở
+        đây rất ít (2--24 xe) nên dao động lớn, nhưng cũng có thể do tập HN quay buổi
+        sáng nên thiếu cảnh tối.
+  \item \textbf{Thiên lệch của tập đánh giá:} cả nhãn đánh giá và nhãn huấn luyện HN
+        đều xuất phát từ YOLO26x, nên kết quả có thể ưu ái YOLO26x và model HN ở những
+        xe thầy nhìn thấy. Việc nhóm sửa tay toàn bộ tập 2 (thêm hoặc vẽ lại khoảng 430
+        khung bao) giảm thiên lệch này, và ảnh hưởng ngược lại (xe thầy bỏ sót, nhãn cũng thiếu) làm
+        tăng báo sai chứ không giảm bỏ sót.
+\end{itemize}
+
+% ============================================================
+\section{Kết luận (Conclusion)}
+\label{sec:conclusion}
+
+\subsection{Trả lời câu hỏi nghiên cứu}
+Không có dữ liệu có nhãn từ camera iHanoi, cách hiệu quả nhất nhóm tìm được là
+\textbf{tự thu dữ liệu từ chính các camera, lọc chất lượng tự động, để một mô hình lớn
+gán nhãn và huấn luyện lại mô hình nhỏ}. Từ lúc bắt đầu quay đến khi có kết quả đánh giá, toàn bộ chuỗi chạy tự động trong khoảng 3.5 giờ
+không cần gán tay. Model HN (YOLO26s, ảnh 640) giảm tỉ lệ bỏ sót trên camera chưa thấy
+từ khoảng 46--61\,\% xuống khoảng 19--20\,\% với ô tô và xe máy, và chạy được thời gian
+thực trên GPU laptop.
+
+\subsection{Bài học từ dữ liệu}
+\begin{enumerate}
+  \item \textbf{Điểm test cao không đảm bảo chạy tốt trên camera thật.} Model VN đạt
+        mAP@50 = 0.885 trên tập test nhưng bỏ sót 62\,\% xe trên camera iHanoi. Phải
+        đánh giá trên dữ liệu đích, ở camera chưa thấy.
+  \item \textbf{Dữ liệu đúng miền quan trọng hơn dữ liệu nhiều.} 11\,070 ảnh trộn từ bốn
+        nước chỉ giảm bỏ sót xe máy 1 điểm; 6503 ảnh camera Hà Nội nhãn tự động giảm 41
+        điểm.
+  \item \textbf{Chất lượng thu thập quyết định chất lượng dữ liệu.} Đọc thẳng luồng gốc
+        cho video 12--25 khung/giây, sạch, thay vì 4.8 khung/giây và nhòe khi ghi màn
+        hình; lọc theo từng camera giữ lại được cả camera kém nét.
+  \item \textbf{Phải chống rò rỉ ở mức camera.} Chia theo ảnh làm điểm cao giả; nhóm
+        loại toàn bộ camera đánh giá khỏi dữ liệu huấn luyện.
+  \item \textbf{Nhãn đánh giá cũng có lỗi.} Phân tích báo sai cho thấy nhãn tay vẫn
+        thiếu nhiều xe máy nhỏ; con số cần được đọc cùng cách tạo nhãn.
+\end{enumerate}
+
+\subsection{Hạn chế và hướng phát triển}
+\begin{itemize}
+  \item Bổ sung các xe máy còn thiếu vào nhãn tập đánh giá 2 để đo báo sai chính xác hơn.
+  \item Quay thêm vào buổi tối, giờ cao điểm và ngày mưa; quay lại 49 camera bị lỗi kết nối.
+  \item Cải thiện xe tải: thống nhất định nghĩa car/truck, gán tay thêm xe tải, hoặc dùng
+        nhiều mô hình thầy bỏ phiếu.
+  \item Lặp lại vòng tự huấn luyện: dùng model HN (hoặc thầy mạnh hơn) gán nhãn lại.
+  \item Đếm tay vài đoạn video để đo sai số đếm xe qua vạch.
+\end{itemize}
+
+\subsection{Sản phẩm}
+\begin{itemize}
+  \item Mô hình \texttt{runs/hn\_mix\_yolo26s/weights/best.pt} (khuyến nghị, ảnh 640,
+        ngưỡng 0.35) và \texttt{runs/mix\_4cls\_yolo26s/weights/best.pt}.
+  \item Công cụ quay trực tiếp camera \texttt{record\_direct.py} và chuỗi tự động
+        \texttt{ds\_project/21}--\texttt{23}, \texttt{run\_hn\_pipeline.bat}.
+  \item Phát hiện, theo dõi và đếm xe trên video: \texttt{video\_realtime/run\_video.py}.
+  \item Các script \texttt{01}--\texttt{24} trong \texttt{ds\_project/} tái lập toàn bộ phân tích; kết quả và biểu đồ
+        ở \texttt{ds\_project/outputs/}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{fasterrcnn} S. Ren, K. He, R. Girshick, J. Sun. Faster R-CNN: Towards
+  Real-Time Object Detection with Region Proposal Networks. \emph{NeurIPS}, 2015.
+\bibitem{yolo} J. Redmon, S. Divvala, R. Girshick, A. Farhadi. You Only Look Once:
+  Unified, Real-Time Object Detection. \emph{CVPR}, 2016.
+\bibitem{detr} N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov, S. Zagoruyko.
+  End-to-End Object Detection with Transformers. \emph{ECCV}, 2020.
+\bibitem{ultralytics} Ultralytics. \emph{Ultralytics YOLO}.
+  \url{https://github.com/ultralytics/ultralytics}
+\bibitem{sort} A. Bewley, Z. Ge, L. Ott, F. Ramos, B. Upcroft. Simple Online and
+  Realtime Tracking. \emph{ICIP}, 2016.
+\bibitem{bytetrack} Y. Zhang et al. ByteTrack: Multi-Object Tracking by Associating
+  Every Detection Box. \emph{ECCV}, 2022.
+\bibitem{coco} T.-Y. Lin et al. Microsoft COCO: Common Objects in Context.
+  \emph{ECCV}, 2014.
+\bibitem{kitti} A. Geiger, P. Lenz, R. Urtasun. Are we ready for Autonomous Driving?
+  The KITTI Vision Benchmark Suite. \emph{CVPR}, 2012.
+\bibitem{detrac} L. Wen et al. UA-DETRAC: A New Benchmark and Protocol for Multi-Object
+  Detection and Tracking. \emph{Computer Vision and Image Understanding}, 2020.
+\bibitem{distill} G. Hinton, O. Vinyals, J. Dean. Distilling the Knowledge in a Neural
+  Network. \emph{NIPS Deep Learning Workshop}, 2015.
+\bibitem{noisystudent} Q. Xie, M.-T. Luong, E. Hovy, Q. V. Le. Self-training with
+  Noisy Student improves ImageNet classification. \emph{CVPR}, 2020.
+\bibitem{roboflow} label-tfnxz. \emph{vietnam-vehicle-detection}, phiên bản 1.
+  Roboflow Universe, CC BY 4.0. Truy cập 30/09/2026.
+  \url{https://universe.roboflow.com/label-tfnxz/vietnam-vehicle-detection-f4g7z}
+\bibitem{bdroad} A. Yeafi. \emph{Road Vehicle Images Dataset}. Kaggle.
+\bibitem{vehicleds} \emph{vehicledataset}. Roboflow Universe.
+  \url{https://universe.roboflow.com/ees-workspace-ooaul/vehicledataset-apzab}
+\bibitem{tesi} \emph{tesi}. Roboflow Universe.
+  \url{https://universe.roboflow.com/cv-2022-kyjj6/tesi}
+\bibitem{kaggle534} A. Wagih. \emph{Cars Detection}, phiên bản 1. Kaggle, Apache 2.0.
+  \url{https://www.kaggle.com/datasets/abdallahwagih/cars-detection}
+\end{thebibliography}
+
+\end{document}

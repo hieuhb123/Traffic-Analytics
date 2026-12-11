@@ -1,0 +1,620 @@
+{
+  "COCO zero-shot": {
+    "val": {
+      "images": 201,
+      "instances": 1613,
+      "precision": 0.5722,
+      "recall": 0.6952,
+      "mAP50": 0.6548,
+      "mAP50-95": 0.4309,
+      "per_class": {
+        "car": {
+          "precision": 0.7135,
+          "recall": 0.8476,
+          "mAP50": 0.8466,
+          "mAP50-95": 0.5966
+        },
+        "motorcycle": {
+          "precision": 0.5981,
+          "recall": 0.6469,
+          "mAP50": 0.5667,
+          "mAP50-95": 0.1695
+        },
+        "truck": {
+          "precision": 0.516,
+          "recall": 0.75,
+          "mAP50": 0.7159,
+          "mAP50-95": 0.57
+        },
+        "bus": {
+          "precision": 0.4613,
+          "recall": 0.5361,
+          "mAP50": 0.49,
+          "mAP50-95": 0.3876
+        }
+      }
+    },
+    "test": {
+      "images": 302,
+      "instances": 2338,
+      "precision": 0.6476,
+      "recall": 0.6774,
+      "mAP50": 0.6681,
+      "mAP50-95": 0.435,
+      "per_class": {
+        "car": {
+          "precision": 0.7697,
+          "recall": 0.8482,
+          "mAP50": 0.853,
+          "mAP50-95": 0.6266
+        },
+        "motorcycle": {
+          "precision": 0.6394,
+          "recall": 0.6152,
+          "mAP50": 0.6014,
+          "mAP50-95": 0.1769
+        },
+        "truck": {
+          "precision": 0.5267,
+          "recall": 0.6164,
+          "mAP50": 0.579,
+          "mAP50-95": 0.4404
+        },
+        "bus": {
+          "precision": 0.6545,
+          "recall": 0.6296,
+          "mAP50": 0.6388,
+          "mAP50-95": 0.4962
+        }
+      }
+    },
+    "test_seen_scene": {
+      "images": 215,
+      "instances": 1487,
+      "precision": 0.5419,
+      "recall": 0.5255,
+      "mAP50": 0.5219,
+      "mAP50-95": 0.3216,
+      "per_class": {
+        "car": {
+          "precision": 0.7819,
+          "recall": 0.7894,
+          "mAP50": 0.8331,
+          "mAP50-95": 0.6013
+        },
+        "motorcycle": {
+          "precision": 0.6687,
+          "recall": 0.5741,
+          "mAP50": 0.5982,
+          "mAP50-95": 0.2005
+        },
+        "truck": {
+          "precision": 0.5539,
+          "recall": 0.5385,
+          "mAP50": 0.587,
+          "mAP50-95": 0.4722
+        },
+        "bus": {
+          "precision": 0.163,
+          "recall": 0.2,
+          "mAP50": 0.0693,
+          "mAP50-95": 0.0123
+        }
+      }
+    },
+    "test_new_scene": {
+      "images": 87,
+      "instances": 851,
+      "precision": 0.7005,
+      "recall": 0.7169,
+      "mAP50": 0.7143,
+      "mAP50-95": 0.4699,
+      "per_class": {
+        "car": {
+          "precision": 0.8401,
+          "recall": 0.8838,
+          "mAP50": 0.8931,
+          "mAP50-95": 0.6832
+        },
+        "motorcycle": {
+          "precision": 0.6419,
+          "recall": 0.6181,
+          "mAP50": 0.6127,
+          "mAP50-95": 0.1491
+        },
+        "truck": {
+          "precision": 0.5248,
+          "recall": 0.6383,
+          "mAP50": 0.5867,
+          "mAP50-95": 0.44
+        },
+        "bus": {
+          "precision": 0.7954,
+          "recall": 0.7273,
+          "mAP50": 0.7647,
+          "mAP50-95": 0.6076
+        }
+      }
+    },
+    "test_camera_1920x1080": {
+      "images": 221,
+      "instances": 1522,
+      "precision": 0.6081,
+      "recall": 0.5627,
+      "mAP50": 0.5767,
+      "mAP50-95": 0.3653,
+      "per_class": {
+        "car": {
+          "precision": 0.7831,
+          "recall": 0.7504,
+          "mAP50": 0.8266,
+          "mAP50-95": 0.5956
+        },
+        "motorcycle": {
+          "precision": 0.6871,
+          "recall": 0.5205,
+          "mAP50": 0.5991,
+          "mAP50-95": 0.2027
+        },
+        "truck": {
+          "precision": 0.7628,
+          "recall": 0.7798,
+          "mAP50": 0.8117,
+          "mAP50-95": 0.6506
+        },
+        "bus": {
+          "precision": 0.1995,
+          "recall": 0.2,
+          "mAP50": 0.0693,
+          "mAP50-95": 0.0123
+        }
+      }
+    },
+    "test_other_605px": {
+      "images": 81,
+      "instances": 816,
+      "precision": 0.6603,
+      "recall": 0.6966,
+      "mAP50": 0.6695,
+      "mAP50-95": 0.4332,
+      "per_class": {
+        "car": {
+          "precision": 0.871,
+          "recall": 0.9017,
+          "mAP50": 0.8999,
+          "mAP50-95": 0.6907
+        },
+        "motorcycle": {
+          "precision": 0.6303,
+          "recall": 0.6574,
+          "mAP50": 0.6132,
+          "mAP50-95": 0.1449
+        },
+        "truck": {
+          "precision": 0.3906,
+          "recall": 0.5,
+          "mAP50": 0.3981,
+          "mAP50-95": 0.2884
+        },
+        "bus": {
+          "precision": 0.7492,
+          "recall": 0.7273,
+          "mAP50": 0.7667,
+          "mAP50-95": 0.6086
+        }
+      }
+    }
+  },
+  "Bộ 534 ảnh": {
+    "val": {
+      "images": 201,
+      "instances": 1613,
+      "precision": 0.5596,
+      "recall": 0.4405,
+      "mAP50": 0.4523,
+      "mAP50-95": 0.2742,
+      "per_class": {
+        "car": {
+          "precision": 0.4906,
+          "recall": 0.8144,
+          "mAP50": 0.7381,
+          "mAP50-95": 0.5058
+        },
+        "motorcycle": {
+          "precision": 0.8034,
+          "recall": 0.399,
+          "mAP50": 0.5443,
+          "mAP50-95": 0.2165
+        },
+        "truck": {
+          "precision": 0.841,
+          "recall": 0.1109,
+          "mAP50": 0.1595,
+          "mAP50-95": 0.0907
+        },
+        "bus": {
+          "precision": 0.1034,
+          "recall": 0.4375,
+          "mAP50": 0.3672,
+          "mAP50-95": 0.2837
+        }
+      }
+    },
+    "test": {
+      "images": 302,
+      "instances": 2338,
+      "precision": 0.7611,
+      "recall": 0.4393,
+      "mAP50": 0.5191,
+      "mAP50-95": 0.3241,
+      "per_class": {
+        "car": {
+          "precision": 0.6703,
+          "recall": 0.7464,
+          "mAP50": 0.7548,
+          "mAP50-95": 0.5272
+        },
+        "motorcycle": {
+          "precision": 0.854,
+          "recall": 0.3032,
+          "mAP50": 0.5698,
+          "mAP50-95": 0.2268
+        },
+        "truck": {
+          "precision": 1.0,
+          "recall": 0.0409,
+          "mAP50": 0.1198,
+          "mAP50-95": 0.0693
+        },
+        "bus": {
+          "precision": 0.5202,
+          "recall": 0.6667,
+          "mAP50": 0.6319,
+          "mAP50-95": 0.4731
+        }
+      }
+    },
+    "test_seen_scene": {
+      "images": 215,
+      "instances": 1487,
+      "precision": 0.5552,
+      "recall": 0.2976,
+      "mAP50": 0.3153,
+      "mAP50-95": 0.1867,
+      "per_class": {
+        "car": {
+          "precision": 0.4541,
+          "recall": 0.7833,
+          "mAP50": 0.6959,
+          "mAP50-95": 0.4768
+        },
+        "motorcycle": {
+          "precision": 0.7666,
+          "recall": 0.407,
+          "mAP50": 0.5436,
+          "mAP50-95": 0.2506
+        },
+        "truck": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "mAP50": 0.0216,
+          "mAP50-95": 0.0192
+        },
+        "bus": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mAP50": 0.0,
+          "mAP50-95": 0.0
+        }
+      }
+    },
+    "test_new_scene": {
+      "images": 87,
+      "instances": 851,
+      "precision": 0.7837,
+      "recall": 0.5562,
+      "mAP50": 0.6307,
+      "mAP50-95": 0.3912,
+      "per_class": {
+        "car": {
+          "precision": 0.7173,
+          "recall": 0.9143,
+          "mAP50": 0.8627,
+          "mAP50-95": 0.6281
+        },
+        "motorcycle": {
+          "precision": 0.7926,
+          "recall": 0.3764,
+          "mAP50": 0.6187,
+          "mAP50-95": 0.2001
+        },
+        "truck": {
+          "precision": 1.0,
+          "recall": 0.1013,
+          "mAP50": 0.2136,
+          "mAP50-95": 0.1234
+        },
+        "bus": {
+          "precision": 0.6247,
+          "recall": 0.8328,
+          "mAP50": 0.8277,
+          "mAP50-95": 0.6132
+        }
+      }
+    },
+    "test_camera_1920x1080": {
+      "images": 221,
+      "instances": 1522,
+      "precision": 0.5234,
+      "recall": 0.2781,
+      "mAP50": 0.3132,
+      "mAP50-95": 0.1844,
+      "per_class": {
+        "car": {
+          "precision": 0.4965,
+          "recall": 0.7366,
+          "mAP50": 0.671,
+          "mAP50-95": 0.4584
+        },
+        "motorcycle": {
+          "precision": 0.8068,
+          "recall": 0.3454,
+          "mAP50": 0.5356,
+          "mAP50-95": 0.2511
+        },
+        "truck": {
+          "precision": 0.7905,
+          "recall": 0.0303,
+          "mAP50": 0.0463,
+          "mAP50-95": 0.0283
+        },
+        "bus": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mAP50": 0.0,
+          "mAP50-95": 0.0
+        }
+      }
+    },
+    "test_other_605px": {
+      "images": 81,
+      "instances": 816,
+      "precision": 0.6723,
+      "recall": 0.6273,
+      "mAP50": 0.6534,
+      "mAP50-95": 0.4042,
+      "per_class": {
+        "car": {
+          "precision": 0.6972,
+          "recall": 0.941,
+          "mAP50": 0.9123,
+          "mAP50-95": 0.6663
+        },
+        "motorcycle": {
+          "precision": 0.7327,
+          "recall": 0.5093,
+          "mAP50": 0.6406,
+          "mAP50-95": 0.2011
+        },
+        "truck": {
+          "precision": 0.7209,
+          "recall": 0.15,
+          "mAP50": 0.2509,
+          "mAP50-95": 0.1503
+        },
+        "bus": {
+          "precision": 0.5386,
+          "recall": 0.9091,
+          "mAP50": 0.8097,
+          "mAP50-95": 0.599
+        }
+      }
+    }
+  },
+  "Roboflow (chính)": {
+    "val": {
+      "images": 201,
+      "instances": 1613,
+      "precision": 0.8743,
+      "recall": 0.8046,
+      "mAP50": 0.878,
+      "mAP50-95": 0.6916,
+      "per_class": {
+        "car": {
+          "precision": 0.9488,
+          "recall": 0.8221,
+          "mAP50": 0.9481,
+          "mAP50-95": 0.7802
+        },
+        "motorcycle": {
+          "precision": 0.8894,
+          "recall": 0.844,
+          "mAP50": 0.9282,
+          "mAP50-95": 0.6506
+        },
+        "truck": {
+          "precision": 0.8925,
+          "recall": 0.8646,
+          "mAP50": 0.9206,
+          "mAP50-95": 0.7371
+        },
+        "bus": {
+          "precision": 0.7666,
+          "recall": 0.6875,
+          "mAP50": 0.7152,
+          "mAP50-95": 0.5987
+        }
+      }
+    },
+    "test": {
+      "images": 302,
+      "instances": 2338,
+      "precision": 0.89,
+      "recall": 0.8034,
+      "mAP50": 0.8669,
+      "mAP50-95": 0.6688,
+      "per_class": {
+        "car": {
+          "precision": 0.9471,
+          "recall": 0.8072,
+          "mAP50": 0.9378,
+          "mAP50-95": 0.7626
+        },
+        "motorcycle": {
+          "precision": 0.9058,
+          "recall": 0.8337,
+          "mAP50": 0.9213,
+          "mAP50-95": 0.637
+        },
+        "truck": {
+          "precision": 0.9355,
+          "recall": 0.7948,
+          "mAP50": 0.8707,
+          "mAP50-95": 0.699
+        },
+        "bus": {
+          "precision": 0.7717,
+          "recall": 0.7778,
+          "mAP50": 0.7378,
+          "mAP50-95": 0.5765
+        }
+      }
+    },
+    "test_seen_scene": {
+      "images": 215,
+      "instances": 1487,
+      "precision": 0.7032,
+      "recall": 0.6359,
+      "mAP50": 0.6835,
+      "mAP50-95": 0.5315,
+      "per_class": {
+        "car": {
+          "precision": 0.9471,
+          "recall": 0.8227,
+          "mAP50": 0.9354,
+          "mAP50-95": 0.7664
+        },
+        "motorcycle": {
+          "precision": 0.9148,
+          "recall": 0.9133,
+          "mAP50": 0.9445,
+          "mAP50-95": 0.673
+        },
+        "truck": {
+          "precision": 0.9508,
+          "recall": 0.8077,
+          "mAP50": 0.8368,
+          "mAP50-95": 0.6761
+        },
+        "bus": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mAP50": 0.0173,
+          "mAP50-95": 0.0104
+        }
+      }
+    },
+    "test_new_scene": {
+      "images": 87,
+      "instances": 851,
+      "precision": 0.9223,
+      "recall": 0.849,
+      "mAP50": 0.9228,
+      "mAP50-95": 0.7054,
+      "per_class": {
+        "car": {
+          "precision": 0.9355,
+          "recall": 0.8794,
+          "mAP50": 0.9419,
+          "mAP50-95": 0.7581
+        },
+        "motorcycle": {
+          "precision": 0.8583,
+          "recall": 0.7323,
+          "mAP50": 0.8704,
+          "mAP50-95": 0.5659
+        },
+        "truck": {
+          "precision": 0.9336,
+          "recall": 0.8298,
+          "mAP50": 0.8867,
+          "mAP50-95": 0.7128
+        },
+        "bus": {
+          "precision": 0.9617,
+          "recall": 0.9545,
+          "mAP50": 0.9924,
+          "mAP50-95": 0.7848
+        }
+      }
+    },
+    "test_camera_1920x1080": {
+      "images": 221,
+      "instances": 1522,
+      "precision": 0.6693,
+      "recall": 0.6827,
+      "mAP50": 0.7003,
+      "mAP50-95": 0.5523,
+      "per_class": {
+        "car": {
+          "precision": 0.9144,
+          "recall": 0.883,
+          "mAP50": 0.9409,
+          "mAP50-95": 0.7676
+        },
+        "motorcycle": {
+          "precision": 0.8807,
+          "recall": 0.9422,
+          "mAP50": 0.9458,
+          "mAP50-95": 0.68
+        },
+        "truck": {
+          "precision": 0.8819,
+          "recall": 0.9056,
+          "mAP50": 0.8937,
+          "mAP50-95": 0.7493
+        },
+        "bus": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "mAP50": 0.0208,
+          "mAP50-95": 0.0125
+        }
+      }
+    },
+    "test_other_605px": {
+      "images": 81,
+      "instances": 816,
+      "precision": 0.8788,
+      "recall": 0.8434,
+      "mAP50": 0.8922,
+      "mAP50-95": 0.6709,
+      "per_class": {
+        "car": {
+          "precision": 0.9285,
+          "recall": 0.887,
+          "mAP50": 0.9404,
+          "mAP50-95": 0.7567
+        },
+        "motorcycle": {
+          "precision": 0.839,
+          "recall": 0.7478,
+          "mAP50": 0.8547,
+          "mAP50-95": 0.5373
+        },
+        "truck": {
+          "precision": 0.8869,
+          "recall": 0.7843,
+          "mAP50": 0.8385,
+          "mAP50-95": 0.6538
+        },
+        "bus": {
+          "precision": 0.8607,
+          "recall": 0.9545,
+          "mAP50": 0.9352,
+          "mAP50-95": 0.7356
+        }
+      }
+    }
+  }
+}

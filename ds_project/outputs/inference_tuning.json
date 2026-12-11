@@ -1,0 +1,429 @@
+{
+  "model": "runs\\mix_4cls_yolo26s\\weights\\best.pt",
+  "best_imgsz": 1280,
+  "results": {
+    "imgsz 640": {
+      "ms_per_frame": 32,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 47.1,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 7.6
+        },
+        "motorcycle": {
+          "bo_sot_%": 53.1,
+          "nham_lop_%": 0.5,
+          "bao_sai_%": 6.8
+        },
+        "truck": {
+          "bo_sot_%": 50.0,
+          "nham_lop_%": 20.5,
+          "bao_sai_%": 12.5
+        },
+        "bus": {
+          "bo_sot_%": 48.6,
+          "nham_lop_%": 5.4,
+          "bao_sai_%": 67.3
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 23.4,
+          "nham_lop_%": 0.7,
+          "bao_sai_%": 8.9
+        },
+        "motorcycle": {
+          "bo_sot_%": 38.9,
+          "nham_lop_%": 0.2,
+          "bao_sai_%": 9.2
+        },
+        "truck": {
+          "bo_sot_%": 38.0,
+          "nham_lop_%": 23.4,
+          "bao_sai_%": 13.1
+        },
+        "bus": {
+          "bo_sot_%": 36.7,
+          "nham_lop_%": 6.7,
+          "bao_sai_%": 65.3
+        }
+      }
+    },
+    "imgsz 960": {
+      "ms_per_frame": 27,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 38.8,
+          "nham_lop_%": 0.1,
+          "bao_sai_%": 8.8
+        },
+        "motorcycle": {
+          "bo_sot_%": 49.1,
+          "nham_lop_%": 0.6,
+          "bao_sai_%": 5.0
+        },
+        "truck": {
+          "bo_sot_%": 39.5,
+          "nham_lop_%": 20.5,
+          "bao_sai_%": 6.2
+        },
+        "bus": {
+          "bo_sot_%": 40.5,
+          "nham_lop_%": 2.7,
+          "bao_sai_%": 58.0
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 21.3,
+          "nham_lop_%": 0.2,
+          "bao_sai_%": 12.1
+        },
+        "motorcycle": {
+          "bo_sot_%": 35.5,
+          "nham_lop_%": 0.5,
+          "bao_sai_%": 7.0
+        },
+        "truck": {
+          "bo_sot_%": 32.1,
+          "nham_lop_%": 19.0,
+          "bao_sai_%": 6.9
+        },
+        "bus": {
+          "bo_sot_%": 30.0,
+          "nham_lop_%": 3.3,
+          "bao_sai_%": 52.4
+        }
+      }
+    },
+    "imgsz 1280": {
+      "ms_per_frame": 32,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 27.0,
+          "nham_lop_%": 0.4,
+          "bao_sai_%": 6.1
+        },
+        "motorcycle": {
+          "bo_sot_%": 38.4,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 5.2
+        },
+        "truck": {
+          "bo_sot_%": 35.3,
+          "nham_lop_%": 13.7,
+          "bao_sai_%": 9.3
+        },
+        "bus": {
+          "bo_sot_%": 35.1,
+          "nham_lop_%": 5.4,
+          "bao_sai_%": 45.0
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 19.1,
+          "nham_lop_%": 0.7,
+          "bao_sai_%": 9.6
+        },
+        "motorcycle": {
+          "bo_sot_%": 28.3,
+          "nham_lop_%": 0.2,
+          "bao_sai_%": 7.8
+        },
+        "truck": {
+          "bo_sot_%": 28.5,
+          "nham_lop_%": 11.7,
+          "bao_sai_%": 7.9
+        },
+        "bus": {
+          "bo_sot_%": 26.7,
+          "nham_lop_%": 6.7,
+          "bao_sai_%": 39.4
+        }
+      }
+    },
+    "imgsz 1280 + bus conf 0.5": {
+      "ms_per_frame": 32,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 27.0,
+          "nham_lop_%": 0.4,
+          "bao_sai_%": 6.1
+        },
+        "motorcycle": {
+          "bo_sot_%": 38.4,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 5.2
+        },
+        "truck": {
+          "bo_sot_%": 37.4,
+          "nham_lop_%": 11.6,
+          "bao_sai_%": 9.3
+        },
+        "bus": {
+          "bo_sot_%": 40.5,
+          "nham_lop_%": 5.4,
+          "bao_sai_%": 31.0
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 19.1,
+          "nham_lop_%": 0.7,
+          "bao_sai_%": 9.6
+        },
+        "motorcycle": {
+          "bo_sot_%": 28.3,
+          "nham_lop_%": 0.2,
+          "bao_sai_%": 7.8
+        },
+        "truck": {
+          "bo_sot_%": 28.5,
+          "nham_lop_%": 11.7,
+          "bao_sai_%": 7.9
+        },
+        "bus": {
+          "bo_sot_%": 30.0,
+          "nham_lop_%": 6.7,
+          "bao_sai_%": 29.6
+        }
+      }
+    },
+    "imgsz 1280 + bus conf 0.6": {
+      "ms_per_frame": 32,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 27.0,
+          "nham_lop_%": 0.4,
+          "bao_sai_%": 6.1
+        },
+        "motorcycle": {
+          "bo_sot_%": 38.4,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 5.2
+        },
+        "truck": {
+          "bo_sot_%": 37.4,
+          "nham_lop_%": 11.6,
+          "bao_sai_%": 9.3
+        },
+        "bus": {
+          "bo_sot_%": 40.5,
+          "nham_lop_%": 5.4,
+          "bao_sai_%": 28.6
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 19.1,
+          "nham_lop_%": 0.7,
+          "bao_sai_%": 9.6
+        },
+        "motorcycle": {
+          "bo_sot_%": 28.3,
+          "nham_lop_%": 0.2,
+          "bao_sai_%": 7.8
+        },
+        "truck": {
+          "bo_sot_%": 28.5,
+          "nham_lop_%": 11.7,
+          "bao_sai_%": 7.9
+        },
+        "bus": {
+          "bo_sot_%": 30.0,
+          "nham_lop_%": 6.7,
+          "bao_sai_%": 26.9
+        }
+      }
+    },
+    "imgsz 1280 + bus conf 0.7": {
+      "ms_per_frame": 32,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 27.0,
+          "nham_lop_%": 0.4,
+          "bao_sai_%": 6.1
+        },
+        "motorcycle": {
+          "bo_sot_%": 38.4,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 5.2
+        },
+        "truck": {
+          "bo_sot_%": 38.4,
+          "nham_lop_%": 10.5,
+          "bao_sai_%": 9.3
+        },
+        "bus": {
+          "bo_sot_%": 45.9,
+          "nham_lop_%": 5.4,
+          "bao_sai_%": 25.0
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 19.1,
+          "nham_lop_%": 0.7,
+          "bao_sai_%": 9.6
+        },
+        "motorcycle": {
+          "bo_sot_%": 28.3,
+          "nham_lop_%": 0.2,
+          "bao_sai_%": 7.8
+        },
+        "truck": {
+          "bo_sot_%": 29.9,
+          "nham_lop_%": 10.2,
+          "bao_sai_%": 7.9
+        },
+        "bus": {
+          "bo_sot_%": 33.3,
+          "nham_lop_%": 6.7,
+          "bao_sai_%": 21.7
+        }
+      }
+    },
+    "cắt ô 2x2 + ảnh gốc (640)": {
+      "ms_per_frame": 107,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 29.6,
+          "nham_lop_%": 0.5,
+          "bao_sai_%": 21.5
+        },
+        "motorcycle": {
+          "bo_sot_%": 36.9,
+          "nham_lop_%": 0.4,
+          "bao_sai_%": 12.7
+        },
+        "truck": {
+          "bo_sot_%": 22.1,
+          "nham_lop_%": 39.5,
+          "bao_sai_%": 27.0
+        },
+        "bus": {
+          "bo_sot_%": 32.4,
+          "nham_lop_%": 2.7,
+          "bao_sai_%": 75.3
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 15.4,
+          "nham_lop_%": 0.9,
+          "bao_sai_%": 30.9
+        },
+        "motorcycle": {
+          "bo_sot_%": 22.8,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 17.2
+        },
+        "truck": {
+          "bo_sot_%": 14.6,
+          "nham_lop_%": 37.2,
+          "bao_sai_%": 28.3
+        },
+        "bus": {
+          "bo_sot_%": 26.7,
+          "nham_lop_%": 3.3,
+          "bao_sai_%": 71.6
+        }
+      }
+    },
+    "imgsz 1280 + bỏ phiếu lớp theo track": {
+      "ms_per_frame": null,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 27.0,
+          "nham_lop_%": 0.5,
+          "bao_sai_%": 6.1
+        },
+        "motorcycle": {
+          "bo_sot_%": 38.4,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 5.2
+        },
+        "truck": {
+          "bo_sot_%": 35.3,
+          "nham_lop_%": 14.2,
+          "bao_sai_%": 10.3
+        },
+        "bus": {
+          "bo_sot_%": 35.1,
+          "nham_lop_%": 0.0,
+          "bao_sai_%": 42.9
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 19.1,
+          "nham_lop_%": 0.6,
+          "bao_sai_%": 9.8
+        },
+        "motorcycle": {
+          "bo_sot_%": 28.3,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 7.8
+        },
+        "truck": {
+          "bo_sot_%": 28.5,
+          "nham_lop_%": 11.7,
+          "bao_sai_%": 10.9
+        },
+        "bus": {
+          "bo_sot_%": 26.7,
+          "nham_lop_%": 0.0,
+          "bao_sai_%": 24.1
+        }
+      }
+    },
+    "imgsz 1280 + bỏ phiếu lớp theo track + bus conf 0.6": {
+      "ms_per_frame": null,
+      "Tổng 2 video": {
+        "car": {
+          "bo_sot_%": 27.1,
+          "nham_lop_%": 0.4,
+          "bao_sai_%": 6.1
+        },
+        "motorcycle": {
+          "bo_sot_%": 38.4,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 5.2
+        },
+        "truck": {
+          "bo_sot_%": 38.4,
+          "nham_lop_%": 11.1,
+          "bao_sai_%": 10.3
+        },
+        "bus": {
+          "bo_sot_%": 45.9,
+          "nham_lop_%": 0.0,
+          "bao_sai_%": 23.1
+        }
+      },
+      "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+        "car": {
+          "bo_sot_%": 19.1,
+          "nham_lop_%": 0.6,
+          "bao_sai_%": 9.8
+        },
+        "motorcycle": {
+          "bo_sot_%": 28.3,
+          "nham_lop_%": 0.3,
+          "bao_sai_%": 7.8
+        },
+        "truck": {
+          "bo_sot_%": 28.5,
+          "nham_lop_%": 11.7,
+          "bao_sai_%": 10.9
+        },
+        "bus": {
+          "bo_sot_%": 36.7,
+          "nham_lop_%": 0.0,
+          "bao_sai_%": 13.6
+        }
+      }
+    }
+  }
+}
