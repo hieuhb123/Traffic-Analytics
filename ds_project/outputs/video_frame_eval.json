@@ -1,0 +1,1133 @@
+{
+  "meta": {
+    "frames_per_video": 50,
+    "videos": {
+      "Minh Khai - Tam Trinh (C140.15-PTZ)": "cam209_Minh_Khai_-_Tam_Trinh_-_C140.15.PTZ_2026-12-10T02-50-47.mp4",
+      "CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD)": "cam246_CATP_Phan___nh_Ph_ng-C_a_B_c_-_C053.07-OD_2026-12-10T02-50-47.mp4"
+    },
+    "frame_selection": {
+      "Minh Khai - Tam Trinh (C140.15-PTZ)": {
+        "video": "cam209_Minh_Khai_-_Tam_Trinh_-_C140.15.PTZ_2026-12-10T02-50-47.mp4",
+        "frames_total": 8985,
+        "frames_bad_auto": 6744,
+        "candidates": 70,
+        "excluded_manual": 5,
+        "used": 50
+      },
+      "CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD)": {
+        "video": "cam246_CATP_Phan___nh_Ph_ng-C_a_B_c_-_C053.07-OD_2026-12-10T02-50-47.mp4",
+        "frames_total": 8939,
+        "frames_bad_auto": 0,
+        "candidates": 70,
+        "excluded_manual": 13,
+        "used": 50
+      }
+    },
+    "gt": "tay",
+    "iou": 0.5,
+    "iou_motorcycle": 0.3,
+    "conf": 0.35,
+    "min_gt_height_px": 12,
+    "near_min_height_px": 48,
+    "gt_draft_model": "yolo26x.pt (COCO) imgsz 1280 conf 0.3"
+  },
+  "results": {
+    "vehicledataset": {
+      "weights": "runs/vehicleds_2cls_yolo26s/weights/best.pt",
+      "label_space": [
+        "motorcycle",
+        "vehicle"
+      ],
+      "videos": {
+        "Minh Khai - Tam Trinh (C140.15-PTZ)": {
+          "motorcycle": {
+            "gt": 1131,
+            "tp": 836,
+            "bo_sot": 266,
+            "nham_lop": 29,
+            "pred": 1231,
+            "bao_sai": 395,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 23.5,
+            "nham_lop_%": 2.6,
+            "bao_sai_%": 32.1,
+            "recall_%": 73.9
+          },
+          "vehicle": {
+            "gt": 860,
+            "tp": 551,
+            "bo_sot": 309,
+            "nham_lop": 0,
+            "pred": 945,
+            "bao_sai": 365,
+            "nhan_sai_lop": 29,
+            "bo_sot_%": 35.9,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 41.7,
+            "recall_%": 64.1
+          }
+        },
+        "Tổng 2 video": {
+          "motorcycle": {
+            "gt": 1802,
+            "tp": 1332,
+            "bo_sot": 429,
+            "nham_lop": 41,
+            "pred": 1873,
+            "bao_sai": 539,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 23.8,
+            "nham_lop_%": 2.3,
+            "bao_sai_%": 28.9,
+            "recall_%": 73.9
+          },
+          "vehicle": {
+            "gt": 1424,
+            "tp": 948,
+            "bo_sot": 474,
+            "nham_lop": 2,
+            "pred": 1407,
+            "bao_sai": 418,
+            "nhan_sai_lop": 41,
+            "bo_sot_%": 33.3,
+            "nham_lop_%": 0.1,
+            "bao_sai_%": 32.6,
+            "recall_%": 66.6
+          }
+        },
+        "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+          "motorcycle": {
+            "gt": 992,
+            "tp": 783,
+            "bo_sot": 194,
+            "nham_lop": 15,
+            "pred": 1317,
+            "bao_sai": 534,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 19.6,
+            "nham_lop_%": 1.5,
+            "bao_sai_%": 40.5,
+            "recall_%": 78.9
+          },
+          "vehicle": {
+            "gt": 706,
+            "tp": 498,
+            "bo_sot": 208,
+            "nham_lop": 0,
+            "pred": 922,
+            "bao_sai": 409,
+            "nhan_sai_lop": 15,
+            "bo_sot_%": 29.5,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 46.0,
+            "recall_%": 70.5
+          }
+        },
+        "CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD)": {
+          "motorcycle": {
+            "gt": 671,
+            "tp": 496,
+            "bo_sot": 163,
+            "nham_lop": 12,
+            "pred": 642,
+            "bao_sai": 144,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 24.3,
+            "nham_lop_%": 1.8,
+            "bao_sai_%": 22.7,
+            "recall_%": 73.9
+          },
+          "vehicle": {
+            "gt": 564,
+            "tp": 397,
+            "bo_sot": 165,
+            "nham_lop": 2,
+            "pred": 462,
+            "bao_sai": 53,
+            "nhan_sai_lop": 12,
+            "bo_sot_%": 29.3,
+            "nham_lop_%": 0.4,
+            "bao_sai_%": 14.1,
+            "recall_%": 70.4
+          }
+        }
+      }
+    },
+    "tesi": {
+      "weights": "runs/tesi_1cls_yolo26s/weights/best.pt",
+      "label_space": [
+        "vehicle"
+      ],
+      "videos": {
+        "Minh Khai - Tam Trinh (C140.15-PTZ)": {
+          "vehicle": {
+            "gt": 860,
+            "tp": 560,
+            "bo_sot": 300,
+            "nham_lop": 0,
+            "pred": 794,
+            "bao_sai": 234,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 34.9,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 29.5,
+            "recall_%": 65.1
+          }
+        },
+        "Tổng 2 video": {
+          "vehicle": {
+            "gt": 1424,
+            "tp": 988,
+            "bo_sot": 436,
+            "nham_lop": 0,
+            "pred": 1292,
+            "bao_sai": 304,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 30.6,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 23.5,
+            "recall_%": 69.4
+          }
+        },
+        "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+          "vehicle": {
+            "gt": 706,
+            "tp": 559,
+            "bo_sot": 147,
+            "nham_lop": 0,
+            "pred": 863,
+            "bao_sai": 304,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 20.8,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 35.2,
+            "recall_%": 79.2
+          }
+        },
+        "CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD)": {
+          "vehicle": {
+            "gt": 564,
+            "tp": 428,
+            "bo_sot": 136,
+            "nham_lop": 0,
+            "pred": 498,
+            "bao_sai": 70,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 24.1,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 14.1,
+            "recall_%": 75.9
+          }
+        }
+      }
+    },
+    "roboflow": {
+      "weights": "runs/vehicle_v1_yolo26s/weights/best.pt",
+      "label_space": [
+        "car",
+        "motorcycle",
+        "truck",
+        "bus"
+      ],
+      "videos": {
+        "Minh Khai - Tam Trinh (C140.15-PTZ)": {
+          "car": {
+            "gt": 673,
+            "tp": 135,
+            "bo_sot": 538,
+            "nham_lop": 0,
+            "pred": 165,
+            "bao_sai": 14,
+            "nhan_sai_lop": 16,
+            "bo_sot_%": 79.9,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 18.2,
+            "recall_%": 20.1
+          },
+          "motorcycle": {
+            "gt": 1131,
+            "tp": 402,
+            "bo_sot": 728,
+            "nham_lop": 1,
+            "pred": 423,
+            "bao_sai": 21,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 64.4,
+            "nham_lop_%": 0.1,
+            "bao_sai_%": 5.0,
+            "recall_%": 35.5
+          },
+          "truck": {
+            "gt": 160,
+            "tp": 19,
+            "bo_sot": 117,
+            "nham_lop": 24,
+            "pred": 23,
+            "bao_sai": 4,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 73.1,
+            "nham_lop_%": 15.0,
+            "bao_sai_%": 17.4,
+            "recall_%": 11.9
+          },
+          "bus": {
+            "gt": 27,
+            "tp": 6,
+            "bo_sot": 18,
+            "nham_lop": 3,
+            "pred": 37,
+            "bao_sai": 19,
+            "nhan_sai_lop": 12,
+            "bo_sot_%": 66.7,
+            "nham_lop_%": 11.1,
+            "bao_sai_%": 83.8,
+            "recall_%": 22.2
+          }
+        },
+        "Tổng 2 video": {
+          "car": {
+            "gt": 1197,
+            "tp": 318,
+            "bo_sot": 877,
+            "nham_lop": 2,
+            "pred": 355,
+            "bao_sai": 18,
+            "nhan_sai_lop": 19,
+            "bo_sot_%": 73.3,
+            "nham_lop_%": 0.2,
+            "bao_sai_%": 10.4,
+            "recall_%": 26.6
+          },
+          "motorcycle": {
+            "gt": 1802,
+            "tp": 672,
+            "bo_sot": 1129,
+            "nham_lop": 1,
+            "pred": 708,
+            "bao_sai": 36,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 62.7,
+            "nham_lop_%": 0.1,
+            "bao_sai_%": 5.1,
+            "recall_%": 37.3
+          },
+          "truck": {
+            "gt": 190,
+            "tp": 28,
+            "bo_sot": 134,
+            "nham_lop": 28,
+            "pred": 35,
+            "bao_sai": 6,
+            "nhan_sai_lop": 1,
+            "bo_sot_%": 70.5,
+            "nham_lop_%": 14.7,
+            "bao_sai_%": 20.0,
+            "recall_%": 14.7
+          },
+          "bus": {
+            "gt": 37,
+            "tp": 12,
+            "bo_sot": 22,
+            "nham_lop": 3,
+            "pred": 49,
+            "bao_sai": 23,
+            "nhan_sai_lop": 14,
+            "bo_sot_%": 59.5,
+            "nham_lop_%": 8.1,
+            "bao_sai_%": 75.5,
+            "recall_%": 32.4
+          }
+        },
+        "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+          "car": {
+            "gt": 539,
+            "tp": 248,
+            "bo_sot": 289,
+            "nham_lop": 2,
+            "pred": 284,
+            "bao_sai": 18,
+            "nhan_sai_lop": 18,
+            "bo_sot_%": 53.6,
+            "nham_lop_%": 0.4,
+            "bao_sai_%": 12.7,
+            "recall_%": 46.0
+          },
+          "motorcycle": {
+            "gt": 992,
+            "tp": 449,
+            "bo_sot": 543,
+            "nham_lop": 0,
+            "pred": 485,
+            "bao_sai": 36,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 54.7,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 7.4,
+            "recall_%": 45.3
+          },
+          "truck": {
+            "gt": 137,
+            "tp": 28,
+            "bo_sot": 81,
+            "nham_lop": 28,
+            "pred": 35,
+            "bao_sai": 6,
+            "nhan_sai_lop": 1,
+            "bo_sot_%": 59.1,
+            "nham_lop_%": 20.4,
+            "bao_sai_%": 20.0,
+            "recall_%": 20.4
+          },
+          "bus": {
+            "gt": 30,
+            "tp": 12,
+            "bo_sot": 15,
+            "nham_lop": 3,
+            "pred": 49,
+            "bao_sai": 23,
+            "nhan_sai_lop": 14,
+            "bo_sot_%": 50.0,
+            "nham_lop_%": 10.0,
+            "bao_sai_%": 75.5,
+            "recall_%": 40.0
+          }
+        },
+        "CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD)": {
+          "car": {
+            "gt": 524,
+            "tp": 183,
+            "bo_sot": 339,
+            "nham_lop": 2,
+            "pred": 190,
+            "bao_sai": 4,
+            "nhan_sai_lop": 3,
+            "bo_sot_%": 64.7,
+            "nham_lop_%": 0.4,
+            "bao_sai_%": 3.7,
+            "recall_%": 34.9
+          },
+          "motorcycle": {
+            "gt": 671,
+            "tp": 270,
+            "bo_sot": 401,
+            "nham_lop": 0,
+            "pred": 285,
+            "bao_sai": 15,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 59.8,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 5.3,
+            "recall_%": 40.2
+          },
+          "truck": {
+            "gt": 30,
+            "tp": 9,
+            "bo_sot": 17,
+            "nham_lop": 4,
+            "pred": 12,
+            "bao_sai": 2,
+            "nhan_sai_lop": 1,
+            "bo_sot_%": 56.7,
+            "nham_lop_%": 13.3,
+            "bao_sai_%": 25.0,
+            "recall_%": 30.0
+          },
+          "bus": {
+            "gt": 10,
+            "tp": 6,
+            "bo_sot": 4,
+            "nham_lop": 0,
+            "pred": 12,
+            "bao_sai": 4,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 40.0,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 50.0,
+            "recall_%": 60.0
+          }
+        }
+      }
+    },
+    "bd": {
+      "weights": "runs/roadvehicle_4cls_yolo26s/weights/best.pt",
+      "label_space": [
+        "car",
+        "motorcycle",
+        "truck",
+        "bus"
+      ],
+      "videos": {
+        "Minh Khai - Tam Trinh (C140.15-PTZ)": {
+          "car": {
+            "gt": 673,
+            "tp": 263,
+            "bo_sot": 410,
+            "nham_lop": 0,
+            "pred": 283,
+            "bao_sai": 7,
+            "nhan_sai_lop": 13,
+            "bo_sot_%": 60.9,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 7.1,
+            "recall_%": 39.1
+          },
+          "motorcycle": {
+            "gt": 1131,
+            "tp": 153,
+            "bo_sot": 978,
+            "nham_lop": 0,
+            "pred": 191,
+            "bao_sai": 38,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 86.5,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 19.9,
+            "recall_%": 13.5
+          },
+          "truck": {
+            "gt": 160,
+            "tp": 20,
+            "bo_sot": 125,
+            "nham_lop": 15,
+            "pred": 21,
+            "bao_sai": 1,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 78.1,
+            "nham_lop_%": 9.4,
+            "bao_sai_%": 4.8,
+            "recall_%": 12.5
+          },
+          "bus": {
+            "gt": 27,
+            "tp": 7,
+            "bo_sot": 16,
+            "nham_lop": 4,
+            "pred": 13,
+            "bao_sai": 0,
+            "nhan_sai_lop": 6,
+            "bo_sot_%": 59.3,
+            "nham_lop_%": 14.8,
+            "bao_sai_%": 46.2,
+            "recall_%": 25.9
+          }
+        },
+        "Tổng 2 video": {
+          "car": {
+            "gt": 1197,
+            "tp": 473,
+            "bo_sot": 721,
+            "nham_lop": 3,
+            "pred": 500,
+            "bao_sai": 12,
+            "nhan_sai_lop": 15,
+            "bo_sot_%": 60.2,
+            "nham_lop_%": 0.3,
+            "bao_sai_%": 5.4,
+            "recall_%": 39.5
+          },
+          "motorcycle": {
+            "gt": 1802,
+            "tp": 398,
+            "bo_sot": 1402,
+            "nham_lop": 2,
+            "pred": 453,
+            "bao_sai": 54,
+            "nhan_sai_lop": 1,
+            "bo_sot_%": 77.8,
+            "nham_lop_%": 0.1,
+            "bao_sai_%": 12.1,
+            "recall_%": 22.1
+          },
+          "truck": {
+            "gt": 190,
+            "tp": 25,
+            "bo_sot": 146,
+            "nham_lop": 19,
+            "pred": 29,
+            "bao_sai": 2,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 76.8,
+            "nham_lop_%": 10.0,
+            "bao_sai_%": 13.8,
+            "recall_%": 13.2
+          },
+          "bus": {
+            "gt": 37,
+            "tp": 13,
+            "bo_sot": 20,
+            "nham_lop": 4,
+            "pred": 23,
+            "bao_sai": 0,
+            "nhan_sai_lop": 10,
+            "bo_sot_%": 54.1,
+            "nham_lop_%": 10.8,
+            "bao_sai_%": 43.5,
+            "recall_%": 35.1
+          }
+        },
+        "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+          "car": {
+            "gt": 539,
+            "tp": 352,
+            "bo_sot": 184,
+            "nham_lop": 3,
+            "pred": 376,
+            "bao_sai": 12,
+            "nhan_sai_lop": 12,
+            "bo_sot_%": 34.1,
+            "nham_lop_%": 0.6,
+            "bao_sai_%": 6.4,
+            "recall_%": 65.3
+          },
+          "motorcycle": {
+            "gt": 992,
+            "tp": 226,
+            "bo_sot": 764,
+            "nham_lop": 2,
+            "pred": 281,
+            "bao_sai": 54,
+            "nhan_sai_lop": 1,
+            "bo_sot_%": 77.0,
+            "nham_lop_%": 0.2,
+            "bao_sai_%": 19.6,
+            "recall_%": 22.8
+          },
+          "truck": {
+            "gt": 137,
+            "tp": 24,
+            "bo_sot": 97,
+            "nham_lop": 16,
+            "pred": 28,
+            "bao_sai": 2,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 70.8,
+            "nham_lop_%": 11.7,
+            "bao_sai_%": 14.3,
+            "recall_%": 17.5
+          },
+          "bus": {
+            "gt": 30,
+            "tp": 13,
+            "bo_sot": 13,
+            "nham_lop": 4,
+            "pred": 23,
+            "bao_sai": 0,
+            "nhan_sai_lop": 10,
+            "bo_sot_%": 43.3,
+            "nham_lop_%": 13.3,
+            "bao_sai_%": 43.5,
+            "recall_%": 43.3
+          }
+        },
+        "CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD)": {
+          "car": {
+            "gt": 524,
+            "tp": 210,
+            "bo_sot": 311,
+            "nham_lop": 3,
+            "pred": 217,
+            "bao_sai": 5,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 59.4,
+            "nham_lop_%": 0.6,
+            "bao_sai_%": 3.2,
+            "recall_%": 40.1
+          },
+          "motorcycle": {
+            "gt": 671,
+            "tp": 245,
+            "bo_sot": 424,
+            "nham_lop": 2,
+            "pred": 262,
+            "bao_sai": 16,
+            "nhan_sai_lop": 1,
+            "bo_sot_%": 63.2,
+            "nham_lop_%": 0.3,
+            "bao_sai_%": 6.5,
+            "recall_%": 36.5
+          },
+          "truck": {
+            "gt": 30,
+            "tp": 5,
+            "bo_sot": 21,
+            "nham_lop": 4,
+            "pred": 8,
+            "bao_sai": 1,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 70.0,
+            "nham_lop_%": 13.3,
+            "bao_sai_%": 37.5,
+            "recall_%": 16.7
+          },
+          "bus": {
+            "gt": 10,
+            "tp": 6,
+            "bo_sot": 4,
+            "nham_lop": 0,
+            "pred": 10,
+            "bao_sai": 0,
+            "nhan_sai_lop": 4,
+            "bo_sot_%": 40.0,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 40.0,
+            "recall_%": 60.0
+          }
+        }
+      }
+    },
+    "coco yolo26s": {
+      "weights": "yolo26s.pt",
+      "label_space": [
+        "car",
+        "motorcycle",
+        "truck",
+        "bus"
+      ],
+      "videos": {
+        "Minh Khai - Tam Trinh (C140.15-PTZ)": {
+          "car": {
+            "gt": 673,
+            "tp": 217,
+            "bo_sot": 454,
+            "nham_lop": 2,
+            "pred": 245,
+            "bao_sai": 25,
+            "nhan_sai_lop": 3,
+            "bo_sot_%": 67.5,
+            "nham_lop_%": 0.3,
+            "bao_sai_%": 11.4,
+            "recall_%": 32.2
+          },
+          "motorcycle": {
+            "gt": 1131,
+            "tp": 454,
+            "bo_sot": 675,
+            "nham_lop": 2,
+            "pred": 466,
+            "bao_sai": 12,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 59.7,
+            "nham_lop_%": 0.2,
+            "bao_sai_%": 2.6,
+            "recall_%": 40.1
+          },
+          "truck": {
+            "gt": 160,
+            "tp": 38,
+            "bo_sot": 113,
+            "nham_lop": 9,
+            "pred": 49,
+            "bao_sai": 9,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 70.6,
+            "nham_lop_%": 5.6,
+            "bao_sai_%": 22.4,
+            "recall_%": 23.8
+          },
+          "bus": {
+            "gt": 27,
+            "tp": 14,
+            "bo_sot": 13,
+            "nham_lop": 0,
+            "pred": 29,
+            "bao_sai": 7,
+            "nhan_sai_lop": 8,
+            "bo_sot_%": 48.1,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 51.7,
+            "recall_%": 51.9
+          }
+        },
+        "Tổng 2 video": {
+          "car": {
+            "gt": 1197,
+            "tp": 521,
+            "bo_sot": 667,
+            "nham_lop": 9,
+            "pred": 556,
+            "bao_sai": 28,
+            "nhan_sai_lop": 7,
+            "bo_sot_%": 55.7,
+            "nham_lop_%": 0.8,
+            "bao_sai_%": 6.3,
+            "recall_%": 43.5
+          },
+          "motorcycle": {
+            "gt": 1802,
+            "tp": 802,
+            "bo_sot": 998,
+            "nham_lop": 2,
+            "pred": 827,
+            "bao_sai": 21,
+            "nhan_sai_lop": 4,
+            "bo_sot_%": 55.4,
+            "nham_lop_%": 0.1,
+            "bao_sai_%": 3.0,
+            "recall_%": 44.5
+          },
+          "truck": {
+            "gt": 190,
+            "tp": 51,
+            "bo_sot": 126,
+            "nham_lop": 13,
+            "pred": 69,
+            "bao_sai": 13,
+            "nhan_sai_lop": 5,
+            "bo_sot_%": 66.3,
+            "nham_lop_%": 6.8,
+            "bao_sai_%": 26.1,
+            "recall_%": 26.8
+          },
+          "bus": {
+            "gt": 37,
+            "tp": 20,
+            "bo_sot": 17,
+            "nham_lop": 0,
+            "pred": 35,
+            "bao_sai": 7,
+            "nhan_sai_lop": 8,
+            "bo_sot_%": 45.9,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 42.9,
+            "recall_%": 54.1
+          }
+        },
+        "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+          "car": {
+            "gt": 539,
+            "tp": 396,
+            "bo_sot": 135,
+            "nham_lop": 8,
+            "pred": 426,
+            "bao_sai": 28,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 25.0,
+            "nham_lop_%": 1.5,
+            "bao_sai_%": 7.0,
+            "recall_%": 73.5
+          },
+          "motorcycle": {
+            "gt": 992,
+            "tp": 596,
+            "bo_sot": 396,
+            "nham_lop": 0,
+            "pred": 620,
+            "bao_sai": 21,
+            "nhan_sai_lop": 3,
+            "bo_sot_%": 39.9,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 3.9,
+            "recall_%": 60.1
+          },
+          "truck": {
+            "gt": 137,
+            "tp": 51,
+            "bo_sot": 76,
+            "nham_lop": 10,
+            "pred": 69,
+            "bao_sai": 13,
+            "nhan_sai_lop": 5,
+            "bo_sot_%": 55.5,
+            "nham_lop_%": 7.3,
+            "bao_sai_%": 26.1,
+            "recall_%": 37.2
+          },
+          "bus": {
+            "gt": 30,
+            "tp": 20,
+            "bo_sot": 10,
+            "nham_lop": 0,
+            "pred": 35,
+            "bao_sai": 7,
+            "nhan_sai_lop": 8,
+            "bo_sot_%": 33.3,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 42.9,
+            "recall_%": 66.7
+          }
+        },
+        "CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD)": {
+          "car": {
+            "gt": 524,
+            "tp": 304,
+            "bo_sot": 213,
+            "nham_lop": 7,
+            "pred": 311,
+            "bao_sai": 3,
+            "nhan_sai_lop": 4,
+            "bo_sot_%": 40.6,
+            "nham_lop_%": 1.3,
+            "bao_sai_%": 2.3,
+            "recall_%": 58.0
+          },
+          "motorcycle": {
+            "gt": 671,
+            "tp": 348,
+            "bo_sot": 323,
+            "nham_lop": 0,
+            "pred": 361,
+            "bao_sai": 9,
+            "nhan_sai_lop": 4,
+            "bo_sot_%": 48.1,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 3.6,
+            "recall_%": 51.9
+          },
+          "truck": {
+            "gt": 30,
+            "tp": 13,
+            "bo_sot": 13,
+            "nham_lop": 4,
+            "pred": 20,
+            "bao_sai": 4,
+            "nhan_sai_lop": 3,
+            "bo_sot_%": 43.3,
+            "nham_lop_%": 13.3,
+            "bao_sai_%": 35.0,
+            "recall_%": 43.3
+          },
+          "bus": {
+            "gt": 10,
+            "tp": 6,
+            "bo_sot": 4,
+            "nham_lop": 0,
+            "pred": 6,
+            "bao_sai": 0,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 40.0,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 0.0,
+            "recall_%": 60.0
+          }
+        }
+      }
+    },
+    "mix (VN+BD+vehicleds+tesi)": {
+      "weights": "runs/mix_4cls_yolo26s/weights/best.pt",
+      "label_space": [
+        "car",
+        "motorcycle",
+        "truck",
+        "bus"
+      ],
+      "videos": {
+        "Minh Khai - Tam Trinh (C140.15-PTZ)": {
+          "car": {
+            "gt": 673,
+            "tp": 377,
+            "bo_sot": 296,
+            "nham_lop": 0,
+            "pred": 424,
+            "bao_sai": 29,
+            "nhan_sai_lop": 18,
+            "bo_sot_%": 44.0,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 11.1,
+            "recall_%": 56.0
+          },
+          "motorcycle": {
+            "gt": 1131,
+            "tp": 554,
+            "bo_sot": 570,
+            "nham_lop": 7,
+            "pred": 607,
+            "bao_sai": 53,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 50.4,
+            "nham_lop_%": 0.6,
+            "bao_sai_%": 8.7,
+            "recall_%": 49.0
+          },
+          "truck": {
+            "gt": 160,
+            "tp": 41,
+            "bo_sot": 80,
+            "nham_lop": 39,
+            "pred": 41,
+            "bao_sai": 0,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 50.0,
+            "nham_lop_%": 24.4,
+            "bao_sai_%": 0.0,
+            "recall_%": 25.6
+          },
+          "bus": {
+            "gt": 27,
+            "tp": 11,
+            "bo_sot": 16,
+            "nham_lop": 0,
+            "pred": 43,
+            "bao_sai": 4,
+            "nhan_sai_lop": 28,
+            "bo_sot_%": 59.3,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 74.4,
+            "recall_%": 40.7
+          }
+        },
+        "Tổng 2 video": {
+          "car": {
+            "gt": 1197,
+            "tp": 629,
+            "bo_sot": 564,
+            "nham_lop": 4,
+            "pred": 681,
+            "bao_sai": 32,
+            "nhan_sai_lop": 20,
+            "bo_sot_%": 47.1,
+            "nham_lop_%": 0.3,
+            "bao_sai_%": 7.6,
+            "recall_%": 52.5
+          },
+          "motorcycle": {
+            "gt": 1802,
+            "tp": 837,
+            "bo_sot": 956,
+            "nham_lop": 9,
+            "pred": 898,
+            "bao_sai": 61,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 53.1,
+            "nham_lop_%": 0.5,
+            "bao_sai_%": 6.8,
+            "recall_%": 46.4
+          },
+          "truck": {
+            "gt": 190,
+            "tp": 56,
+            "bo_sot": 95,
+            "nham_lop": 39,
+            "pred": 64,
+            "bao_sai": 2,
+            "nhan_sai_lop": 6,
+            "bo_sot_%": 50.0,
+            "nham_lop_%": 20.5,
+            "bao_sai_%": 12.5,
+            "recall_%": 29.5
+          },
+          "bus": {
+            "gt": 37,
+            "tp": 17,
+            "bo_sot": 18,
+            "nham_lop": 2,
+            "pred": 52,
+            "bao_sai": 7,
+            "nhan_sai_lop": 28,
+            "bo_sot_%": 48.6,
+            "nham_lop_%": 5.4,
+            "bao_sai_%": 67.3,
+            "recall_%": 45.9
+          }
+        },
+        "Tổng 2 video — chỉ xe gần (box cao ≥ 48px)": {
+          "car": {
+            "gt": 539,
+            "tp": 409,
+            "bo_sot": 126,
+            "nham_lop": 4,
+            "pred": 449,
+            "bao_sai": 31,
+            "nhan_sai_lop": 9,
+            "bo_sot_%": 23.4,
+            "nham_lop_%": 0.7,
+            "bao_sai_%": 8.9,
+            "recall_%": 75.9
+          },
+          "motorcycle": {
+            "gt": 992,
+            "tp": 604,
+            "bo_sot": 386,
+            "nham_lop": 2,
+            "pred": 665,
+            "bao_sai": 61,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 38.9,
+            "nham_lop_%": 0.2,
+            "bao_sai_%": 9.2,
+            "recall_%": 60.9
+          },
+          "truck": {
+            "gt": 137,
+            "tp": 53,
+            "bo_sot": 52,
+            "nham_lop": 32,
+            "pred": 61,
+            "bao_sai": 2,
+            "nhan_sai_lop": 6,
+            "bo_sot_%": 38.0,
+            "nham_lop_%": 23.4,
+            "bao_sai_%": 13.1,
+            "recall_%": 38.7
+          },
+          "bus": {
+            "gt": 30,
+            "tp": 17,
+            "bo_sot": 11,
+            "nham_lop": 2,
+            "pred": 49,
+            "bao_sai": 7,
+            "nhan_sai_lop": 25,
+            "bo_sot_%": 36.7,
+            "nham_lop_%": 6.7,
+            "bao_sai_%": 65.3,
+            "recall_%": 56.7
+          }
+        },
+        "CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD)": {
+          "car": {
+            "gt": 524,
+            "tp": 252,
+            "bo_sot": 268,
+            "nham_lop": 4,
+            "pred": 257,
+            "bao_sai": 3,
+            "nhan_sai_lop": 2,
+            "bo_sot_%": 51.1,
+            "nham_lop_%": 0.8,
+            "bao_sai_%": 1.9,
+            "recall_%": 48.1
+          },
+          "motorcycle": {
+            "gt": 671,
+            "tp": 283,
+            "bo_sot": 386,
+            "nham_lop": 2,
+            "pred": 291,
+            "bao_sai": 8,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 57.5,
+            "nham_lop_%": 0.3,
+            "bao_sai_%": 2.7,
+            "recall_%": 42.2
+          },
+          "truck": {
+            "gt": 30,
+            "tp": 15,
+            "bo_sot": 15,
+            "nham_lop": 0,
+            "pred": 23,
+            "bao_sai": 2,
+            "nhan_sai_lop": 6,
+            "bo_sot_%": 50.0,
+            "nham_lop_%": 0.0,
+            "bao_sai_%": 34.8,
+            "recall_%": 50.0
+          },
+          "bus": {
+            "gt": 10,
+            "tp": 6,
+            "bo_sot": 2,
+            "nham_lop": 2,
+            "pred": 9,
+            "bao_sai": 3,
+            "nhan_sai_lop": 0,
+            "bo_sot_%": 20.0,
+            "nham_lop_%": 20.0,
+            "bao_sai_%": 33.3,
+            "recall_%": 60.0
+          }
+        }
+      }
+    }
+  }
+}

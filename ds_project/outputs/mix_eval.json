@@ -1,0 +1,100 @@
+{
+  "mix_4cls_yolo26s": {
+    "VN test": {
+      "P": 0.8697,
+      "R": 0.832,
+      "mAP50": 0.8921,
+      "mAP5095": 0.6942,
+      "per_class_mAP5095": {
+        "car": 0.7675,
+        "motorcycle": 0.6442,
+        "truck": 0.7149,
+        "bus": 0.6502
+      }
+    },
+    "BD valid": {
+      "P": 0.7291,
+      "R": 0.5766,
+      "mAP50": 0.6523,
+      "mAP5095": 0.3823,
+      "per_class_mAP5095": {
+        "car": 0.5726,
+        "motorcycle": 0.1796,
+        "truck": 0.3397,
+        "bus": 0.4373
+      }
+    },
+    "vehicleds valid": {
+      "P": 0.9048,
+      "R": 0.8527,
+      "mAP50": 0.9095,
+      "mAP5095": 0.6802,
+      "per_class_mAP5095": {
+        "car": 0.679,
+        "motorcycle": 0.5416,
+        "truck": 0.6901,
+        "bus": 0.8099
+      }
+    },
+    "tesi valid": {
+      "P": 0.6798,
+      "R": 0.6896,
+      "mAP50": 0.7104,
+      "mAP5095": 0.4845,
+      "per_class_mAP5095": {
+        "car": 0.5275,
+        "truck": 0.4357,
+        "bus": 0.4903
+      }
+    }
+  },
+  "vehicle_v1 (VN, truoc khi tron)": {
+    "VN test": {
+      "P": 0.8691,
+      "R": 0.8536,
+      "mAP50": 0.8854,
+      "mAP5095": 0.6836,
+      "per_class_mAP5095": {
+        "car": 0.7697,
+        "motorcycle": 0.6416,
+        "truck": 0.7142,
+        "bus": 0.609
+      }
+    },
+    "BD valid": {
+      "P": 0.4709,
+      "R": 0.219,
+      "mAP50": 0.2164,
+      "mAP5095": 0.1012,
+      "per_class_mAP5095": {
+        "car": 0.2632,
+        "motorcycle": 0.0916,
+        "truck": 0.0165,
+        "bus": 0.0334
+      }
+    },
+    "vehicleds valid": {
+      "P": 0.7739,
+      "R": 0.444,
+      "mAP50": 0.5327,
+      "mAP5095": 0.3191,
+      "per_class_mAP5095": {
+        "car": 0.4117,
+        "motorcycle": 0.2042,
+        "truck": 0.3099,
+        "bus": 0.3504
+      }
+    },
+    "tesi valid": {
+      "P": 0.6391,
+      "R": 0.2341,
+      "mAP50": 0.255,
+      "mAP5095": 0.16,
+      "per_class_mAP5095": {
+        "car": 0.1861,
+        "truck": 0.1855,
+        "bus": 0.1084
+      }
+    }
+  }
+}
