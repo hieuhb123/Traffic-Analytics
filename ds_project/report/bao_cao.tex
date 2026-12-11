@@ -600,8 +600,8 @@ Model VN 640           & 62.4 / 0.9 / 19.7 & 62.1 / 0.1 / 7.9  & 68.7 / 22.6 / 4
 COCO YOLO26s 640       & 48.0 / 1.4 / 11.6 & 62.6 / 0.3 / 6.0  & 56.7 / 11.9 / 33.0 & 57.1 / 7.8 / 18.2 \\
 Model trộn 640         & 45.8 / 0.3 / 17.0 & 61.2 / 0.4 / 8.6  & 59.7 / 26.1 / 21.9 & 56.5 / 10.4 / 16.4 \\
 Model trộn 1280        & 29.6 / 0.8 / 21.0 & 50.7 / 0.9 / 11.3 & 51.2 / 28.1 / 28.4 & 43.5 / 15.6 / 22.2 \\
-\textbf{Model HN 640}  & \textbf{18.8} / 1.0 / 21.4 & \textbf{19.8} / 0.6 / 20.7 & \textbf{46.5} / 23.4 / 23.9 & \textbf{34.4} / 14.3 / 12.2 \\
-Model HN 1280          & 14.1 / 1.1 / 26.9 & 17.9 / 0.7 / 29.0 & 45.8 / 20.4 / 28.8 & 26.0 / 11.0 / 11.0 \\
+Model HN 640           & 18.8 / 1.0 / 21.4 & 19.8 / 0.6 / 20.7 & 46.5 / 23.4 / 23.9 & 34.4 / 14.3 / 12.2 \\
+\textbf{Model HN 1280} & \textbf{14.1} / 1.1 / 26.9 & \textbf{17.9} / 0.7 / 29.0 & \textbf{45.8} / 20.4 / 28.8 & \textbf{26.0} / 11.0 / 11.0 \\
 \midrule
 YOLO26x thầy 1280      & 7.9 / 1.9 / 5.2   & 23.4 / 0.6 / 3.2  & 26.9 / 5.7 / 18.6  & 16.9 / 2.6 / 8.1 \\
 \bottomrule
@@ -645,10 +645,14 @@ lỗi của model HN, và tỉ lệ bỏ sót thật của các mô hình khác 
         thành ô tô (xe tải nhỏ, xe bán tải). Ranh giới car/truck cũng không thống nhất
         giữa các bộ dữ liệu; chính nhóm đã sửa 80 nhãn xe tải thành ô tô trên tập đánh
         giá 2. Thầy YOLO26x cũng bỏ sót 27\,\% xe tải, nên trò khó vượt.
-  \item \textbf{Ảnh 1280 không còn cần với model HN:} bỏ sót giảm thêm ít (xe máy
-        19.8 $\to$ 17.9\,\%) nhưng báo sai tăng mạnh (20.7 $\to$ 29.0\,\%) và với xe gần,
-        bỏ sót còn tăng (13.8 $\to$ 18.7\,\%). Model HN đã học được xe nhỏ ở 640 px, nên
-        nhóm chọn ảnh 640 (nhanh hơn).
+  \item \textbf{Với model HN, ảnh 1280 không còn lợi rõ như với model trộn:} bỏ sót
+        chung giảm thêm ít (xe máy 19.8 $\to$ 17.9\,\%) nhưng báo sai tăng (20.7 $\to$
+        29.0\,\%), và với xe gần bỏ sót còn tăng (13.8 $\to$ 18.7\,\%). Model HN đã học
+        được xe nhỏ ở 640 px; chạy ở 1280 thì xe gần to gấp đôi so với lúc huấn luyện nên
+        bị nhận kém hơn. Dù vậy, 1280 có tỉ lệ bỏ sót chung thấp nhất ở cả bốn lớp
+        (xe buýt 34.4 $\to$ 26.0\,\%), và một phần báo sai tăng thêm có thể là xe ở xa
+        thật bị thiếu trong nhãn. Nhóm chọn \textbf{model HN ở ảnh 1280} làm cấu hình
+        chính (mục~\ref{sec:conclusion}).
   \item \textbf{Camera vắng hoặc ban đêm:} ở vài camera ít xe (C070.10, C103.06,
         C106.09, C186.14), bỏ sót ô tô của model HN không giảm, có chỗ còn tăng. Số xe ở
         đây rất ít (2--24 xe) nên dao động lớn, nhưng cũng có thể do tập HN quay buổi
@@ -668,9 +672,10 @@ lỗi của model HN, và tỉ lệ bỏ sót thật của các mô hình khác 
 Không có dữ liệu có nhãn từ camera iHanoi, cách hiệu quả nhất nhóm tìm được là
 \textbf{tự thu dữ liệu từ chính các camera, lọc chất lượng tự động, để một mô hình lớn
 gán nhãn và huấn luyện lại mô hình nhỏ}. Từ lúc bắt đầu quay đến khi có kết quả đánh giá, toàn bộ chuỗi chạy tự động trong khoảng 3.5 giờ
-không cần gán tay. Model HN (YOLO26s, ảnh 640) giảm tỉ lệ bỏ sót trên camera chưa thấy
-từ khoảng 46--61\,\% xuống khoảng 19--20\,\% với ô tô và xe máy, và chạy được thời gian
-thực trên GPU laptop.
+không cần gán tay. Model HN (YOLO26s) giảm tỉ lệ bỏ sót trên camera chưa thấy từ
+khoảng 46--61\,\% xuống khoảng 19--20\,\% với ô tô và xe máy ở ảnh 640, và còn
+\textbf{14\,\% (ô tô) và 18\,\% (xe máy) ở ảnh 1280}, cấu hình nhóm chọn làm sản phẩm.
+Mô hình vẫn chạy được thời gian thực trên GPU laptop.
 
 \subsection{Bài học từ dữ liệu}
 \begin{enumerate}
@@ -701,8 +706,18 @@ thực trên GPU laptop.
 
 \subsection{Sản phẩm}
 \begin{itemize}
-  \item Mô hình \texttt{runs/hn\_mix\_yolo26s/weights/best.pt} (khuyến nghị, ảnh 640,
-        ngưỡng 0.35) và \texttt{runs/mix\_4cls\_yolo26s/weights/best.pt}.
+  \item \textbf{Mô hình chính: model HN ở ảnh 1280, ngưỡng 0.35}
+        (\nolinkurl{runs/hn_mix_yolo26s/weights/best.pt}). Đây là cấu hình có tỉ lệ bỏ sót
+        chung thấp nhất ở cả bốn lớp trong các mô hình chạy được thời gian thực: ô tô
+        14.1\,\%, xe máy 17.9\,\%, xe tải 45.8\,\%, xe buýt 26.0\,\%, bắt được cả xe ở xa.
+        Đổi lại, báo sai cao hơn ảnh 640 (một phần là xe thật thiếu trong nhãn) và xe gần
+        bị bỏ sót nhiều hơn một chút (xe máy 18.7\,\% so với 13.8\,\%).
+        \begin{itemize}
+          \item \textbf{Phương án nhẹ:} cùng mô hình ở ảnh 640 khi cần chạy nhiều camera
+                cùng lúc trên máy yếu, hoặc chỉ đếm xe qua vạch đặt gần camera.
+          \item Model trộn (\texttt{runs/mix\_4cls\_yolo26s/weights/best.pt}) giữ làm mốc so
+                sánh; nếu dùng thì nên chạy ở 1280.
+        \end{itemize}
   \item Công cụ quay trực tiếp camera \texttt{record\_direct.py} và chuỗi tự động
         \texttt{ds\_project/21}--\texttt{23}, \texttt{run\_hn\_pipeline.bat}.
   \item Phát hiện, theo dõi và đếm xe trên video: \texttt{video\_realtime/run\_video.py}.
