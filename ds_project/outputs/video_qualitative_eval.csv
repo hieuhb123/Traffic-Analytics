@@ -1,0 +1,5 @@
+﻿model,xe máy,vehicle,ô tô,truck,bus
+vehicledataset,nhận diện rất tốt,nhận diện đúng hết không bỏ xót xe nào,,,
+tesi,,nhận diện đúng hết không bỏ xót xe nào,,,không nhận diện được
+roboflow,ổn,,ổn,ổn,ổn
+bd,rất yếu,,ổn,yếu,tốt

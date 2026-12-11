@@ -1,0 +1,77 @@
+﻿model,video,lop,so_xe_gt,dung,bo_sot,nham_lop,so_box_model,bao_sai,bo_sot_%,nham_lop_%,bao_sai_%
+vehicledataset,Minh Khai - Tam Trinh (C140.15-PTZ),motorcycle,1131,836,266,29,1231,395,23.5,2.6,32.1
+vehicledataset,Minh Khai - Tam Trinh (C140.15-PTZ),vehicle,860,551,309,0,945,394,35.9,0.0,41.7
+vehicledataset,Tổng 2 video,motorcycle,1802,1332,429,41,1873,541,23.8,2.3,28.9
+vehicledataset,Tổng 2 video,vehicle,1424,948,474,2,1407,459,33.3,0.1,32.6
+vehicledataset,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),motorcycle,992,783,194,15,1317,534,19.6,1.5,40.5
+vehicledataset,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),vehicle,706,498,208,0,922,424,29.5,0.0,46.0
+vehicledataset,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),motorcycle,671,496,163,12,642,146,24.3,1.8,22.7
+vehicledataset,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),vehicle,564,397,165,2,462,65,29.3,0.4,14.1
+tesi,Minh Khai - Tam Trinh (C140.15-PTZ),vehicle,860,560,300,0,794,234,34.9,0.0,29.5
+tesi,Tổng 2 video,vehicle,1424,988,436,0,1292,304,30.6,0.0,23.5
+tesi,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),vehicle,706,559,147,0,863,304,20.8,0.0,35.2
+tesi,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),vehicle,564,428,136,0,498,70,24.1,0.0,14.1
+roboflow,Minh Khai - Tam Trinh (C140.15-PTZ),motorcycle,1131,402,728,1,423,21,64.4,0.1,5.0
+roboflow,Minh Khai - Tam Trinh (C140.15-PTZ),car,673,135,538,0,165,30,79.9,0.0,18.2
+roboflow,Minh Khai - Tam Trinh (C140.15-PTZ),truck,160,19,117,24,23,4,73.1,15.0,17.4
+roboflow,Minh Khai - Tam Trinh (C140.15-PTZ),bus,27,6,18,3,37,31,66.7,11.1,83.8
+roboflow,Tổng 2 video,motorcycle,1802,672,1129,1,708,36,62.7,0.1,5.1
+roboflow,Tổng 2 video,car,1197,318,877,2,355,37,73.3,0.2,10.4
+roboflow,Tổng 2 video,truck,190,28,134,28,35,7,70.5,14.7,20.0
+roboflow,Tổng 2 video,bus,37,12,22,3,49,37,59.5,8.1,75.5
+roboflow,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),motorcycle,992,449,543,0,485,36,54.7,0.0,7.4
+roboflow,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),car,539,248,289,2,284,36,53.6,0.4,12.7
+roboflow,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),truck,137,28,81,28,35,7,59.1,20.4,20.0
+roboflow,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),bus,30,12,15,3,49,37,50.0,10.0,75.5
+roboflow,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),motorcycle,671,270,401,0,285,15,59.8,0.0,5.3
+roboflow,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),car,524,183,339,2,190,7,64.7,0.4,3.7
+roboflow,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),truck,30,9,17,4,12,3,56.7,13.3,25.0
+roboflow,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),bus,10,6,4,0,12,6,40.0,0.0,50.0
+bd,Minh Khai - Tam Trinh (C140.15-PTZ),motorcycle,1131,153,978,0,191,38,86.5,0.0,19.9
+bd,Minh Khai - Tam Trinh (C140.15-PTZ),car,673,263,410,0,283,20,60.9,0.0,7.1
+bd,Minh Khai - Tam Trinh (C140.15-PTZ),truck,160,20,125,15,21,1,78.1,9.4,4.8
+bd,Minh Khai - Tam Trinh (C140.15-PTZ),bus,27,7,16,4,13,6,59.3,14.8,46.2
+bd,Tổng 2 video,motorcycle,1802,398,1402,2,453,55,77.8,0.1,12.1
+bd,Tổng 2 video,car,1197,473,721,3,500,27,60.2,0.3,5.4
+bd,Tổng 2 video,truck,190,25,146,19,29,4,76.8,10.0,13.8
+bd,Tổng 2 video,bus,37,13,20,4,23,10,54.1,10.8,43.5
+bd,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),motorcycle,992,226,764,2,281,55,77.0,0.2,19.6
+bd,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),car,539,352,184,3,376,24,34.1,0.6,6.4
+bd,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),truck,137,24,97,16,28,4,70.8,11.7,14.3
+bd,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),bus,30,13,13,4,23,10,43.3,13.3,43.5
+bd,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),motorcycle,671,245,424,2,262,17,63.2,0.3,6.5
+bd,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),car,524,210,311,3,217,7,59.4,0.6,3.2
+bd,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),truck,30,5,21,4,8,3,70.0,13.3,37.5
+bd,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),bus,10,6,4,0,10,4,40.0,0.0,40.0
+coco yolo26s,Minh Khai - Tam Trinh (C140.15-PTZ),motorcycle,1131,454,675,2,466,12,59.7,0.2,2.6
+coco yolo26s,Minh Khai - Tam Trinh (C140.15-PTZ),car,673,217,454,2,245,28,67.5,0.3,11.4
+coco yolo26s,Minh Khai - Tam Trinh (C140.15-PTZ),truck,160,38,113,9,49,11,70.6,5.6,22.4
+coco yolo26s,Minh Khai - Tam Trinh (C140.15-PTZ),bus,27,14,13,0,29,15,48.1,0.0,51.7
+coco yolo26s,Tổng 2 video,motorcycle,1802,802,998,2,827,25,55.4,0.1,3.0
+coco yolo26s,Tổng 2 video,car,1197,521,667,9,556,35,55.7,0.8,6.3
+coco yolo26s,Tổng 2 video,truck,190,51,126,13,69,18,66.3,6.8,26.1
+coco yolo26s,Tổng 2 video,bus,37,20,17,0,35,15,45.9,0.0,42.9
+coco yolo26s,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),motorcycle,992,596,396,0,620,24,39.9,0.0,3.9
+coco yolo26s,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),car,539,396,135,8,426,30,25.0,1.5,7.0
+coco yolo26s,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),truck,137,51,76,10,69,18,55.5,7.3,26.1
+coco yolo26s,Tổng 2 video — chỉ xe gần (box cao ≥ 48px),bus,30,20,10,0,35,15,33.3,0.0,42.9
+coco yolo26s,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),motorcycle,671,348,323,0,361,13,48.1,0.0,3.6
+coco yolo26s,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),car,524,304,213,7,311,7,40.6,1.3,2.3
+coco yolo26s,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),truck,30,13,13,4,20,7,43.3,13.3,35.0
+coco yolo26s,CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),bus,10,6,4,0,6,0,40.0,0.0,0.0
+mix (VN+BD+vehicleds+tesi),Minh Khai - Tam Trinh (C140.15-PTZ),motorcycle,1131,554,570,7,607,53,50.4,0.6,8.7
+mix (VN+BD+vehicleds+tesi),Minh Khai - Tam Trinh (C140.15-PTZ),car,673,377,296,0,424,47,44.0,0.0,11.1
+mix (VN+BD+vehicleds+tesi),Minh Khai - Tam Trinh (C140.15-PTZ),truck,160,41,80,39,41,0,50.0,24.4,0.0
+mix (VN+BD+vehicleds+tesi),Minh Khai - Tam Trinh (C140.15-PTZ),bus,27,11,16,0,43,32,59.3,0.0,74.4
+mix (VN+BD+vehicleds+tesi),Tổng 2 video,motorcycle,1802,837,956,9,898,61,53.1,0.5,6.8
+mix (VN+BD+vehicleds+tesi),Tổng 2 video,car,1197,629,564,4,681,52,47.1,0.3,7.6
+mix (VN+BD+vehicleds+tesi),Tổng 2 video,truck,190,56,95,39,64,8,50.0,20.5,12.5
+mix (VN+BD+vehicleds+tesi),Tổng 2 video,bus,37,17,18,2,52,35,48.6,5.4,67.3
+mix (VN+BD+vehicleds+tesi),Tổng 2 video — chỉ xe gần (box cao ≥ 48px),motorcycle,992,604,386,2,665,61,38.9,0.2,9.2
+mix (VN+BD+vehicleds+tesi),Tổng 2 video — chỉ xe gần (box cao ≥ 48px),car,539,409,126,4,449,40,23.4,0.7,8.9
+mix (VN+BD+vehicleds+tesi),Tổng 2 video — chỉ xe gần (box cao ≥ 48px),truck,137,53,52,32,61,8,38.0,23.4,13.1
+mix (VN+BD+vehicleds+tesi),Tổng 2 video — chỉ xe gần (box cao ≥ 48px),bus,30,17,11,2,49,32,36.7,6.7,65.3
+mix (VN+BD+vehicleds+tesi),CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),motorcycle,671,283,386,2,291,8,57.5,0.3,2.7
+mix (VN+BD+vehicleds+tesi),CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),car,524,252,268,4,257,5,51.1,0.8,1.9
+mix (VN+BD+vehicleds+tesi),CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),truck,30,15,15,0,23,8,50.0,0.0,34.8
+mix (VN+BD+vehicleds+tesi),CATP_Phan Đình Phùng - Cửa Bắc (C053.07-OD),bus,10,6,2,2,9,3,20.0,20.0,33.3

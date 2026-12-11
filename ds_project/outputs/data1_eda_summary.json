@@ -1,0 +1,65 @@
+{
+  "boxes_total": 1068,
+  "boxes_per_class_per_split": {
+    "train": {
+      "car": 462,
+      "motorcycle": 98,
+      "truck": 91,
+      "bus": 99
+    },
+    "val": {
+      "car": 130,
+      "motorcycle": 29,
+      "truck": 32,
+      "bus": 30
+    },
+    "test": {
+      "car": 59,
+      "motorcycle": 13,
+      "truck": 13,
+      "bus": 12
+    }
+  },
+  "class_share_all_pct": {
+    "car": 61.0,
+    "motorcycle": 13.1,
+    "truck": 12.7,
+    "bus": 13.2
+  },
+  "objects_per_image": {
+    "count": 534.0,
+    "mean": 2.0,
+    "std": 1.61,
+    "min": 1.0,
+    "25%": 1.0,
+    "50%": 1.0,
+    "75%": 2.0,
+    "max": 10.0
+  },
+  "images_with_1_object_pct": 56.2,
+  "images_with_class_pct": {
+    "car": 48.5,
+    "motorcycle": 16.9,
+    "truck": 17.0,
+    "bus": 17.6
+  },
+  "short_side_640_median": {
+    "car": 71.0,
+    "motorcycle": 167.3,
+    "truck": 154.3,
+    "bus": 207.1
+  },
+  "rel_area_median_pct": {
+    "car": 3.52,
+    "motorcycle": 20.12,
+    "truck": 17.47,
+    "bus": 26.36
+  },
+  "aspect_median": {
+    "car": 1.18,
+    "motorcycle": 0.87,
+    "truck": 1.12,
+    "bus": 0.92
+  },
+  "corr_cy_vs_rel_area_spearman": 0.095
+}

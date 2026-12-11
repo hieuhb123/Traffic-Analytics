@@ -1,0 +1,140 @@
+{
+  "config": {
+    "teacher": "yolo26x.pt imgsz 1024 conf 0.2",
+    "teach_iou": 0.5,
+    "max_unmatched_per_image": 0.3,
+    "small_h": 0.06,
+    "demote": 0.5,
+    "vn_repeat": 3,
+    "sample": {
+      "tesi": 2000,
+      "vehicleds": 2500
+    },
+    "val_sample": {
+      "tesi": 500,
+      "vehicleds": null
+    },
+    "moto_add_conf": 0.5,
+    "seed": 0
+  },
+  "stats": {
+    "vn/train->train": {
+      "motorcycle": 6143,
+      "cach_gan:goc": 11709,
+      "car": 5035,
+      "anh": 1509,
+      "truck": 406,
+      "bus": 125
+    },
+    "bd/train->train": {
+      "anh": 2704,
+      "car": 7087,
+      "cach_gan:goc": 14615,
+      "motorcycle": 1986,
+      "truck": 2540,
+      "bus": 3002
+    },
+    "vehicleds/train->train": {
+      "bo_lop_khac": 0,
+      "vehicle_box": 34097,
+      "khong_khop": 5201,
+      "vehicle_box_lon": 19741,
+      "khong_khop_box_lon": 765,
+      "anh_bo_vi_khong_khop": 100,
+      "motorcycle": 10393,
+      "cach_gan:goc": 10393,
+      "car": 30304,
+      "cach_gan:thay": 28285,
+      "cach_gan:mac_dinh_car": 4840,
+      "anh": 2400,
+      "truck": 2386,
+      "bus": 435,
+      "ti_le_khong_khop_%": 15.3,
+      "ti_le_khong_khop_box_lon_%": 3.9
+    },
+    "tesi/train->train": {
+      "bo_lop_khac": 5767,
+      "vehicle_box": 18381,
+      "khong_khop": 7728,
+      "vehicle_box_lon": 5919,
+      "khong_khop_box_lon": 1609,
+      "bus": 254,
+      "cach_gan:goc": 254,
+      "car": 13107,
+      "cach_gan:mac_dinh_car": 4210,
+      "cach_gan:thay": 9347,
+      "anh": 1439,
+      "anh_bo_vi_khong_khop": 561,
+      "truck": 439,
+      "motorcycle": 11,
+      "ti_le_khong_khop_%": 42.0,
+      "ti_le_khong_khop_box_lon_%": 27.2
+    },
+    "vn/valid->valid": {
+      "motorcycle": 827,
+      "cach_gan:goc": 1613,
+      "car": 722,
+      "anh": 201,
+      "bus": 16,
+      "truck": 48
+    },
+    "vn/test->test": {
+      "car": 975,
+      "cach_gan:goc": 2338,
+      "motorcycle": 1263,
+      "truck": 73,
+      "anh": 302,
+      "bus": 27
+    },
+    "bd/valid->val_bd": {
+      "car": 1093,
+      "cach_gan:goc": 2082,
+      "anh": 300,
+      "motorcycle": 336,
+      "truck": 226,
+      "bus": 427
+    },
+    "vehicleds/valid->val_vehicleds": {
+      "bo_lop_khac": 0,
+      "vehicle_box": 4716,
+      "khong_khop": 582,
+      "vehicle_box_lon": 2662,
+      "khong_khop_box_lon": 65,
+      "motorcycle": 1505,
+      "cach_gan:goc": 1505,
+      "car": 4222,
+      "cach_gan:thay": 4111,
+      "truck": 408,
+      "cach_gan:mac_dinh_car": 572,
+      "anh": 352,
+      "bus": 53,
+      "anh_bo_vi_khong_khop": 5,
+      "ti_le_khong_khop_%": 12.3,
+      "ti_le_khong_khop_box_lon_%": 2.4
+    },
+    "tesi/valid->val_tesi": {
+      "bo_lop_khac": 1395,
+      "vehicle_box": 4676,
+      "khong_khop": 2041,
+      "vehicle_box_lon": 1480,
+      "khong_khop_box_lon": 397,
+      "anh": 356,
+      "car": 3290,
+      "cach_gan:mac_dinh_car": 1101,
+      "cach_gan:thay": 2289,
+      "truck": 100,
+      "anh_bo_vi_khong_khop": 144,
+      "bus": 62,
+      "cach_gan:goc": 62,
+      "ti_le_khong_khop_%": 43.6,
+      "ti_le_khong_khop_box_lon_%": 26.8
+    },
+    "TONG_train (VN da nhan lan)": {
+      "car": 65603,
+      "motorcycle": 30819,
+      "truck": 6583,
+      "bus": 4066,
+      "anh": 11070
+    }
+  }
+}

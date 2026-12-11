@@ -27,6 +27,8 @@ def parse_args():
     p.add_argument("--line", type=float, default=0.6, help="vị trí vạch đếm theo chiều cao (0-1)")
     p.add_argument("--tracker", default="bytetrack.yaml")
     p.add_argument("--show", action="store_true", help="hiện cửa sổ xem trực tiếp")
+    p.add_argument("--classes", type=int, nargs="+", default=None,
+                   help="chỉ giữ các class id này (vd model COCO: 2 3 5 7 = car motorcycle bus truck)")
     return p.parse_args()
 
 
@@ -53,39 +55,44 @@ def main():
     counts = defaultdict(int)         # class -> số xe qua vạch
     n_frames, t0 = 0, time.time()
 
-    for r in model.track(src, stream=True, persist=True, conf=a.conf, imgsz=a.imgsz,
-                         tracker=a.tracker, verbose=False):
-        frame = r.orig_img.copy()
-        n_frames += 1
-        if r.boxes is not None and r.boxes.id is not None:
-            for (x1, y1, x2, y2), cls, tid, cf in zip(r.boxes.xyxy.int().tolist(), r.boxes.cls.int().tolist(),
-                                                     r.boxes.id.int().tolist(), r.boxes.conf.tolist()):
-                cy = (y1 + y2) // 2
-                py = last_y.get(tid)
-                if py is not None and tid not in counted and (py - line_y) * (cy - line_y) <= 0 and py != cy:
-                    counted.add(tid)
-                    counts[cls] += 1
-                last_y[tid] = cy
-                c = COLORS.get(cls, (255, 255, 255))
-                cv2.rectangle(frame, (x1, y1), (x2, y2), c, 2)
-                cv2.putText(frame, f"{names[cls]} #{tid} {cf:.2f}", (x1, max(y1 - 6, 12)),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, c, 2)
+    shown = a.classes if a.classes is not None else sorted(names)
+    try:
+        for r in model.track(src, stream=True, persist=True, conf=a.conf, imgsz=a.imgsz,
+                             tracker=a.tracker, classes=a.classes, verbose=False):
+            frame = r.orig_img.copy()
+            n_frames += 1
+            if r.boxes is not None and r.boxes.id is not None:
+                for (x1, y1, x2, y2), cls, tid, cf in zip(r.boxes.xyxy.int().tolist(), r.boxes.cls.int().tolist(),
+                                                         r.boxes.id.int().tolist(), r.boxes.conf.tolist()):
+                    cy = (y1 + y2) // 2
+                    py = last_y.get(tid)
+                    if py is not None and tid not in counted and (py - line_y) * (cy - line_y) <= 0 and py != cy:
+                        counted.add(tid)
+                        counts[cls] += 1
+                    last_y[tid] = cy
+                    c = COLORS.get(cls, (255, 255, 255))
+                    cv2.rectangle(frame, (x1, y1), (x2, y2), c, 2)
+                    cv2.putText(frame, f"{names[cls]} #{tid} {cf:.2f}", (x1, max(y1 - 6, 12)),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, c, 2)
 
-        cv2.line(frame, (0, line_y), (w, line_y), (0, 0, 255), 2)
-        live_fps = n_frames / (time.time() - t0)
-        lines = [f"FPS: {live_fps:.1f}", f"Tong: {sum(counts.values())}"] + \
-                [f"{names[k]}: {counts[k]}" for k in sorted(names)]
-        cv2.rectangle(frame, (8, 8), (200, 18 + 24 * len(lines)), (0, 0, 0), -1)
-        for i, t in enumerate(lines):
-            cv2.putText(frame, t, (16, 32 + 24 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+            cv2.line(frame, (0, line_y), (w, line_y), (0, 0, 255), 2)
+            live_fps = n_frames / (time.time() - t0)
+            lines = [f"FPS: {live_fps:.1f}", f"Tong: {sum(counts.values())}"] + \
+                    [f"{names[k]}: {counts[k]}" for k in shown]
+            cv2.rectangle(frame, (8, 8), (200, 18 + 24 * len(lines)), (0, 0, 0), -1)
+            for i, t in enumerate(lines):
+                cv2.putText(frame, t, (16, 32 + 24 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
 
-        writer.write(frame)
-        if a.show:
-            cv2.imshow("traffic", frame)
-            if cv2.waitKey(1) & 0xFF == ord("q"):
-                break
+            writer.write(frame)
+            if a.show:
+                cv2.imshow("traffic", frame)
+                if cv2.waitKey(1) & 0xFF == ord("q"):
+                    break
 
-    writer.release()
+    except KeyboardInterrupt:
+        print('Dừng bằng Ctrl+C — vẫn lưu phần đã chạy')
+    finally:
+        writer.release()
     cv2.destroyAllWindows()
     print(f"Xong {n_frames} frame, {n_frames / (time.time() - t0):.1f} FPS trung bình")
     print("Đếm qua vạch:", {names[k]: v for k, v in counts.items()}, "| tổng", sum(counts.values()))
