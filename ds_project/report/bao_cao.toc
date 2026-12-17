@@ -1,0 +1,45 @@
+\contentsline {section}{Tóm tắt}{3}{section*.2}%
+\contentsline {section}{\numberline {1}Giới thiệu (Introduction)}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Lý do chọn đề tài}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Tổng quan nghiên cứu liên quan (Literature research)}{3}{subsection.1.2}%
+\contentsline {paragraph}{Người ta đã làm thế nào: phương pháp.}{3}{section*.3}%
+\contentsline {paragraph}{Người ta đã làm thế nào: dữ liệu.}{4}{section*.4}%
+\contentsline {paragraph}{Khi thiếu nhãn trên miền đích.}{4}{section*.5}%
+\contentsline {subsection}{\numberline {1.3}Mục tiêu và phạm vi}{4}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Chuẩn bị dữ liệu (Data Preparation)}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Cách chuẩn bị dữ liệu}{5}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Các nguồn dữ liệu}{5}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Thu thập video camera iHanoi}{5}{subsubsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.2}Khám phá và làm sạch dữ liệu (EDA + Clean)}{6}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Bộ Roboflow Việt Nam}{6}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Bộ dữ liệu trộn}{7}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Khung hình camera iHanoi}{8}{subsubsection.2.2.3}%
+\contentsline {paragraph}{Gán nhãn bằng mô hình thầy.}{9}{section*.12}%
+\contentsline {paragraph}{Chống rò rỉ.}{9}{section*.13}%
+\contentsline {subsubsection}{\numberline {2.2.4}Tập đánh giá trên camera thật}{10}{subsubsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.3}Thống kê cuối cùng}{10}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Phát biểu bài toán (Problem Formulation)}{11}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Input và Output}{11}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Mục tiêu học}{11}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Ràng buộc}{12}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Phương pháp (Methods)}{12}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Mô hình}{12}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Các mô hình được so sánh}{12}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Tối ưu lúc suy luận}{12}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Theo dõi và đếm xe}{13}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Kết quả (Results)}{13}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Thước đo (Measure)}{13}{subsection.5.1}%
+\contentsline {paragraph}{Trên các bộ dữ liệu công khai}{13}{section*.17}%
+\contentsline {paragraph}{Trên khung hình camera.}{13}{section*.18}%
+\contentsline {subsection}{\numberline {5.2}Hiệu năng và các hiện tượng quan sát được}{13}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Điểm cao trên tập test không chuyển thành hiệu năng trên camera}{13}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Trộn dữ liệu nước ngoài cải thiện ít}{14}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.3}Tăng kích thước ảnh giúp model trộn, nhưng không đủ}{14}{subsubsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.2.4}Học trên chính camera iHanoi giảm mạnh tỉ lệ bỏ sót}{14}{subsubsection.5.2.4}%
+\contentsline {subsubsection}{\numberline {5.2.5}Báo sai tăng: phần lớn là xe thật chưa có trong nhãn}{15}{subsubsection.5.2.5}%
+\contentsline {subsubsection}{\numberline {5.2.6}Các hiện tượng khác}{15}{subsubsection.5.2.6}%
+\contentsline {section}{\numberline {6}Kết luận (Conclusion)}{16}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Trả lời câu hỏi nghiên cứu}{16}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Bài học từ dữ liệu}{16}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Hạn chế và hướng phát triển}{17}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Sản phẩm}{17}{subsection.6.4}%
