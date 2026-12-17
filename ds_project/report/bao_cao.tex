@@ -188,7 +188,6 @@ Roboflow \emph{vietnam-vehicle-detection} v1~\cite{roboflow} & 2012 ảnh & Bộ
 \emph{Road Vehicle Images} (Bangladesh)~\cite{bdroad} & 2704 ảnh train & 21 lớp, gộp về 4 lớp; bổ sung nhiều xe buýt, xe tải \\
 \emph{vehicledataset} (Malaysia)~\cite{vehicleds} & 2400 ảnh & Camera giao thông; 2 lớp motorcycle / vehicle \\
 \emph{tesi} (Montreal)~\cite{tesi} & 1439 ảnh & Camera đặt cao; lớp vehicle, bus \\
-Kaggle \emph{Cars Detection}~\cite{kaggle534} & 534 ảnh & Ảnh chụp cận cảnh; chỉ làm baseline và đánh giá chéo \\
 \textbf{Camera iHanoi} (quay trực tiếp) & 322 camera, 120 video & Miền dữ liệu đích: tập huấn luyện HN và hai tập đánh giá \\
 \bottomrule
 \end{tabularx}
@@ -542,10 +541,8 @@ Model HN     & -- & -- & 0.873 & 0.677 \\
 
 Trên tập test cùng nguồn, model VN và model trộn đạt mAP@50 gần 0.89. Nhưng trên khung
 hình camera iHanoi, chúng bỏ sót hơn một nửa số xe (Bảng~\ref{tab:eval2}): model VN bỏ
-sót 62\,\% ô tô và 62\,\% xe máy, kém cả COCO gốc chưa fine-tune ở ô tô. Đánh giá chéo
-trước đó cũng cho thấy hiện tượng này: model VN chỉ đạt mAP@50 = 0.150 trên bộ ảnh cận
-cảnh Kaggle, trong khi COCO gốc đạt 0.772. Fine-tune trên một bộ nhỏ làm mô hình chuyên
-hóa vào miền ảnh của bộ đó. Nguyên nhân chính là \textbf{khác miền}: ảnh Roboflow sắc
+sót 62\,\% ô tô và 62\,\% xe máy, kém cả COCO gốc chưa fine-tune ở ô tô. Fine-tune trên một
+bộ nhỏ làm mô hình chuyên hóa vào miền ảnh của bộ đó. Nguyên nhân chính là \textbf{khác miền}: ảnh Roboflow sắc
 nét, góc chụp khác, trong khi camera iHanoi có nhiều góc đặt, độ nét và ánh sáng khác
 nhau.
 
@@ -751,13 +748,11 @@ Mô hình vẫn chạy được thời gian thực trên GPU laptop.
 \bibitem{roboflow} label-tfnxz. \emph{vietnam-vehicle-detection}, phiên bản 1.
   Roboflow Universe, CC BY 4.0. Truy cập 30/09/2026.
   \url{https://universe.roboflow.com/label-tfnxz/vietnam-vehicle-detection-f4g7z}
-\bibitem{bdroad} A. Yeafi. \emph{Road Vehicle Images Dataset}. Kaggle.
+\bibitem{bdroad} A. Yeafi. \emph{Road Vehicle Images Dataset}: ảnh giao thông Bangladesh, 21 lớp phương tiện. Bộ dữ liệu công khai.
 \bibitem{vehicleds} \emph{vehicledataset}. Roboflow Universe.
   \url{https://universe.roboflow.com/ees-workspace-ooaul/vehicledataset-apzab}
 \bibitem{tesi} \emph{tesi}. Roboflow Universe.
   \url{https://universe.roboflow.com/cv-2022-kyjj6/tesi}
-\bibitem{kaggle534} A. Wagih. \emph{Cars Detection}, phiên bản 1. Kaggle, Apache 2.0.
-  \url{https://www.kaggle.com/datasets/abdallahwagih/cars-detection}
 \end{thebibliography}
 
 \end{document}
