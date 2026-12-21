@@ -27,16 +27,16 @@
 \contentsline {paragraph}{Tiêu chí.}{12}{section*.17}%
 \contentsline {paragraph}{Ứng viên.}{12}{section*.18}%
 \contentsline {paragraph}{Bước 1: so sánh trọng số COCO gốc.}{12}{section*.19}%
-\contentsline {paragraph}{Các họ mô hình khác.}{13}{section*.21}%
-\contentsline {paragraph}{Lý do khác.}{15}{section*.24}%
-\contentsline {paragraph}{Bước 2: kiểm chứng sau fine-tune.}{15}{section*.25}%
+\contentsline {paragraph}{Các họ mô hình khác.}{14}{section*.21}%
+\contentsline {paragraph}{Lý do khác.}{15}{section*.23}%
+\contentsline {paragraph}{Bước 2: kiểm chứng sau fine-tune.}{15}{section*.24}%
 \contentsline {subsection}{\numberline {4.2}Chuỗi huấn luyện (cùng kiến trúc YOLO26s)}{15}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Tối ưu lúc suy luận}{16}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Theo dõi và đếm xe}{16}{subsection.4.4}%
 \contentsline {section}{\numberline {5}Kết quả (Results)}{16}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Thước đo (Measure)}{16}{subsection.5.1}%
-\contentsline {paragraph}{Trên các bộ dữ liệu công khai}{16}{section*.26}%
-\contentsline {paragraph}{Trên khung hình camera.}{16}{section*.27}%
+\contentsline {paragraph}{Trên các bộ dữ liệu công khai}{16}{section*.25}%
+\contentsline {paragraph}{Trên khung hình camera.}{16}{section*.26}%
 \contentsline {subsection}{\numberline {5.2}Hiệu năng và các hiện tượng quan sát được}{17}{subsection.5.2}%
 \contentsline {subsubsection}{\numberline {5.2.1}Điểm cao trên tập test không chuyển thành hiệu năng trên camera}{17}{subsubsection.5.2.1}%
 \contentsline {subsubsection}{\numberline {5.2.2}Trộn dữ liệu nước ngoài cải thiện ít}{17}{subsubsection.5.2.2}%
@@ -47,6 +47,6 @@
 \contentsline {subsubsection}{\numberline {5.2.7}Các hiện tượng khác}{20}{subsubsection.5.2.7}%
 \contentsline {section}{\numberline {6}Kết luận (Conclusion)}{20}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Trả lời câu hỏi nghiên cứu}{20}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Bài học từ dữ liệu}{21}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.2}Bài học từ dữ liệu}{20}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Hạn chế và hướng phát triển}{21}{subsection.6.3}%
 \contentsline {subsection}{\numberline {6.4}Sản phẩm}{21}{subsection.6.4}%

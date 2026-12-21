@@ -1,0 +1,49 @@
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{So sánh 17 mô hình trên tập đánh giá 2 (215 khung, 23 camera chưa thấy khi huấn luyện), ngưỡng 0.35. Ô: bỏ sót / báo sai (\%); ``Tất cả là gộp 4 lớp. FPS đo trên RTX 3050 Laptop, batch 1, FP32. Phần \emph{Fine-tune}: khởi tạo COCO, huấn luyện cùng công thức trên bộ trộn + HN (mục~\ref{sec:arch}); ``-- là mô hình không fine-tune. In đậm: mô hình được chọn.}
+\label{tab:models}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{FPS}} & \multicolumn{3}{c}{\textbf{Trọng số COCO}} & \multicolumn{4}{c}{\textbf{Fine-tune}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-11}
+\textbf{Mô hình} & \textbf{Tham số} & \textbf{640} & \textbf{1280} & \textbf{Tất cả @640} & \textbf{Tất cả @1280} & \textbf{Xe máy @1280} & \textbf{Tất cả @640} & \textbf{Tất cả @1280} & \textbf{Xe máy @1280} & \textbf{mAP@50--95 VN} \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Họ YOLO, cỡ n}} \\
+\quad YOLOv8n & 3.2\,M & 151 & 82 & 73.0 / 16.6 & 59.9 / 12.6 & 71.6 / 7.2 & -- & -- & -- & -- \\
+\quad YOLO11n & 2.6\,M & 120 & 82 & 72.4 / 13.6 & 56.1 / 13.2 & 68.2 / 5.2 & -- & -- & -- & -- \\
+\quad YOLO26n & 2.6\,M & 105 & 85 & 74.3 / 14.4 & 60.8 / 11.3 & 71.4 / 4.1 & 24.9 / 20.2 & 21.7 / 24.4 & 20.7 / 22.7 & 0.682 \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Họ YOLO, cỡ s}} \\
+\quad YOLOv8s & 11.2\,M & 124 & 43 & 57.1 / 13.9 & 43.2 / 15.0 & 51.3 / 10.2 & 22.6 / 20.9 & 19.8 / 29.1 & 20.3 / 27.4 & 0.687 \\
+\quad YOLO11s & 9.5\,M & 123 & 44 & 60.1 / 11.1 & 45.2 / 12.6 & 51.3 / 8.1 & 20.6 / 21.5 & 18.3 / 28.6 & 17.1 / 28.9 & 0.708 \\
+\quad \textbf{YOLO26s} & \textbf{10.0\,M} & \textbf{119} & \textbf{43} & \textbf{56.5 / 11.2} & \textbf{38.6 / 11.6} & \textbf{42.7 / 8.8} & \textbf{19.8 / 21.4} & \textbf{20.3 / 25.2} & \textbf{20.2 / 25.6} & \textbf{0.701} \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Họ YOLO, cỡ m}} \\
+\quad YOLOv8m & 25.9\,M & 58 & 18 & 52.4 / 11.2 & 38.6 / 12.2 & 47.6 / 5.3 & -- & -- & -- & -- \\
+\quad YOLO11m & 20.1\,M & 63 & 19 & 56.6 / 10.8 & 34.8 / 12.5 & 38.7 / 9.3 & -- & -- & -- & -- \\
+\quad YOLO26m & 21.9\,M & 64 & 19 & 51.2 / 10.4 & 35.4 / 11.0 & 44.9 / 6.8 & -- & -- & -- & -- \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Transformer}} \\
+\quad RT-DETR-l & 33.0\,M & 23 & 8 & 27.4 / 27.9 & 30.1 / 29.8 & 32.7 / 30.2 & -- & -- & -- & -- \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Hai bước (torchvision)}} \\
+\quad Faster R-CNN R50-FPN & 43.7\,M & 12 & 6 & 31.9 / 36.3 & 19.4 / 41.0 & 23.1 / 38.3 & -- & -- & -- & -- \\
+\quad Faster R-CNN MobileNetV3 & 19.4\,M & 40 & 26 & 76.8 / 55.3 & 47.7 / 44.8 & 52.6 / 33.0 & -- & -- & -- & -- \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Một bước khác YOLO (torchvision)}} \\
+\quad RetinaNet R50-FPN & 38.2\,M & 24 & 8 & 71.4 / 28.9 & 45.4 / 28.2 & 56.7 / 19.9 & -- & -- & -- & -- \\
+\quad FCOS R50-FPN & 32.3\,M & 25 & 9 & 52.6 / 50.2 & 22.5 / 60.9 & 29.7 / 59.9 & -- & -- & -- & -- \\
+\quad SSD300 VGG16 & 35.6\,M & 28\textsuperscript{*} & -- & 86.8 / 18.9\textsuperscript{*} & -- & -- & -- & -- & -- & -- \\
+\quad SSDlite320 MobileNetV3 & 3.4\,M & 27\textsuperscript{*} & -- & 95.5 / 31.8\textsuperscript{*} & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Mô hình thầy}} \\
+\quad YOLO26x (thầy) & 59.0\,M & 27 & 8 & 44.0 / 8.7 & 17.7 / 5.5 & 23.4 / 3.2 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\\[3pt]
+{\footnotesize\textsuperscript{*} SSD300 và SSDlite dùng ảnh cố định 300 và 320 px. FPS của các mô hình torchvision đo bằng đồng hồ thật từ ảnh gốc đến khung cuối; YOLO26s đo theo cách này được 115 và 43 khung/giây, khớp với cách đo của Ultralytics dùng cho các dòng YOLO.}
+\end{table}
+\end{landscape}
