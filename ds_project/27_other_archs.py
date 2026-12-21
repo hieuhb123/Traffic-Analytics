@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 import cv2, torch, torchvision
 from torchvision.models import detection as D
-from ultralytics import YOLO
+from ultralytics import YOLO, RTDETR
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('ev', ROOT / 'ds_project/11_video_frame_eval.py')
@@ -32,7 +32,11 @@ TV = [
     ('SSD300 VGG16', 'Một bước, nhẹ', D.ssd300_vgg16, 'DEFAULT', 300),
     ('SSDlite320 MobileNetV3', 'Một bước, rất nhẹ', D.ssdlite320_mobilenet_v3_large, 'DEFAULT', 320),
 ]
-YOLOS = [('YOLO26s (COCO)', 'yolo26s.pt'), ('YOLO26s (fine-tune)', 'runs/arch_yolo26s/weights/best.pt')]
+YOLOS = [('YOLO26s (COCO)', 'yolo26s.pt'), ('YOLO26s (fine-tune)', 'runs/arch_yolo26s/weights/best.pt'),
+         ('YOLOv8s (fine-tune)', 'runs/arch_yolov8s/weights/best.pt'), ('YOLO11s (fine-tune)', 'runs/arch_yolo11s/weights/best.pt'),
+         ('YOLO26n (fine-tune)', 'runs/arch_yolo26n/weights/best.pt'), ('RT-DETR-l (fine-tune)', 'runs/arch_rtdetr-l/weights/best.pt')]
+# chỉ chấm mô hình fine-tune đã train xong
+YOLOS = [(n, w) for n, w in YOLOS if '/' not in w or (ROOT / w).parents[1].joinpath('done.txt').exists()]
 
 
 FT_TV = [('Faster R-CNN MobileNetV3-FPN (fine-tune)', 'Hai bước', D.fasterrcnn_mobilenet_v3_large_fpn,
@@ -62,7 +66,7 @@ class TVWrap:
 
 class YWrap:
     def __init__(self, w, cmap, classes):
-        self.m, self.cmap, self.classes, self.sz = YOLO(str(ROOT / w)), cmap, classes, 640
+        self.m, self.cmap, self.classes, self.sz = (RTDETR if 'rtdetr' in w else YOLO)(str(ROOT / w)), cmap, classes, 640
         self.params = sum(p.numel() for p in self.m.model.parameters())
 
     def set_size(self, sz):

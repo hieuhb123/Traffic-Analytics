@@ -1,5 +1,8 @@
-"""Sinh bảng LaTeX gộp mọi mô hình (trọng số COCO + fine-tune) cho báo cáo, từ arch_compare.json và other_archs.json.
+"""Sinh bảng LaTeX so sánh mô hình cho báo cáo: các mô hình đã fine-tune + đúng một mốc không fine-tune (YOLO26s COCO).
 
+Nguồn: ds_project/outputs/arch_compare.json (YOLO, RT-DETR), other_archs.json (Faster R-CNN),
+runs/arch_frcnn_mbv3/vn_test.json. Mô hình chưa train xong hiện "đang huấn luyện"; chạy lại script khi xong.
+Tốc độ lấy từ lần đo trọng số COCO lúc GPU rảnh (cùng kiến trúc nên như nhau sau fine-tune).
 Ra: ds_project/report/tab_models.tex (bao_cao.tex \\input file này).
 """
 import json
@@ -9,19 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'ds_project/outputs'
 A = json.load(open(OUT / 'arch_compare.json', encoding='utf-8'))['ket_qua']
 O = json.load(open(OUT / 'other_archs.json', encoding='utf-8'))
-SEL = 'YOLO26s'
-FT_VN = {'Faster R-CNN MobileNetV3-FPN': ROOT / 'runs/arch_frcnn_mbv3/vn_test.json'}
-
-GROUPS = [
-    ('Họ YOLO, cỡ n', ['YOLOv8n', 'YOLO11n', 'YOLO26n']),
-    ('Họ YOLO, cỡ s', ['YOLOv8s', 'YOLO11s', 'YOLO26s']),
-    ('Họ YOLO, cỡ m', ['YOLOv8m', 'YOLO11m', 'YOLO26m']),
-    ('Transformer', ['RT-DETR-l']),
-    ('Hai bước (torchvision)', ['Faster R-CNN R50-FPN v2', 'Faster R-CNN MobileNetV3-FPN']),
-    ('Một bước khác YOLO (torchvision)', ['RetinaNet R50-FPN v2', 'FCOS R50-FPN', 'SSD300 VGG16', 'SSDlite320 MobileNetV3']),
-    ('Mô hình thầy', ['YOLO26x (thầy)']),
-]
 DASH = '--'
+SEL = 'YOLO26s'
+
+# tên hiển thị, họ, nguồn
+ROWS = [('YOLO26n', 'YOLO', 'ult'), ('YOLOv8s', 'YOLO', 'ult'), ('YOLO11s', 'YOLO', 'ult'), ('YOLO26s', 'YOLO', 'ult'),
+        ('Faster R-CNN MobileNetV3', 'Hai bước', 'frcnn'), ('RT-DETR-l', 'Transformer', 'ult')]
 
 
 def ms(d, cls='all'):
@@ -33,83 +29,61 @@ def get(d, sz):
     return d.get(str(sz), d.get(sz))
 
 
-def row_yolo(name):
-    c = A[f'coco|{name}']
-    f = A.get(f'ft|{name}')
-    c6, c12 = get(c['imgsz'], 640), get(c['imgsz'], 1280)
-    cells = [f"{c['params_M']:.1f}\\,M", f"{c6['toc_do']['fps']:.0f}", f"{c12['toc_do']['fps']:.0f}",
-             ms(c6['tat_ca']), ms(c12['tat_ca']), ms(c12['tat_ca'], 'motorcycle')]
-    if f:
-        f6, f12 = get(f['imgsz'], 640), get(f['imgsz'], 1280)
-        cells += [ms(f6['tat_ca']), ms(f12['tat_ca']), ms(f12['tat_ca'], 'motorcycle'), f"{f['vn_test']['map50_95']:.3f}"]
-    else:
-        cells += [DASH] * 4
-    return cells
+def speed_params(name, src):
+    if src == 'ult':
+        c = A[f'coco|{name}']
+        return c['params_M'], get(c['imgsz'], 640)['toc_do']['fps'], get(c['imgsz'], 1280)['toc_do']['fps']
+    c = O['Faster R-CNN MobileNetV3-FPN']
+    return c['params_M'], c['imgsz']['640']['fps'], c['imgsz']['1280']['fps']
 
 
-def row_tv(name):
-    r = O[name]
-    sizes = list(r['imgsz'])
-    if len(sizes) == 1:  # SSD: kích thước cố định -> đặt vào cột 640, đánh dấu *
-        d = r['imgsz'][sizes[0]]
-        return [f"{r['params_M']:.1f}\\,M", f"{d['fps']:.0f}\\textsuperscript{{*}}", DASH,
-                ms(d['nguong']['0.35']) + '\\textsuperscript{*}', DASH, DASH] + [DASH] * 4
-    d6, d12 = r['imgsz']['640'], r['imgsz']['1280']
-    cells = [f"{r['params_M']:.1f}\\,M", f"{d6['fps']:.0f}", f"{d12['fps']:.0f}",
-             ms(d6['nguong']['0.35']), ms(d12['nguong']['0.35']), ms(d12['nguong']['0.35'], 'motorcycle')]
-    ft = O.get(f'{name} (fine-tune)')
-    if ft:  # tốc độ lấy theo bản COCO (cùng kiến trúc); † = công thức huấn luyện riêng của torchvision
-        f6, f12 = ft['imgsz']['640']['nguong']['0.35'], ft['imgsz']['1280']['nguong']['0.35']
-        vn = json.load(open(FT_VN[name], encoding='utf-8'))['map50_95']
-        return cells + [ms(f6) + r'\textsuperscript{\dag}', ms(f12), ms(f12, 'motorcycle'), f'{vn:.3f}']
-    return cells + [DASH] * 4
+def accuracy(name, src):
+    """(tất cả @640, tất cả @1280, xe máy @1280, mAP VN) hoặc None nếu chưa có."""
+    if src == 'ult':
+        f = A.get(f'ft|{name}')
+        if not f:
+            return None
+        f6, f12 = get(f['imgsz'], 640)['tat_ca'], get(f['imgsz'], 1280)['tat_ca']
+        return ms(f6), ms(f12), ms(f12, 'motorcycle'), f"{f['vn_test']['map50_95']:.3f}"
+    f = O.get('Faster R-CNN MobileNetV3-FPN (fine-tune)')
+    if not f:
+        return None
+    f6, f12 = f['imgsz']['640']['nguong']['0.35'], f['imgsz']['1280']['nguong']['0.35']
+    vn = json.load(open(ROOT / 'runs/arch_frcnn_mbv3/vn_test.json', encoding='utf-8'))['map50_95']
+    return ms(f6), ms(f12), ms(f12, 'motorcycle'), f'{vn:.3f}'
 
 
-SHORT = {'Faster R-CNN R50-FPN v2': 'Faster R-CNN R50-FPN', 'Faster R-CNN MobileNetV3-FPN': 'Faster R-CNN MobileNetV3',
-         'RetinaNet R50-FPN v2': 'RetinaNet R50-FPN', 'SSDlite320 MobileNetV3': 'SSDlite320 MobileNetV3'}
+def line(label, fam, params, fps6, fps12, acc, bold=False):
+    cells = [fam, f'{params:.1f}\\,M', f'{fps6:.0f}', f'{fps12:.0f}']
+    cells += list(acc) if acc else [r'\multicolumn{4}{c}{\emph{đang huấn luyện}}']
+    if bold:
+        label = rf'\textbf{{{label}}}'
+        cells = [rf'\textbf{{{c}}}' for c in cells]
+    return f'{label} & ' + ' & '.join(cells) + r' \\'
 
 
 def main():
-    L = [r'\begin{landscape}',
-         r'\begin{table}[p]',
-         r'\centering',
-         r'\caption{So sánh 17 mô hình trên tập đánh giá 2 (215 khung, 23 camera chưa thấy khi huấn luyện), ngưỡng 0.35. '
-         r'Ô: bỏ sót / báo sai (\%); ``Tất cả'' là gộp 4 lớp. FPS đo trên RTX 3050 Laptop, batch 1, FP32. '
-         r'Phần \emph{Fine-tune}: khởi tạo COCO, huấn luyện cùng công thức trên bộ trộn + HN (mục~\ref{sec:arch}); '
-         r'``--'' là mô hình không fine-tune. In đậm: mô hình được chọn.}',
-         r'\label{tab:models}',
-         r'\footnotesize\setlength{\tabcolsep}{4pt}',
-         r'\begin{tabular}{@{}lrrrcccccccc@{}}',
-         r'\toprule',
-         r' & & \multicolumn{2}{c}{\textbf{FPS}} & \multicolumn{3}{c}{\textbf{Trọng số COCO}} & '
-         r'\multicolumn{4}{c}{\textbf{Fine-tune}} \\',
-         r'\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-11}',
-         r'\textbf{Mô hình} & \textbf{Tham số} & \textbf{640} & \textbf{1280} & \textbf{Tất cả @640} & '
-         r'\textbf{Tất cả @1280} & \textbf{Xe máy @1280} & \textbf{Tất cả @640} & \textbf{Tất cả @1280} & '
-         r'\textbf{Xe máy @1280} & \textbf{mAP@50--95 VN} \\',
-         r'\midrule']
-    L[6] = r'\resizebox{\linewidth}{!}{%' + '\n' + r'\begin{tabular}{@{}lrrrccccccc@{}}'
-    for gi, (title, names) in enumerate(GROUPS):
-        if gi:
-            L.append(r'\midrule')
-        L.append(rf'\multicolumn{{11}}{{@{{}}l}}{{\emph{{{title}}}}} \\')
-        for n in names:
-            cells = row_yolo(n) if f'coco|{n}' in A else row_tv(n)
-            label = SHORT.get(n, n)
-            if n == SEL:
-                label = rf'\textbf{{{label}}}'
-                cells = [rf'\textbf{{{c}}}' if c != DASH else c for c in cells]
-            L.append(rf'\quad {label} & ' + ' & '.join(cells) + r' \\')
-    L += [r'\bottomrule', r'\end{tabular}}', r'\\[3pt]',
-          r'{\footnotesize\textsuperscript{*} SSD300 và SSDlite dùng ảnh cố định 300 và 320 px. '
-          r'FPS của các mô hình torchvision đo bằng đồng hồ thật từ ảnh gốc đến khung cuối; YOLO26s đo theo cách '
-          r'này được 115 và 43 khung/giây, khớp với cách đo của Ultralytics dùng cho các dòng YOLO. '
-          r'\textsuperscript{\dag} Faster R-CNN fine-tune bằng script riêng (\texttt{30\_train\_frcnn.py}): '
-          r'cùng dữ liệu, cùng ảnh 640 và cùng cách chọn checkpoint theo mAP val, nhưng 12 epoch, SGD và chỉ tăng cường '
-          r'bằng lật ngang (không có mosaic như Ultralytics).}',
-          r'\end{table}', r'\end{landscape}']
+    L = [r'\begin{table}[H]', r'\centering',
+         r'\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu (bộ trộn + HN, ảnh 640), chấm trên tập đánh giá 2 '
+         r'(215 khung, 23 camera chưa thấy khi huấn luyện), ngưỡng 0.35. Ô: bỏ sót / báo sai (\%); ``Tất cả'' là gộp '
+         r'4 lớp. FPS đo trên RTX 3050 Laptop, batch 1, FP32. Dòng đầu là mốc duy nhất không fine-tune. '
+         r'In đậm: mô hình được chọn.}',
+         r'\label{tab:models}', r'\footnotesize\setlength{\tabcolsep}{3.5pt}',
+         r'\resizebox{\textwidth}{!}{%', r'\begin{tabular}{@{}llrrrcccc@{}}', r'\toprule',
+         r' & & & \multicolumn{2}{c}{\textbf{FPS}} & & & & \\', r'\cmidrule(lr){4-5}',
+         r'\textbf{Mô hình} & \textbf{Họ} & \textbf{Tham số} & \textbf{640} & \textbf{1280} & \textbf{Tất cả @640} & '
+         r'\textbf{Tất cả @1280} & \textbf{Xe máy @1280} & \textbf{mAP@50--95 VN} \\', r'\midrule']
+    c = A['coco|YOLO26s']
+    c6, c12 = get(c['imgsz'], 640), get(c['imgsz'], 1280)
+    L.append(line(r'YOLO26s \emph{(COCO, không fine-tune)}', 'YOLO', c['params_M'], c6['toc_do']['fps'],
+                  c12['toc_do']['fps'], (ms(c6['tat_ca']), ms(c12['tat_ca']), ms(c12['tat_ca'], 'motorcycle'), DASH)))
+    L.append(r'\midrule')
+    for name, fam, src in ROWS:
+        p, f6, f12 = speed_params(name, src)
+        L.append(line(name, fam, p, f6, f12, accuracy(name, src), bold=name == SEL))
+    L += [r'\bottomrule', r'\end{tabular}}', r'\end{table}']
     (ROOT / 'ds_project/report/tab_models.tex').write_text('\n'.join(L) + '\n', encoding='utf-8')
-    print('\n'.join(L))
+    print('ghi tab_models.tex')
 
 
 if __name__ == '__main__':

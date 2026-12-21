@@ -20,3 +20,9 @@
 | YOLO26s (fine-tune) | YOLO (đối chiếu) | 10.0 | 1280 | 23.1 | 43.3 | 20.3 / 25.2 | 29.0 / 16.3 (conf 0.5) |
 | Faster R-CNN MobileNetV3-FPN (fine-tune) | Hai bước | 19.4 | 640 | 39.1 | 25.6 | 50.4 / 39.7 | 55.4 / 29.1 (conf 0.5) |
 | Faster R-CNN MobileNetV3-FPN (fine-tune) | Hai bước | 19.4 | 1280 | 41.3 | 24.2 | 25.9 / 41.1 | 31.3 / 31.4 (conf 0.5) |
+| YOLOv8s (fine-tune) | YOLO (đối chiếu) | 11.1 | 640 | 8.3 | 119.8 | 22.6 / 20.9 | 22.6 / 20.9 (conf 0.35) |
+| YOLOv8s (fine-tune) | YOLO (đối chiếu) | 11.1 | 1280 | 23.9 | 41.9 | 19.8 / 29.1 | 21.9 / 25.9 (conf 0.4) |
+| YOLO11s (fine-tune) | YOLO (đối chiếu) | 9.4 | 640 | 8.0 | 124.3 | 20.6 / 21.5 | 23.2 / 18.9 (conf 0.4) |
+| YOLO11s (fine-tune) | YOLO (đối chiếu) | 9.4 | 1280 | 23.3 | 42.9 | 18.3 / 28.6 | 20.6 / 25.5 (conf 0.4) |
+| YOLO26n (fine-tune) | YOLO (đối chiếu) | 2.5 | 640 | 10.1 | 99.3 | 24.9 / 20.2 | 24.9 / 20.2 (conf 0.35) |
+| YOLO26n (fine-tune) | YOLO (đối chiếu) | 2.5 | 1280 | 11.9 | 84.1 | 21.7 / 24.4 | 24.6 / 21.4 (conf 0.4) |
