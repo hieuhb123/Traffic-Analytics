@@ -17,13 +17,16 @@ HL = {'YOLO26s (COCO)': '#257de0', 'YOLO26s (fine-tune)': '#f47230'}
 SHORT = {'Faster R-CNN R50-FPN v2': 'Faster R-CNN R50', 'Faster R-CNN MobileNetV3-FPN': 'Faster R-CNN\nMobileNetV3',
          'RetinaNet R50-FPN v2': 'RetinaNet R50', 'FCOS R50-FPN': 'FCOS R50', 'SSD300 VGG16': 'SSD300 (ảnh 300)',
          'SSDlite320 MobileNetV3': 'SSDlite (ảnh 320)', 'YOLO26s (COCO)': 'YOLO26s COCO',
-         'YOLO26s (fine-tune)': 'YOLO26s fine-tune'}
+         'YOLO26s (fine-tune)': 'YOLO26s fine-tune',
+         'Faster R-CNN MobileNetV3-FPN (fine-tune)': 'Faster R-CNN\nMobileNetV3 fine-tune'}
 # vị trí nhãn (điểm, so với điểm ngưỡng 0.35) để không đè nhau; mặc định (6, 4)
 OFF = {('640', 'Faster R-CNN MobileNetV3-FPN'): (6, 6, 'left'), ('640', 'FCOS R50-FPN'): (8, 4, 'left'),
        ('1280', 'Faster R-CNN MobileNetV3-FPN'): (6, 6, 'left'), ('1280', 'RetinaNet R50-FPN v2'): (30, 45, 'left'),
        ('1280', 'YOLO26s (fine-tune)'): (-8, -16, 'right'), ('1280', 'Faster R-CNN R50-FPN v2'): (4, -15, 'left'),
        ('1280', 'FCOS R50-FPN'): (-10, 40, 'right'), ('1280', 'YOLO26s (COCO)'): (8, 2, 'left')}
-ARROW = {('1280', 'FCOS R50-FPN'), ('1280', 'RetinaNet R50-FPN v2')}
+OFF.update({('640', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (30, -125, 'left'),
+            ('1280', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (30, -62, 'left')})
+ARROW = {('1280', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'), ('640', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'), ('1280', 'FCOS R50-FPN'), ('1280', 'RetinaNet R50-FPN v2')}
 
 
 def main():
@@ -40,13 +43,15 @@ def main():
             ths = sorted(d['nguong'], key=float)
             xs = [d['nguong'][t]['all']['bao_sai_%'] for t in ths]
             ys = [d['nguong'][t]['all']['bo_sot_%'] for t in ths]
-            c = HL.get(name, GRAY)
+            c = HL.get(name, '#555555' if 'fine-tune' in name else GRAY)
             z = 3 if name in HL else 2
             ax.plot(xs, ys, clip_on=True, color=c, lw=2, zorder=z, solid_capstyle='round')
             ax.scatter(xs, ys, s=14, color=c, zorder=z, edgecolor='white', linewidth=0.8)
             k = ths.index('0.35')
             ax.scatter([xs[k]], [ys[k]], s=60, color=c, zorder=z + 1, edgecolor='white', linewidth=1.5)
-            ax.annotate(f"{SHORT[name]} · {d['fps']:.0f} FPS", (xs[k], ys[k]), xytext=OFF.get((panel, name), (6, 4, 'left'))[:2], textcoords='offset points',
+            base = name.replace(' (fine-tune)', '')  # cùng kiến trúc -> FPS lấy theo bản COCO đo lúc máy ổn định
+            fps = res[base]['imgsz'][sz]['fps'] if base != name and base in res else d['fps']
+            ax.annotate(f"{SHORT[name]} · {fps:.0f} FPS", (xs[k], ys[k]), xytext=OFF.get((panel, name), (6, 4, 'left'))[:2], textcoords='offset points',
                         ha=OFF.get((panel, name), (6, 4, 'left'))[2],
                         arrowprops=dict(arrowstyle='-', color=GRAY, lw=0.8) if (panel, name) in ARROW else None,
                         fontsize=8, color=TEXT if name in HL else TEXT2, fontweight='bold' if name in HL else 'normal',

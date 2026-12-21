@@ -31,7 +31,7 @@
 \midrule
 \multicolumn{11}{@{}l}{\emph{Hai bước (torchvision)}} \\
 \quad Faster R-CNN R50-FPN & 43.7\,M & 12 & 6 & 31.9 / 36.3 & 19.4 / 41.0 & 23.1 / 38.3 & -- & -- & -- & -- \\
-\quad Faster R-CNN MobileNetV3 & 19.4\,M & 40 & 26 & 76.8 / 55.3 & 47.7 / 44.8 & 52.6 / 33.0 & -- & -- & -- & -- \\
+\quad Faster R-CNN MobileNetV3 & 19.4\,M & 40 & 26 & 76.8 / 55.3 & 47.7 / 44.8 & 52.6 / 33.0 & 50.4 / 39.7\textsuperscript{\dag} & 25.9 / 41.1 & 24.5 / 36.3 & 0.578 \\
 \midrule
 \multicolumn{11}{@{}l}{\emph{Một bước khác YOLO (torchvision)}} \\
 \quad RetinaNet R50-FPN & 38.2\,M & 24 & 8 & 71.4 / 28.9 & 45.4 / 28.2 & 56.7 / 19.9 & -- & -- & -- & -- \\
@@ -44,6 +44,6 @@
 \bottomrule
 \end{tabular}}
 \\[3pt]
-{\footnotesize\textsuperscript{*} SSD300 và SSDlite dùng ảnh cố định 300 và 320 px. FPS của các mô hình torchvision đo bằng đồng hồ thật từ ảnh gốc đến khung cuối; YOLO26s đo theo cách này được 115 và 43 khung/giây, khớp với cách đo của Ultralytics dùng cho các dòng YOLO.}
+{\footnotesize\textsuperscript{*} SSD300 và SSDlite dùng ảnh cố định 300 và 320 px. FPS của các mô hình torchvision đo bằng đồng hồ thật từ ảnh gốc đến khung cuối; YOLO26s đo theo cách này được 115 và 43 khung/giây, khớp với cách đo của Ultralytics dùng cho các dòng YOLO. \textsuperscript{\dag} Faster R-CNN fine-tune bằng script riêng (\texttt{30\_train\_frcnn.py}): cùng dữ liệu, cùng ảnh 640 và cùng cách chọn checkpoint theo mAP val, nhưng 12 epoch, SGD và chỉ tăng cường bằng lật ngang (không có mosaic như Ultralytics).}
 \end{table}
 \end{landscape}

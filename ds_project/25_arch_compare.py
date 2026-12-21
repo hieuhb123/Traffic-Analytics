@@ -94,7 +94,7 @@ def vn_test_map(m, sz=640):
     return {'map50': round(float(r.box.map50), 3), 'map50_95': round(float(r.box.map), 3)}
 
 
-def train(arch, batch=None):
+def train(arch, batch=None, epochs=None):
     w = f'{arch.lower()}.pt'
     run = ROOT / f'runs/arch_{Path(w).stem}'
     if (run / 'done.txt').exists():
@@ -105,7 +105,7 @@ def train(arch, batch=None):
         if last.exists():  # bị ngắt giữa chừng -> train tiếp
             load(str(last)).train(resume=True)
         else:
-            load(w).train(project=str(ROOT / 'runs'), name=run.name, **{**TRAIN, **({'batch': batch} if batch else {})})
+            load(w).train(project=str(ROOT / 'runs'), name=run.name, **{**TRAIN, **({'batch': batch} if batch else {}), **({'epochs': epochs} if epochs else {})})
     except torch.OutOfMemoryError:  # cỡ m có thể tràn 4 GB -> batch 4, ghi lại trong args.yaml
         torch.cuda.empty_cache()
         load(w).train(project=str(ROOT / 'runs'), name=run.name, **{**TRAIN, 'batch': 4})
@@ -117,11 +117,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--train', help='fine-tune một kiến trúc, ví dụ yolo11s')
     ap.add_argument('--batch', type=int, help='đổi batch khi train (cỡ m tràn 4 GB ở batch 8)')
+    ap.add_argument('--epochs', type=int, help='đổi số epoch tối đa khi train')
     ap.add_argument('--ft', action='store_true', help='chấm thêm các mô hình runs/arch_*/weights/best.pt')
     ap.add_argument('--only', nargs='*', help='chỉ chấm các file trọng số này (tên file COCO)')
     a = ap.parse_args()
     if a.train:
-        return train(a.train, a.batch)
+        return train(a.train, a.batch, a.epochs)
 
     imgs = sorted(p for p in (WORK / 'images').glob('*.jpg') if (WORK / 'labels_gt' / f'{p.stem}.txt').exists())
     gt = {}

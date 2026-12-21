@@ -35,9 +35,16 @@ TV = [
 YOLOS = [('YOLO26s (COCO)', 'yolo26s.pt'), ('YOLO26s (fine-tune)', 'runs/arch_yolo26s/weights/best.pt')]
 
 
+FT_TV = [('Faster R-CNN MobileNetV3-FPN (fine-tune)', 'Hai bước', D.fasterrcnn_mobilenet_v3_large_fpn,
+          ROOT / 'runs/arch_frcnn_mbv3/weights/best.pt')]
+
+
 class TVWrap:
-    def __init__(self, fn, weights, fixed):
-        self.m = fn(weights=weights, box_score_thresh=0.05).to(DEV).eval()
+    def __init__(self, fn, weights, fixed, ckpt=None):
+        self.m = fn(weights=None if ckpt else weights, box_score_thresh=0.05)
+        if ckpt:
+            self.m.load_state_dict(torch.load(ckpt, map_location='cpu')['model'])
+        self.m = self.m.to(DEV).eval()
         self.fixed = fixed
         self.params = sum(p.numel() for p in self.m.parameters())
 
@@ -100,6 +107,8 @@ def main():
     out_f = OUT / 'other_archs.json'
     res = json.load(open(out_f, encoding='utf-8')) if out_f.exists() else {}
     jobs = [(n, fam, lambda fn=fn, w=w, fx=fx: TVWrap(fn, w, fx), fx) for n, fam, fn, w, fx in TV]
+    jobs += [(n, fam, lambda fn=fn, c=c: TVWrap(fn, None, None, ckpt=c), None) for n, fam, fn, c in FT_TV
+             if c.exists() and (c.parents[1] / 'done.txt').exists()]
     jobs += [(n, 'YOLO (đối chiếu)', lambda w=w: YWrap(w, ev.COCO_TO_GT if w.endswith('yolo26s.pt') and '/' not in w else
                                                      {0: 0, 1: 1, 2: 2, 3: 3},
                                                      list(ev.COCO_TO_GT) if '/' not in w else None), None) for n, w in YOLOS]

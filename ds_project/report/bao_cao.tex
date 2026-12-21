@@ -524,8 +524,9 @@ Từ bảng và hình:
         là Faster R-CNN MobileNetV3 với 26 khung/giây. Ở ảnh 640, mô hình nhanh nhất
         trong số này (cũng Faster R-CNN MobileNetV3, 40 khung/giây) vẫn chậm gần 3 lần
         YOLO26s và bỏ sót 77\,\% xe. Tốc độ không đổi khi fine-tune, nên các mô hình này
-        bị loại theo tiêu chí 1 dù độ chính xác sau fine-tune ra sao; nhóm không fine-tune
-        chúng.
+        bị loại theo tiêu chí 1 dù độ chính xác sau fine-tune ra sao. Để chắc rằng chúng
+        không bị thiệt chỉ vì chưa fine-tune, nhóm vẫn fine-tune đại diện nhanh nhất là
+        Faster R-CNN MobileNetV3 (mục~\ref{sec:arch-ft}).
   \item \textbf{Faster R-CNN R50 bỏ sót ít nhất trong các mô hình COCO, trừ YOLO26x}, đúng như
         tổng quan (hai bước, chính xác nhưng chậm): ở ảnh 1280 bỏ sót 19.4\,\%. Nhưng báo
         sai 41\,\%, và chỉ đạt 6 khung/giây, chậm hơn YOLO26s 7 lần. Đường của nó trên
@@ -552,7 +553,15 @@ trong 2.4--3.4 giờ mỗi mô hình. Riêng YOLO26m ở batch 8 cần 4.85\,GB,
 (chậm khoảng 12 lần do tràn sang RAM); ở batch 4 mất khoảng 18 phút mỗi epoch, tức
 khoảng 9 giờ cho 30 epoch. Vì cỡ m đã bị loại ở bước 1 do tốc độ (19 khung/giây ở ảnh
 1280), nhóm dừng YOLO26m ở epoch 12 và không đưa vào so sánh; khó huấn luyện trên 4\,GB
-cũng là thêm một chi phí thực tế của cỡ m. Kết quả ở mục~\ref{sec:arch-ft}.
+cũng là thêm một chi phí thực tế của cỡ m.
+
+Ngoài họ YOLO, nhóm fine-tune \textbf{Faster R-CNN MobileNetV3} trên cùng dữ liệu, cùng
+ảnh 640 và cùng cách chọn checkpoint (theo mAP@50--95 trên tập val) bằng script riêng
+\texttt{30\_train\_frcnn.py}, vì Ultralytics không hỗ trợ mô hình này. Công thức theo
+lịch chuẩn của torchvision: 12 epoch, SGD (lr 0.01, momentum 0.9), khởi động 1000 bước
+rồi giảm cosine, chỉ tăng cường bằng lật ngang; mất 2.6 giờ. Mô hình giữ đầu phân loại
+COCO và gán 4 lớp vào đúng mã COCO, giống cách Ultralytics làm với YOLO. Kết quả ở
+mục~\ref{sec:arch-ft}.
 
 Mô hình thầy là \textbf{YOLO26x} COCO, bản lớn nhất cùng họ, chạy ở ảnh 1280 px:
 chậm (8 khung/giây) nên không dùng được thời gian thực, nhưng bỏ sót ít nhất
@@ -784,6 +793,16 @@ Từ hai bảng:
   \item \textbf{Mô hình thời gian thực nhất là YOLO26n} (85 khung/giây ở ảnh 1280); nếu
         cần phục vụ nhiều camera hơn trên cùng GPU, đây là lựa chọn thay thế, đánh đổi
         khoảng 1.4 điểm bỏ sót ở ảnh 1280 và 5 điểm ở ảnh 640.
+  \item \textbf{Faster R-CNN MobileNetV3 sau fine-tune vẫn kém xa YOLO26s.} Fine-tune
+        giúp nó nhiều (bỏ sót ở ảnh 1280 giảm từ 47.7 xuống 25.9\,\%), nhưng so với YOLO26s
+        fine-tune thì vẫn kém ở cả hai trục: ở ảnh 640 bỏ sót 50.4 so với 19.8\,\% và báo
+        sai 39.7 so với 21.4\,\%; ở ảnh 1280 bỏ sót 25.9 so với 20.3\,\% và báo sai 41.1
+        so với 25.2\,\%. Kết luận không phụ thuộc ngưỡng: trên Hình~\ref{fig:other-archs},
+        đường của nó nằm hoàn toàn bên phải và phía trên đường YOLO26s fine-tune. mAP@50--95
+        trên tập test VN cũng thấp hơn (0.578 so với 0.701), trong khi tốc độ chỉ bằng
+        khoảng 60\,\% (26 so với 43 khung/giây ở ảnh 1280). Một phần khoảng cách có thể do
+        công thức huấn luyện yếu hơn (12 epoch, không có mosaic), nhưng ngay cả khi khoảng
+        cách độ chính xác được thu hẹp, mô hình vẫn không đạt tiêu chí tốc độ ở ảnh 1280.
   \item \textbf{Chuỗi khởi tạo nhiều bước không cần thiết.} YOLO26s huấn luyện thẳng từ
         COCO trên bộ trộn + HN đạt kết quả gần như model HN (khởi tạo qua model VN rồi
         model trộn): ở ảnh 1280, ô tô 13.8 so với 14.1\,\%, xe máy 20.2 so với 17.9\,\%,

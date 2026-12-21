@@ -10,6 +10,7 @@ OUT = ROOT / 'ds_project/outputs'
 A = json.load(open(OUT / 'arch_compare.json', encoding='utf-8'))['ket_qua']
 O = json.load(open(OUT / 'other_archs.json', encoding='utf-8'))
 SEL = 'YOLO26s'
+FT_VN = {'Faster R-CNN MobileNetV3-FPN': ROOT / 'runs/arch_frcnn_mbv3/vn_test.json'}
 
 GROUPS = [
     ('Họ YOLO, cỡ n', ['YOLOv8n', 'YOLO11n', 'YOLO26n']),
@@ -54,8 +55,14 @@ def row_tv(name):
         return [f"{r['params_M']:.1f}\\,M", f"{d['fps']:.0f}\\textsuperscript{{*}}", DASH,
                 ms(d['nguong']['0.35']) + '\\textsuperscript{*}', DASH, DASH] + [DASH] * 4
     d6, d12 = r['imgsz']['640'], r['imgsz']['1280']
-    return [f"{r['params_M']:.1f}\\,M", f"{d6['fps']:.0f}", f"{d12['fps']:.0f}",
-            ms(d6['nguong']['0.35']), ms(d12['nguong']['0.35']), ms(d12['nguong']['0.35'], 'motorcycle')] + [DASH] * 4
+    cells = [f"{r['params_M']:.1f}\\,M", f"{d6['fps']:.0f}", f"{d12['fps']:.0f}",
+             ms(d6['nguong']['0.35']), ms(d12['nguong']['0.35']), ms(d12['nguong']['0.35'], 'motorcycle')]
+    ft = O.get(f'{name} (fine-tune)')
+    if ft:  # tốc độ lấy theo bản COCO (cùng kiến trúc); † = công thức huấn luyện riêng của torchvision
+        f6, f12 = ft['imgsz']['640']['nguong']['0.35'], ft['imgsz']['1280']['nguong']['0.35']
+        vn = json.load(open(FT_VN[name], encoding='utf-8'))['map50_95']
+        return cells + [ms(f6) + r'\textsuperscript{\dag}', ms(f12), ms(f12, 'motorcycle'), f'{vn:.3f}']
+    return cells + [DASH] * 4
 
 
 SHORT = {'Faster R-CNN R50-FPN v2': 'Faster R-CNN R50-FPN', 'Faster R-CNN MobileNetV3-FPN': 'Faster R-CNN MobileNetV3',
@@ -96,7 +103,10 @@ def main():
     L += [r'\bottomrule', r'\end{tabular}}', r'\\[3pt]',
           r'{\footnotesize\textsuperscript{*} SSD300 và SSDlite dùng ảnh cố định 300 và 320 px. '
           r'FPS của các mô hình torchvision đo bằng đồng hồ thật từ ảnh gốc đến khung cuối; YOLO26s đo theo cách '
-          r'này được 115 và 43 khung/giây, khớp với cách đo của Ultralytics dùng cho các dòng YOLO.}',
+          r'này được 115 và 43 khung/giây, khớp với cách đo của Ultralytics dùng cho các dòng YOLO. '
+          r'\textsuperscript{\dag} Faster R-CNN fine-tune bằng script riêng (\texttt{30\_train\_frcnn.py}): '
+          r'cùng dữ liệu, cùng ảnh 640 và cùng cách chọn checkpoint theo mAP val, nhưng 12 epoch, SGD và chỉ tăng cường '
+          r'bằng lật ngang (không có mosaic như Ultralytics).}',
           r'\end{table}', r'\end{landscape}']
     (ROOT / 'ds_project/report/tab_models.tex').write_text('\n'.join(L) + '\n', encoding='utf-8')
     print('\n'.join(L))
