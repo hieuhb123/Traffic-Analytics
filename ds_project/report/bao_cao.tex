@@ -448,21 +448,177 @@ nên đánh giá luôn làm trên camera bị loại khỏi tập huấn luyện
 
 \subsection{Ràng buộc}
 Mô hình $f_\theta$ phải chạy được thời gian thực trên GPU 4 GB, nên nhóm dùng bản
-\emph{small} (khoảng 9.5 triệu tham số). Mô hình thầy $T$ lớn hơn nhiều và chỉ dùng
+\emph{small} (khoảng 10 triệu tham số; lý do chọn ở mục~\ref{sec:arch}). Mô hình thầy $T$ lớn hơn nhiều và chỉ dùng
 ngoại tuyến để gán nhãn.
 
 % ============================================================
 \section{Phương pháp (Methods)}
 \label{sec:methods}
 
-\subsection{Mô hình}
-Nhóm dùng \textbf{YOLO26s} (Ultralytics~\cite{ultralytics}) cho mọi mô hình học trò:
-phát hiện một bước nên nhanh, chạy được trên GPU laptop, và có trọng số huấn luyện
-trước trên COCO vốn đã có bốn lớp xe. Mô hình thầy là \textbf{YOLO26x} COCO, bản lớn
-nhất cùng họ, chạy ở ảnh 1280 px.
+\subsection{Chọn kiến trúc mô hình}
+\label{sec:arch}
+\paragraph{Tiêu chí.} Mô hình học trò phải thoả ba điều kiện, theo thứ tự ưu tiên:
+\begin{enumerate}
+  \item \textbf{Thời gian thực trên phần cứng của nhóm} (RTX 3050 Laptop 4\,GB): tối
+        thiểu 30 khung/giây ở kích thước ảnh dùng thật, để một GPU phục vụ được ít nhất
+        30 camera lấy 1 khung/giây;
+  \item \textbf{huấn luyện được trên 4\,GB VRAM} với batch 8 ở ảnh 640;
+  \item trong các mô hình thoả hai điều kiện trên, \textbf{bỏ sót ít nhất} trên camera
+        iHanoi chưa thấy (tập đánh giá 2), sau đó mới xét báo sai.
+\end{enumerate}
 
-\subsection{Các mô hình được so sánh}
-Mỗi mô hình khởi tạo từ mô hình trước nó:
+\paragraph{Ứng viên.} Nhóm so sánh ba thế hệ YOLO của Ultralytics~\cite{ultralytics}
+là YOLOv8~\cite{yolov8}, YOLO11~\cite{yolo11} và YOLO26~\cite{yolo26}, mỗi thế hệ ba cỡ
+n, s, m; thêm \textbf{RT-DETR-l}~\cite{rtdetr}, đại diện cho hướng Transformer không cần
+NMS; và YOLO26x làm mốc trên. Ngoài họ YOLO, nhóm so sánh thêm sáu mô hình thuộc các
+họ khác, có sẵn trọng số COCO trong torchvision~\cite{torchvision}: \textbf{Faster
+R-CNN}~\cite{fasterrcnn} (hai bước, với xương sống ResNet50 và MobileNetV3~\cite{mobilenetv3}),
+\textbf{RetinaNet}~\cite{retinanet} (một bước, có anchor), \textbf{FCOS}~\cite{fcos}
+(một bước, không anchor), \textbf{SSD300} và \textbf{SSDlite}~\cite{ssd} (một bước,
+nhẹ). Tổng cộng 17 mô hình, tất cả chấm theo cùng một cách (script
+\texttt{25\_arch\_compare.py} và \texttt{27\_other\_archs.py}).
+
+\paragraph{Bước 1: so sánh trọng số COCO gốc.} Trước khi tốn giờ huấn luyện, nhóm chạy
+trọng số COCO của 11 mô hình họ YOLO và RT-DETR (chưa fine-tune, chỉ ánh xạ 4 lớp COCO) trên tập đánh
+giá 2, và đo tốc độ trên chính RTX 3050 (batch 1, FP32, gồm cả tiền xử lý và hậu xử lý)
+(Bảng~\ref{tab:arch-coco}).
+
+\begin{table}[H]
+\centering
+\caption{11 kiến trúc với trọng số COCO gốc trên tập đánh giá 2 (215 khung, 23 camera).
+Ô: bỏ sót / báo sai (\%) trên cả 4 lớp; FPS đo trên RTX 3050 Laptop. In đậm: mô hình
+được chọn.}
+\label{tab:arch-coco}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrcrcc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{\textbf{Ảnh 640}} & \multicolumn{2}{c}{\textbf{Ảnh 1280}} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Mô hình} & \textbf{Tham số} & \textbf{GFLOPs} & \textbf{FPS} & \textbf{Bỏ sót / báo sai}
+  & \textbf{FPS} & \textbf{Bỏ sót / báo sai} & \textbf{Xe máy @1280} \\
+\midrule
+YOLOv8n   &  3.2\,M &   8.9 & 151 & 73.0 / 16.6 & 82 & 59.9 / 12.6 & 71.6 / 7.2 \\
+YOLO11n   &  2.6\,M &   6.7 & 120 & 72.4 / 13.6 & 82 & 56.1 / 13.2 & 68.2 / 5.2 \\
+YOLO26n   &  2.6\,M &   6.2 & 105 & 74.3 / 14.4 & 85 & 60.8 / 11.3 & 71.4 / 4.1 \\
+\midrule
+YOLOv8s   & 11.2\,M &  28.8 & 124 & 57.1 / 13.9 & 43 & 43.2 / 15.0 & 51.3 / 10.2 \\
+YOLO11s   &  9.5\,M &  21.8 & 123 & 60.1 / 11.1 & 44 & 45.2 / 12.6 & 51.3 / 8.1 \\
+\textbf{YOLO26s} & \textbf{10.0\,M} & \textbf{23.1} & \textbf{119} & \textbf{56.5 / 11.2}
+  & \textbf{43} & \textbf{38.6 / 11.6} & \textbf{42.7 / 8.8} \\
+\midrule
+YOLOv8m   & 25.9\,M &  79.3 &  58 & 52.4 / 11.2 & 18 & 38.6 / 12.2 & 47.6 / 5.3 \\
+YOLO11m   & 20.1\,M &  68.6 &  63 & 56.6 / 10.8 & 19 & 34.8 / 12.5 & 38.7 / 9.3 \\
+YOLO26m   & 21.9\,M &  75.6 &  64 & 51.2 / 10.4 & 19 & 35.4 / 11.0 & 44.9 / 6.8 \\
+\midrule
+RT-DETR-l & 33.0\,M & 110.2 &  23 & 27.4 / 27.9 &  8 & 30.1 / 29.8 & 32.7 / 30.2 \\
+YOLO26x (thầy) & 59.0\,M & 210.1 & 27 & 44.0 / 8.7 & 8 & 17.7 / 5.5 & 23.4 / 3.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Từ bảng này:
+\begin{itemize}
+  \item \textbf{Cỡ m bị loại vì tốc độ.} YOLO26m bỏ sót ít hơn YOLO26s khoảng 3--5 điểm
+        nhưng chậm gấp đôi; ở ảnh 1280 chỉ còn 19 khung/giây, dưới ngưỡng 30. Nhóm cần
+        ảnh 1280 để bắt xe máy ở xa (bỏ sót xe máy của YOLO26s giảm từ 62.6 xuống
+        42.7\,\% khi tăng từ 640 lên 1280), nên không thể bù tốc độ bằng cách hạ ảnh.
+  \item \textbf{RT-DETR-l bị loại vì tốc độ và báo sai.} Bỏ sót thấp (27--30\,\%)
+        nhưng báo sai gần 30\,\% ở ngưỡng 0.35 và chỉ đạt 8 khung/giây ở ảnh 1280. Mô hình
+        có số tham số gấp 3 và GFLOPs gấp 5 lần YOLO26s, nên nhóm không huấn luyện tiếp.
+  \item \textbf{Cỡ n nhanh nhưng bỏ sót quá nhiều} (56--61\,\% ở ảnh 1280, xe máy gần
+        70\,\%), còn tốc độ không hơn cỡ s nhiều ở ảnh 640: trên GPU này, với batch 1,
+        thời gian phần lớn nằm ở chi phí cố định chứ không ở tính toán của mạng.
+  \item \textbf{Trong cỡ s, YOLO26s tốt nhất.} Ở ảnh 1280, YOLO26s bỏ sót 38.6\,\%, ít
+        hơn YOLOv8s (43.2\,\%) và YOLO11s (45.2\,\%), báo sai thấp hơn YOLOv8s, và bỏ sót
+        xe máy thấp hơn rõ (42.7 so với 51.3\,\%). YOLO26s cũng ít tham số và GFLOPs hơn
+        YOLOv8s. Ba mô hình cỡ s có tốc độ gần như nhau (43--44 khung/giây ở ảnh 1280).
+\end{itemize}
+
+\paragraph{Các họ mô hình khác.} Bảng~\ref{tab:other-archs} và Hình~\ref{fig:other-archs}
+so sánh sáu mô hình ngoài họ YOLO với YOLO26s. Vì điểm tin cậy của mỗi họ mô hình phân
+bố khác nhau, so ở một ngưỡng duy nhất có thể thiệt cho mô hình này hoặc mô hình khác;
+Hình~\ref{fig:other-archs} vì vậy vẽ cả đường bỏ sót -- báo sai qua các ngưỡng 0.2--0.5.
+Tốc độ ở đây đo bằng đồng hồ thật cho mọi mô hình, từ ảnh gốc đến danh sách khung cuối.
+
+\begin{table}[H]
+\centering
+\caption{Các họ mô hình khác YOLO (trọng số COCO) trên tập đánh giá 2, ngưỡng 0.35.
+Ô: bỏ sót / báo sai (\%) trên cả 4 lớp. SSD dùng kích thước ảnh cố định (300 và 320).}
+\label{tab:other-archs}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrcrc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{\textbf{Ảnh 640}} & \multicolumn{2}{c}{\textbf{Ảnh 1280}} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Mô hình} & \textbf{Họ} & \textbf{Tham số} & \textbf{FPS} & \textbf{Bỏ sót / báo sai} & \textbf{FPS} & \textbf{Bỏ sót / báo sai} \\
+\midrule
+Faster R-CNN R50-FPN v2 & Hai bước & 43.7\,M & 12 & 31.9 / 36.3 & 6 & 19.4 / 41.0 \\
+Faster R-CNN MobileNetV3-FPN & Hai bước, nhẹ & 19.4\,M & 40 & 76.8 / 55.3 & 26 & 47.7 / 44.8 \\
+RetinaNet R50-FPN v2 & Một bước, anchor & 38.2\,M & 24 & 71.4 / 28.9 & 8 & 45.4 / 28.2 \\
+FCOS R50-FPN & Một bước, không anchor & 32.3\,M & 25 & 52.6 / 50.2 & 9 & 22.5 / 60.9 \\
+SSD300 VGG16 & Một bước, nhẹ & 35.6\,M & 28\textsuperscript{*} & 86.8 / 18.9\textsuperscript{*} & -- & -- \\
+SSDlite320 MobileNetV3 & Một bước, rất nhẹ & 3.4\,M & 27\textsuperscript{*} & 95.5 / 31.8\textsuperscript{*} & -- & -- \\
+\midrule
+\textbf{YOLO26s (COCO)} & YOLO & 10.0\,M & \textbf{115} & 56.5 / 11.2 & \textbf{43} & 38.6 / 11.6 \\
+\textbf{YOLO26s (fine-tune)} & YOLO & 10.0\,M & \textbf{118} & \textbf{19.8} / 21.4 & \textbf{43} & 20.3 / 25.2 \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\footnotesize\textsuperscript{*} ảnh 300 (SSD300) và 320 (SSDlite).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_other_archs.png}
+\caption{Đường bỏ sót -- báo sai khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, trên tập đánh giá
+2. Góc trái dưới là tốt; nhãn ghi FPS trên RTX 3050.}
+\label{fig:other-archs}
+\end{figure}
+
+Từ bảng và hình:
+\begin{itemize}
+  \item \textbf{Không mô hình nào ngoài họ YOLO đạt 30 khung/giây ở ảnh 1280}; nhanh nhất
+        là Faster R-CNN MobileNetV3 với 26 khung/giây. Ở ảnh 640, mô hình nhanh nhất
+        trong số này (cũng Faster R-CNN MobileNetV3, 40 khung/giây) vẫn chậm gần 3 lần
+        YOLO26s và bỏ sót 77\,\% xe. Tốc độ không đổi khi fine-tune, nên các mô hình này
+        bị loại theo tiêu chí 1 dù độ chính xác sau fine-tune ra sao; nhóm không fine-tune
+        chúng.
+  \item \textbf{Faster R-CNN R50 bỏ sót ít nhất trong các mô hình COCO, trừ YOLO26x}, đúng như
+        tổng quan (hai bước, chính xác nhưng chậm): ở ảnh 1280 bỏ sót 19.4\,\%. Nhưng báo
+        sai 41\,\%, và chỉ đạt 6 khung/giây, chậm hơn YOLO26s 7 lần. Đường của nó trên
+        Hình~\ref{fig:other-archs} nằm bên phải đường YOLO26s fine-tune: cùng mức bỏ sót
+        thì báo sai nhiều hơn.
+  \item \textbf{RetinaNet và FCOS} kém YOLO26s COCO ở cả hai trục tại ảnh 640, và chỉ đạt
+        8--9 khung/giây ở ảnh 1280.
+  \item \textbf{SSD300 và SSDlite} gần như không dùng được (bỏ sót 87--96\,\%): ảnh bị
+        thu về 300--320 px nên xe máy ở xa chỉ còn vài điểm ảnh.
+\end{itemize}
+
+\paragraph{Lý do khác.} YOLO26 dự đoán trực tiếp tập khung cuối (end-to-end, không
+dùng NMS)~\cite{yolo26}. Trên GPU này lợi ích thời gian hậu xử lý chỉ khoảng 0.1\,ms
+nên không phải lý do chính, nhưng mô hình không phụ thuộc vào ngưỡng IoU của NMS, vốn
+dễ xoá nhầm các xe máy đi sát nhau. Ngoài ra, mô hình thầy YOLO26x cùng họ với trò, nên
+nhãn giả của thầy và đầu ra của trò có cùng quy ước lớp và cùng kiểu khung bao.
+
+\paragraph{Bước 2: kiểm chứng sau fine-tune.} So sánh trọng số COCO chưa đủ, vì thứ
+hạng có thể đổi sau khi huấn luyện trên dữ liệu đích. Nhóm huấn luyện lại năm kiến trúc
+(YOLOv8s, YOLO11s, YOLO26n, YOLO26s, YOLO26m) theo \emph{cùng một công thức}: khởi tạo
+từ COCO, bộ trộn cộng ảnh HN (mục~\ref{sec:methods}), ảnh 640, tối đa 30 epoch, dừng
+sớm sau 8 epoch không cải thiện, batch 8, cùng seed. Bốn mô hình đầu huấn luyện xong
+trong 2.4--3.4 giờ mỗi mô hình. Riêng YOLO26m ở batch 8 cần 4.85\,GB, vượt 4\,GB VRAM
+(chậm khoảng 12 lần do tràn sang RAM); ở batch 4 mất khoảng 18 phút mỗi epoch, tức
+khoảng 9 giờ cho 30 epoch. Vì cỡ m đã bị loại ở bước 1 do tốc độ (19 khung/giây ở ảnh
+1280), nhóm dừng YOLO26m ở epoch 12 và không đưa vào so sánh; khó huấn luyện trên 4\,GB
+cũng là thêm một chi phí thực tế của cỡ m. Kết quả ở mục~\ref{sec:arch-ft}.
+
+Mô hình thầy là \textbf{YOLO26x} COCO, bản lớn nhất cùng họ, chạy ở ảnh 1280 px:
+chậm (8 khung/giây) nên không dùng được thời gian thực, nhưng bỏ sót ít nhất
+(17.7\,\%), phù hợp để gán nhãn.
+
+\subsection{Chuỗi huấn luyện (cùng kiến trúc YOLO26s)}
+Sau khi chọn kiến trúc, nhóm so sánh tác động của \emph{dữ liệu}. Mỗi mô hình khởi tạo
+từ mô hình trước nó:
 \begin{enumerate}
   \item \textbf{COCO YOLO26s (baseline):} không fine-tune, chỉ ánh xạ 4 lớp COCO.
   \item \textbf{Model VN:} fine-tune trên Roboflow Việt Nam (1509 ảnh, tối đa 100
@@ -636,6 +792,88 @@ như tất cả là \textbf{xe máy thật bị thiếu trong nhãn}, chủ yế
 phần; chỉ 1--2 trường hợp là người đi bộ. Nghĩa là con số báo sai đang \emph{phóng đại}
 lỗi của model HN, và tỉ lệ bỏ sót thật của các mô hình khác có thể còn cao hơn bảng.
 
+\subsubsection{So sánh kiến trúc sau fine-tune}
+\label{sec:arch-ft}
+Bảng~\ref{tab:arch-ft} so sánh các kiến trúc huấn luyện cùng công thức
+(mục~\ref{sec:arch}) trên tập đánh giá 2. Tốc độ lấy từ Bảng~\ref{tab:arch-coco}, vì
+mô hình fine-tune có cùng kiến trúc với bản COCO.
+
+\begin{table}[H]
+\centering
+\caption{Các kiến trúc fine-tune cùng công thức (khởi tạo COCO, bộ trộn + HN, ảnh 640,
+tối đa 30 epoch), chấm trên tập đánh giá 2. Ô: bỏ sót / báo sai (\%) trên cả 4 lớp.}
+\label{tab:arch-ft}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Ảnh 640}} & \multicolumn{3}{c}{\textbf{Ảnh 1280}} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+\textbf{Mô hình} & \textbf{Tham số} & \textbf{FPS} & \textbf{Bỏ sót / báo sai} & \textbf{FPS}
+  & \textbf{Bỏ sót / báo sai} & \textbf{Xe máy} & \textbf{mAP@50--95 VN test} \\
+\midrule
+YOLO26n & 2.5\,M & 105 & 24.9 / 20.2 & 85 & 21.7 / 24.4 & 20.7 / 22.7 & 0.682 \\
+YOLOv8s & 11.1\,M & 124 & 22.6 / 20.9 & 43 & 19.8 / 29.1 & 20.3 / 27.4 & 0.687 \\
+YOLO11s & 9.4\,M & 123 & 20.6 / 21.5 & 44 & \textbf{18.3} / 28.6 & \textbf{17.1} / 28.9 & \textbf{0.708} \\
+\textbf{YOLO26s} & 10.0\,M & 119 & \textbf{19.8} / 21.4 & 43 & 20.3 / \textbf{25.2} & 20.2 / 25.6 & 0.701 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Các chênh lệch ở đây chỉ 1--3 điểm, nên nhóm kiểm tra xem chúng có vượt quá dao động
+ngẫu nhiên không: lấy mẫu lại 23 camera có hoàn lại 5000 lần (bootstrap theo camera,
+vì các khung cùng camera không độc lập), mỗi lần tính lại tỉ lệ gộp
+(\texttt{26\_arch\_bootstrap.py}, Bảng~\ref{tab:arch-boot}).
+
+\begin{table}[H]
+\centering
+\caption{Chênh lệch so với YOLO26s (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap
+theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh
+lệch có ý nghĩa.}
+\label{tab:arch-boot}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Ảnh 640}} & \multicolumn{2}{c}{\textbf{Ảnh 1280}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{So với YOLO26s} & \textbf{Bỏ sót} & \textbf{Báo sai} & \textbf{Bỏ sót} & \textbf{Báo sai} \\
+\midrule
+YOLO11s & $+0.8$ [$-0.4$, 2.1] & $+0.1$ [$-1.0$, 1.2] & $-2.1$ [$-4.0$, 0.2] & $\mathbf{+3.3}$ [1.6, 5.2] \\
+YOLOv8s & $\mathbf{+2.8}$ [1.7, 4.2] & $-0.5$ [$-2.3$, 1.1] & $-0.6$ [$-2.4$, 1.2] & $\mathbf{+3.8}$ [1.0, 6.6] \\
+YOLO26n & $\mathbf{+5.2}$ [3.9, 6.4] & $-1.1$ [$-2.5$, 0.0] & $+1.4$ [$-0.3$, 2.9] & $-0.8$ [$-2.1$, 0.7] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Từ hai bảng:
+\begin{itemize}
+  \item \textbf{Sau fine-tune, khoảng cách giữa các kiến trúc thu hẹp mạnh.} Với trọng
+        số COCO, YOLO26s bỏ sót ít hơn YOLO11s và YOLOv8s khoảng 5--7 điểm ở ảnh 1280
+        (Bảng~\ref{tab:arch-coco}); sau fine-tune chỉ còn trong khoảng $\pm 2$ điểm.
+        Ngay cả YOLO26n, nhỏ hơn 4 lần, cũng chỉ kém YOLO26s 1.4 điểm ở ảnh 1280. Dữ
+        liệu đúng miền quyết định kết quả nhiều hơn kiến trúc.
+  \item \textbf{YOLO26s không thua có ý nghĩa ở bất kỳ ô nào.} Ở ảnh 640, YOLO26s bỏ sót ít
+        hơn YOLOv8s (2.8 điểm) và YOLO26n (5.2 điểm) một cách có ý nghĩa, ngang YOLO11s.
+        Ở ảnh 1280, cấu hình dùng làm sản phẩm, YOLO26s báo sai ít hơn YOLO11s (3.3
+        điểm) và YOLOv8s (3.8 điểm) một cách có ý nghĩa.
+  \item \textbf{YOLO11s là lựa chọn gần tương đương.} Ở ảnh 1280 YOLO11s bỏ sót ít hơn
+        2.1 điểm (khoảng tin cậy vẫn chứa 0, nên chưa chắc chắn), xe máy 17.1 so với
+        20.2\,\%, và mAP trên tập test VN cao hơn một chút (0.708 so với 0.701); đổi lại
+        báo sai nhiều hơn có ý nghĩa. Nhóm giữ YOLO26s vì đây là mô hình duy nhất không
+        kém có ý nghĩa ở cả hai kích thước ảnh, và vì lý do cùng họ với mô hình thầy
+        (mục~\ref{sec:arch}).
+  \item \textbf{Mô hình thời gian thực nhất là YOLO26n} (85 khung/giây ở ảnh 1280); nếu
+        cần phục vụ nhiều camera hơn trên cùng GPU, đây là lựa chọn thay thế, đánh đổi
+        khoảng 1.4 điểm bỏ sót ở ảnh 1280 và 5 điểm ở ảnh 640.
+  \item \textbf{Chuỗi khởi tạo nhiều bước không cần thiết.} YOLO26s huấn luyện thẳng từ
+        COCO trên bộ trộn + HN đạt kết quả gần như model HN (khởi tạo qua model VN rồi
+        model trộn): ở ảnh 1280, ô tô 13.8 so với 14.1\,\%, xe máy 20.2 so với 17.9\,\%,
+        xe tải 46.0 so với 45.8\,\%. Phần lớn cải thiện đến từ ảnh HN, không từ chuỗi
+        khởi tạo.
+\end{itemize}
+Hạn chế: mỗi kiến trúc chỉ huấn luyện một lần (một seed), nên khoảng tin cậy trên chỉ
+phản ánh dao động theo camera, chưa phản ánh dao động giữa các lần huấn luyện.
+
 \subsubsection{Các hiện tượng khác}
 \begin{itemize}
   \item \textbf{Xe tải vẫn yếu:} bỏ sót 46.5\,\% và nhầm lớp 23.4\,\%, chủ yếu nhầm
@@ -679,6 +917,10 @@ Mô hình vẫn chạy được thời gian thực trên GPU laptop.
   \item \textbf{Điểm test cao không đảm bảo chạy tốt trên camera thật.} Model VN đạt
         mAP@50 = 0.885 trên tập test nhưng bỏ sót 62\,\% xe trên camera iHanoi. Phải
         đánh giá trên dữ liệu đích, ở camera chưa thấy.
+  \item \textbf{Chọn kiến trúc cần kiểm chứng sau fine-tune.} Với trọng số COCO, các
+        kiến trúc cỡ s cách nhau 5--7 điểm bỏ sót; sau fine-tune trên dữ liệu đích chỉ
+        còn $\pm 2$ điểm. YOLO26s được chọn vì không kém có ý nghĩa ở cả ảnh 640 lẫn
+        1280 (mục~\ref{sec:arch-ft}), không phải vì vượt trội rõ rệt.
   \item \textbf{Dữ liệu đúng miền quan trọng hơn dữ liệu nhiều.} 11\,070 ảnh trộn từ bốn
         nước chỉ giảm bỏ sót xe máy 1 điểm; 6503 ảnh camera Hà Nội nhãn tự động giảm 41
         điểm.
@@ -723,12 +965,28 @@ Mô hình vẫn chạy được thời gian thực trên GPU laptop.
 \end{itemize}
 
 \begin{thebibliography}{99}
+\bibitem{retinanet} T.-Y. Lin, P. Goyal, R. Girshick, K. He, P. Dollár. Focal Loss for
+  Dense Object Detection. \emph{ICCV}, 2017.
+\bibitem{fcos} Z. Tian, C. Shen, H. Chen, T. He. FCOS: Fully Convolutional One-Stage
+  Object Detection. \emph{ICCV}, 2019.
+\bibitem{ssd} W. Liu et al. SSD: Single Shot MultiBox Detector. \emph{ECCV}, 2016.
+\bibitem{mobilenetv3} A. Howard et al. Searching for MobileNetV3. \emph{ICCV}, 2019.
+\bibitem{torchvision} TorchVision maintainers. \emph{TorchVision: PyTorch's Computer Vision
+  library}. \url{https://github.com/pytorch/vision}
 \bibitem{fasterrcnn} S. Ren, K. He, R. Girshick, J. Sun. Faster R-CNN: Towards
   Real-Time Object Detection with Region Proposal Networks. \emph{NeurIPS}, 2015.
 \bibitem{yolo} J. Redmon, S. Divvala, R. Girshick, A. Farhadi. You Only Look Once:
   Unified, Real-Time Object Detection. \emph{CVPR}, 2016.
 \bibitem{detr} N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov, S. Zagoruyko.
   End-to-End Object Detection with Transformers. \emph{ECCV}, 2020.
+\bibitem{yolov8} G. Jocher, A. Chaurasia, J. Qiu. \emph{Ultralytics YOLOv8}, 2023.
+  \url{https://github.com/ultralytics/ultralytics}
+\bibitem{yolo11} G. Jocher, J. Qiu. \emph{Ultralytics YOLO11}, 2024.
+  \url{https://docs.ultralytics.com/models/yolo11/}
+\bibitem{yolo26} Ultralytics. \emph{Ultralytics YOLO26}.
+  \url{https://docs.ultralytics.com/models/yolo26/}
+\bibitem{rtdetr} Y. Zhao et al. DETRs Beat YOLOs on Real-time Object Detection.
+  \emph{CVPR}, 2024.
 \bibitem{ultralytics} Ultralytics. \emph{Ultralytics YOLO}.
   \url{https://github.com/ultralytics/ultralytics}
 \bibitem{sort} A. Bewley, Z. Ge, L. Ott, F. Ramos, B. Upcroft. Simple Online and

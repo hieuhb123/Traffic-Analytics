@@ -61,3 +61,6 @@ mlruns/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Pretrained RT-DETR (Ultralytics tự tải lại)
+/rtdetr*.pt
