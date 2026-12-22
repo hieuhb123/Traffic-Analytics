@@ -92,10 +92,11 @@ def run(model, imgs, arrs, gt):
         tot = defaultdict(lambda: defaultdict(int))
         for p in imgs:
             ev.evaluate_frame(gt[p], [x[:5] for x in preds[p] if x[5] >= thr], '4cls', tot)
-        out = {ev.GT_NAMES[c]: {'bo_sot_%': ev.pct(s['bo_sot'], s['gt']),
+        out = {ev.GT_NAMES[c]: {'bo_sot_%': ev.pct(s['bo_sot'], s['gt']), 'nham_lop_%': ev.pct(s['nham_lop'], s['gt']),
                                 'bao_sai_%': ev.pct(s['bao_sai'] + s['nhan_sai_lop'], s['pred'])} for c, s in sorted(tot.items())}
         g = sum(s['gt'] for s in tot.values()); pd = sum(s['pred'] for s in tot.values())
         out['all'] = {'bo_sot_%': ev.pct(sum(s['bo_sot'] for s in tot.values()), g),
+                      'nham_lop_%': ev.pct(sum(s['nham_lop'] for s in tot.values()), g),
                       'bao_sai_%': ev.pct(sum(s['bao_sai'] + s['nhan_sai_lop'] for s in tot.values()), pd)}
         res['nguong'][str(thr)] = out
     return res
