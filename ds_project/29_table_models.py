@@ -50,8 +50,8 @@ def main():
     gt = result1280('YOLO26s', 'ult')
     L = [r'\begin{table}[H]', r'\centering',
          r'\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 1280, ngưỡng 0.35, trên tập đánh '
-         r'giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo trên '
-         r'RTX 3050 Laptop, batch 1, FP32. In đậm: mô hình được chọn.}',
+         r'giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với '
+         r'batch 1, FP32. In đậm: mô hình được chọn.}',
          r'\label{tab:models}', r'\footnotesize\setlength{\tabcolsep}{3.5pt}',
          r'\resizebox{\textwidth}{!}{%', r'\begin{tabular}{@{}lrccccc@{}}', r'\toprule',
          r'\textbf{Mô hình} & \textbf{FPS} & '

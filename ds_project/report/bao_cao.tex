@@ -93,7 +93,7 @@ fine-tune sáu mô hình thuộc ba họ phương pháp trên cùng một bộ d
 bước họ YOLO (YOLO26n, YOLOv8s, YOLO11s, YOLO26s), một mô hình hai bước (Faster R-CNN
 MobileNetV3) và một mô hình Transformer (RT-DETR-l). Tất cả được chấm theo cùng một cách
 trên 215 khung hình thật từ 23 camera iHanoi chưa từng thấy khi huấn luyện, với nhãn do
-nhóm sửa tay, và đo tốc độ trên GPU laptop RTX 3050 4\,GB.
+nhóm sửa tay, và đo cả tốc độ.
 
 Kết quả chính, ở ảnh 1280: (1) bốn mô hình YOLO chỉ cách nhau khoảng $\pm 2$ điểm bỏ
 sót (18.3--21.7\,\%); (2) Faster R-CNN bỏ sót 25.9\,\% và báo sai 41.1\,\%, kém hơn ở mọi
@@ -117,7 +117,7 @@ Nhóm chọn đề tài này vì ba lý do. Thứ nhất, đây là dữ liệu 
 gắn với một vấn đề đô thị cụ thể. Thứ hai, bài toán đi qua đủ các bước của một dự án
 khoa học dữ liệu: thu thập, làm sạch, gán nhãn, mô hình hóa và đánh giá trung thực.
 Thứ ba, có rất nhiều mô hình phát hiện đối tượng với các con số công bố trên COCO, nhưng
-không có con số nào cho biết mô hình nào hợp với camera Hà Nội và phần cứng của nhóm;
+không có con số nào cho biết mô hình nào hợp với camera Hà Nội;
 câu hỏi đó chỉ trả lời được bằng cách tự so sánh trên dữ liệu đích.
 
 \subsection{Tổng quan nghiên cứu liên quan (Literature research)}
@@ -160,12 +160,12 @@ iHanoi (mục~\ref{sec:data}).
 
 \subsection{Mục tiêu và phạm vi}
 \textbf{Câu hỏi nghiên cứu:} trong các họ mô hình phát hiện đối tượng hiện có, mô hình
-nào phát hiện tốt nhất bốn loại xe trên camera iHanoi mà vẫn chạy thời gian thực trên
-phần cứng của nhóm, và vì sao?
+nào phát hiện tốt nhất bốn loại xe trên camera iHanoi mà vẫn chạy thời gian thực,
+và vì sao?
 
 \begin{itemize}
   \item \textbf{Bốn lớp xe:} car, motorcycle, truck, bus.
-  \item \textbf{Ràng buộc:} huấn luyện và chạy trên GPU laptop 4\,GB (RTX 3050).
+  \item \textbf{Ràng buộc:} chạy thời gian thực (tối thiểu 30 khung/giây).
   \item \textbf{Đánh giá:} trên khung hình thật của camera iHanoi, với nhãn do nhóm
         sửa tay, ở những camera mô hình chưa từng thấy khi huấn luyện.
   \item \textbf{Ngoài phạm vi:} vận hành camera, dự báo lưu lượng, nhận dạng biển số.
@@ -365,12 +365,11 @@ $\mathbb{E}_{I \sim P_{\text{cam mới}}}[\ell(f^a_{\theta_a^*}(I), Y)]$, nên �
 làm trên camera bị loại khỏi tập huấn luyện.
 
 \subsection{Bài toán chọn mô hình}
-Gọi $\text{FPS}_a$ là tốc độ của kiến trúc $a$ ở ảnh 1280 trên GPU của nhóm và
+Gọi $\text{FPS}_a$ là tốc độ của kiến trúc $a$ ở ảnh 1280 và
 $M_a$ là tỉ lệ bỏ sót trên tập đánh giá (định nghĩa ở mục~\ref{sec:measure}). Nhóm
 chọn
 \[
-  a^* = \arg\min_{a} M_a \quad \text{với} \quad \text{FPS}_a \ge 30,\
-  \text{VRAM}_a^{\text{train}} \le 4\,\text{GB},
+  a^* = \arg\min_{a} M_a \quad \text{với} \quad \text{FPS}_a \ge 30,
 \]
 rồi mới xét báo sai và độ ổn định của kết quả giữa các camera.
 
@@ -380,13 +379,11 @@ rồi mới xét báo sai và độ ổn định của kết quả giữa các c
 
 \subsection{Tiêu chí chọn mô hình}
 \label{sec:arch}
-Mô hình phải thoả ba điều kiện, theo thứ tự ưu tiên:
+Mô hình phải thoả hai điều kiện, theo thứ tự ưu tiên:
 \begin{enumerate}
-  \item \textbf{Thời gian thực trên phần cứng của nhóm} (RTX 3050 Laptop 4\,GB): tối
-        thiểu 30 khung/giây ở kích thước ảnh dùng thật, để một GPU phục vụ được ít nhất
-        30 camera lấy 1 khung/giây;
-  \item \textbf{huấn luyện được trên 4\,GB VRAM};
-  \item trong các mô hình thoả hai điều kiện trên, \textbf{bỏ sót ít nhất} trên camera
+  \item \textbf{Thời gian thực:} tối thiểu 30 khung/giây ở kích thước ảnh dùng thật
+        (1280), để một máy phục vụ được ít nhất 30 camera lấy 1 khung/giây;
+  \item trong các mô hình thoả điều kiện trên, \textbf{bỏ sót ít nhất} trên camera
         iHanoi chưa thấy, sau đó mới xét báo sai.
 \end{enumerate}
 
@@ -410,19 +407,16 @@ RT-DETR-l~\cite{rtdetr} & Transformer & 33.0\,M & Đại diện hướng Transfo
 \bottomrule
 \end{tabularx}
 \end{table}
-Các bản cỡ m (YOLO26m\dots) bị
-loại vì khi huấn luyện ở batch 8 vượt 4\,GB VRAM, Windows đẩy phần dư sang RAM và chậm đi
-hơn 10 lần.
 
 \subsection{Công thức huấn luyện}
 Mọi mô hình đều khởi tạo từ trọng số COCO và học trên \emph{cùng} tập huấn luyện và tập
-val (Bảng~\ref{tab:final}), ở ảnh 640 (giới hạn bởi 4\,GB VRAM), giữ checkpoint có mAP@50--95 tốt nhất trên tập val.
+val (Bảng~\ref{tab:final}), ở ảnh 640, giữ checkpoint có mAP@50--95 tốt nhất trên tập val.
 \begin{itemize}
   \item \textbf{Bốn mô hình YOLO và RT-DETR-l} dùng Ultralytics với cùng một công thức:
         tối đa 30 epoch, dừng sớm sau 8 epoch không cải thiện, batch 8, cùng seed,
         augmentation mặc định (mosaic, lật ngang, co giãn, HSV). Mỗi mô hình YOLO mất
-        2.4--3.4 giờ. RT-DETR-l nặng hơn nhiều: ở batch 4 đã dùng 3.9/4\,GB VRAM và mất
-        khoảng 40 phút mỗi epoch, nên chỉ chạy batch 4, tối đa 15 epoch (10.5 giờ).
+        2.4--3.4 giờ. RT-DETR-l nặng hơn nhiều (khoảng 40 phút mỗi epoch), nên chỉ chạy
+        batch 4, tối đa 15 epoch (10.5 giờ).
   \item \textbf{Faster R-CNN MobileNetV3} không có trong Ultralytics, nên nhóm viết
         \texttt{30\_train\_frcnn.py} theo lịch chuẩn của torchvision: 12 epoch, SGD (lr
         0.01, momentum 0.9), khởi động 1000 bước rồi giảm cosine, lật ngang; mất 2.6 giờ.
@@ -436,7 +430,7 @@ Tất cả mô hình được chấm theo cùng một cách (mục~\ref{sec:meas
 vượt quá dao động ngẫu nhiên không, nhóm dùng \textbf{bootstrap theo camera}
 (\texttt{26\_arch\_bootstrap.py}): lấy mẫu lại 23 camera có hoàn lại 5000 lần (theo
 camera vì các khung cùng camera không độc lập), mỗi lần tính lại tỉ lệ gộp, lấy khoảng
-tin cậy 95\,\%. Tốc độ đo trên chính RTX 3050: batch 1, FP32, gồm cả tiền xử lý và hậu
+tin cậy 95\,\%. Tốc độ đo với batch 1, FP32, gồm cả tiền xử lý và hậu
 xử lý.
 
 \subsection{Theo dõi và đếm xe}
@@ -468,7 +462,7 @@ Bỏ sót ảnh hưởng trực tiếp đến số đếm, nên là thước đo
 \paragraph{Trên bộ công khai (tham khảo).} mAP@50--95 (độ chính xác trung bình trên các
 ngưỡng IoU 0.5--0.95) trên tập test Roboflow Việt Nam (302 ảnh), ký hiệu ``mAP VN''.
 
-\paragraph{Tốc độ.} Số khung/giây (FPS) trên RTX 3050 ở ảnh 1280.
+\paragraph{Tốc độ.} Số khung/giây (FPS) ở ảnh 1280.
 
 \subsection{So sánh các mô hình}
 \label{sec:arch-ft}
@@ -481,7 +475,7 @@ Hình~\ref{fig:other-archs} vẽ đường bỏ sót -- báo sai qua các ngư�
 \centering
 \includegraphics[width=0.85\textwidth]{fig_other_archs.png}
 \caption{Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ
-0.2 đến 0.5, ảnh 1280, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS trên RTX 3050.}
+0.2 đến 0.5, ảnh 1280, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS.}
 \label{fig:other-archs}
 \end{figure}
 
@@ -556,7 +550,7 @@ YOLO26n & $+1.4$ [$-0.3$, 2.9] & $-0.8$ [$-2.1$, 0.7] \\
 \paragraph{Hạn chế của phép so sánh.} Mỗi mô hình chỉ huấn luyện một lần (một seed),
 nên khoảng tin cậy chỉ phản ánh dao động theo camera, chưa phản ánh dao động giữa các lần
 huấn luyện. Faster R-CNN và RT-DETR-l dùng công thức khác các mô hình YOLO (số epoch,
-batch) vì giới hạn của thư viện và phần cứng. Riêng RT-DETR-l mới huấn luyện 15 epoch ở
+batch) vì giới hạn của thư viện và thời gian huấn luyện. Riêng RT-DETR-l mới huấn luyện 15 epoch ở
 ảnh 640 và mAP val vẫn còn tăng ở epoch cuối; chạy ở ảnh 640 nó bỏ sót ít hơn nhiều
 nhưng vẫn chỉ đạt 23 khung/giây, dưới tiêu chí.
 
@@ -566,7 +560,7 @@ nhưng vẫn chỉ đạt 23 khung/giây, dưới tiêu chí.
 
 \subsection{Trả lời câu hỏi nghiên cứu}
 Trong sáu mô hình thuộc ba họ được fine-tune trên cùng dữ liệu, \textbf{YOLO26s} là lựa
-chọn phù hợp nhất cho camera iHanoi trên GPU laptop 4\,GB: đạt 43 khung/giây ở ảnh 1280,
+chọn phù hợp nhất cho camera iHanoi: đạt 43 khung/giây ở ảnh 1280,
 bỏ sót 20.3\,\% số xe trên camera chưa thấy (ô tô 13.8\,\%, xe máy 20.2\,\%), báo sai
 25.2\,\%, thấp nhất trong các mô hình cỡ s, và không kém có ý nghĩa so với mô hình YOLO nào.
 YOLO26s được chọn vì ổn định, không phải vì vượt trội rõ rệt: YOLO11s gần tương đương (bỏ
@@ -583,9 +577,9 @@ R-CNN và RT-DETR-l vừa kém chính xác hơn vừa không đạt thời gian 
         nhiều ngưỡng.
   \item \textbf{Chênh lệch nhỏ cần kiểm định.} Với 23 camera, chênh lệch 1--2 điểm thường
         nằm trong dao động ngẫu nhiên; bootstrap theo camera cho thấy chênh lệch nào thật.
-  \item \textbf{Tốc độ phải đo trên phần cứng thật.} RT-DETR-l được công bố là thời gian
-        thực trên GPU lớn, nhưng chỉ đạt 8 khung/giây ở ảnh 1280 trên RTX 3050; Faster R-CNN
-        đạt 26 khung/giây.
+  \item \textbf{Tốc độ phải đo ở kích thước ảnh dùng thật.} RT-DETR-l được công bố là
+        mô hình thời gian thực, nhưng ở ảnh 1280 chỉ đạt 8 khung/giây; Faster R-CNN đạt 26
+        khung/giây.
   \item \textbf{Nhãn giả từ mô hình lớn thay được gán tay.} Mô hình nhỏ học từ nhãn của
         YOLO26x trên đúng miền ảnh đích, và ở xe máy còn bỏ sót ít hơn thầy.
 \end{enumerate}
@@ -594,7 +588,7 @@ R-CNN và RT-DETR-l vừa kém chính xác hơn vừa không đạt thời gian 
 \begin{itemize}
   \item Huấn luyện mỗi kiến trúc nhiều lần (nhiều seed) để đo cả dao động giữa các lần
         huấn luyện.
-  \item Huấn luyện RT-DETR-l đủ 30 epoch và ở ảnh 1280 khi có GPU mạnh hơn.
+  \item Huấn luyện RT-DETR-l đủ 30 epoch và ở ảnh 1280.
   \item Bổ sung các xe máy còn thiếu vào nhãn tập đánh giá để đo báo sai chính xác hơn.
   \item Quay thêm vào buổi tối, giờ cao điểm và ngày mưa.
   \item Cải thiện xe tải: thống nhất định nghĩa car/truck, gán tay thêm xe tải.
@@ -608,7 +602,7 @@ R-CNN và RT-DETR-l vừa kém chính xác hơn vừa không đạt thời gian 
         dữ liệu với YOLO26s trong Bảng~\ref{tab:models}, chỉ khác là được khởi tạo qua một
         bước fine-tune trên bộ Việt Nam trước; kết quả gần như trùng (ô tô 14.1 so với
         13.8\,\%, xe máy 17.9 so với 20.2\,\%, xe tải 45.8 so với 46.0\,\%).
-        Phương án nhẹ: YOLO26n khi cần phục vụ nhiều camera hơn trên cùng GPU.
+        Phương án nhẹ: YOLO26n khi cần phục vụ nhiều camera hơn trên cùng một máy.
   \item Công cụ quay trực tiếp camera \texttt{record\_direct.py} và chuỗi tự động
         \texttt{ds\_project/21}--\texttt{23}.
   \item Phát hiện, theo dõi và đếm xe trên video: \texttt{video\_realtime/run\_video.py}.

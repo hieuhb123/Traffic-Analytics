@@ -71,7 +71,7 @@ def main():
         ax.set_xlim(0, 60); ax.set_ylim(0, 60)
     ax.set_ylabel('Bỏ sót (%)')
     fig.text(0.01, 0.01, 'Mỗi đường: ngưỡng tin cậy 0.2 → 0.5; điểm to: ngưỡng 0.35. Góc trái dưới là tốt. '
-             'Ảnh 1280. FPS đo trên RTX 3050 Laptop, batch 1.', fontsize=8, color=TEXT2)
+             'Ảnh 1280. FPS đo với batch 1.', fontsize=8, color=TEXT2)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(OUT / 'fig_other_archs.png', dpi=200)
     print('ghi', OUT / 'fig_other_archs.png')
