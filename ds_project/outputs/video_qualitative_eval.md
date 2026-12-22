@@ -17,5 +17,5 @@ Bảng gốc: `video_qualitative_eval.csv`. Ô trống là lớp model không c�
 Ghi chú:
 - `vehicle` của vehicledataset gồm ô tô con, xe tải và xe buýt (dataset gốc không tách riêng).
 - Model tesi không có lớp xe máy nhưng trên video có gán xe máy vào `vehicle`.
-- Không có nhận xét video cho COCO gốc (`yolo26s.pt`) và KITTI (`runs/kitti_4cls_yolo26s`).
+- Không có nhận xét video cho COCO gốc (`yolo26s.pt`).
 - Đối chiếu với số liệu định lượng: `roadvehicle_cross_eval.json`, `vehicleds_tesi_cross_eval.json`.

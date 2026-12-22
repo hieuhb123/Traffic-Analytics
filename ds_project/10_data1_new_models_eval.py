@@ -20,7 +20,6 @@ SPACES = {
 }
 MODELS = {
     'BD (roadvehicle)': ('runs/roadvehicle_4cls_yolo26s/weights/best.pt', '4cls'),
-    'KITTI': ('runs/kitti_4cls_yolo26s/weights/best.pt', '4cls'),
     'vehicledataset 2 lớp': ('runs/vehicleds_2cls_yolo26s/weights/best.pt', '2cls'),
     'vehicledataset 1 lớp': ('runs/vehicleds_1cls_yolo26s/weights/best.pt', '1cls'),
     'tesi': ('runs/tesi_1cls_yolo26s/weights/best.pt', '1cls'),
