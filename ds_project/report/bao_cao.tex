@@ -453,6 +453,14 @@ tính xe cao dưới 12 px).}
 \section{Phát biểu bài toán (Problem Formulation)}
 \label{sec:problem}
 
+\subsection{Phát biểu bằng lời}
+Cho một khung hình lấy từ camera giao thông iHanoi, cần tìm \emph{mọi} xe trong khung: vị
+trí (khung bao) và loại xe (ô tô, xe máy, xe tải, xe buýt), đủ nhanh để chạy liên tục trên
+nhiều camera. Nối kết quả của các khung liên tiếp lại, ta đếm được số xe mỗi loại đi qua
+một vạch trong một khoảng thời gian. Ví dụ khung minh hoạ ở Hình~\ref{fig:qual} (Cam 4)
+có 62 xe thật; mô hình tốt phải tìm ra gần đủ 62 xe đó, gán đúng loại, và không vẽ thêm
+khung vào chỗ không có xe.
+
 \subsection{Input $\rightarrow$ Output}
 \begin{itemize}
   \item \textbf{Input:} một khung hình $I \in [0,255]^{H \times W \times 3}$ lấy từ video
@@ -471,6 +479,34 @@ tính xe cao dưới 12 px).}
         $N_c(T) = \big|\{k : \hat{c}_k = c,\ \text{tâm xe } k \text{ cắt vạch trong } T\}\big|$.
 \end{itemize}
 
+\paragraph{Nhãn thật.} Mỗi ảnh có nhãn $Y = \{(b_i, c_i)\}_{i=1}^{N}$ gồm khung bao và lớp
+của từng xe, lưu theo định dạng YOLO: mỗi dòng
+$(c, x_{\text{tâm}}, y_{\text{tâm}}, w, h)$ với toạ độ chia cho kích thước ảnh nên nằm
+trong $[0,1]$. Số xe $N$ thay đổi theo ảnh (trong dữ liệu camera, từ 0 tới 73 xe), nên output là một
+\emph{tập} có kích thước thay đổi chứ không phải một vectơ cố định; đây là điểm khác của
+bài toán phát hiện so với phân loại ảnh.
+
+\subsection{Vì sao bài toán khó}
+Các đặc điểm sau, đo từ dữ liệu ở mục~\ref{sec:data}, quyết định cách chọn mô hình và
+cách chấm:
+\begin{enumerate}
+  \item \textbf{Nhiều xe nhỏ, sát nhau.} Ảnh camera iHanoi trung bình 28 xe, 59\,\% là xe
+        máy; xe máy trong bộ Việt Nam có cạnh ngắn trung vị chỉ 26 px khi ảnh thu về 640.
+        Xe ở xa phía trên ảnh nhỏ hơn xe gần khoảng 13 lần về diện tích.
+  \item \textbf{Mất cân bằng lớp.} Trong dữ liệu camera, xe tải chỉ chiếm 2.7\,\% và xe
+        buýt 1.7\,\% số xe; mô hình dễ học tốt xe máy, ô tô mà bỏ qua hai lớp hiếm. Xe tải
+        nhỏ và xe bán tải còn rất giống ô tô.
+  \item \textbf{Khác biệt giữa các camera.} Mỗi camera có góc nhìn, độ cao, độ nét và ánh
+        sáng riêng. Một mô hình tốt trên camera đã thấy chưa chắc tốt trên camera mới, nên
+        mọi phép chấm phải làm trên camera không có trong tập huấn luyện.
+  \item \textbf{Nhãn huấn luyện có nhiễu.} Phần lớn nhãn camera do YOLO26x gán; chính
+        YOLO26x bỏ sót 17.7\,\% xe trên tập đánh giá. Mô hình học từ nhãn này nhận cả lỗi
+        của thầy, nên tập đánh giá phải được sửa tay.
+  \item \textbf{Ràng buộc tốc độ.} Mô hình phải chạy ít nhất 30 khung/giây ở ảnh 1280. Mô
+        hình lớn, chính xác hơn (như YOLO26x, 8 khung/giây) không dùng được.
+\end{enumerate}
+
+
 \subsection{Mục tiêu học}
 Cho tập huấn luyện $\mathcal{D} = \{(I_i, Y_i)\}$ với $Y_i$ là nhãn thật hoặc nhãn giả
 $\tilde{Y}_i = g(T(I_i))$ ($T$ là mô hình thầy YOLO26x, $g$ là các quy tắc làm sạch ở
@@ -479,20 +515,46 @@ mục~\ref{sec:data}), mỗi kiến trúc $a$ tìm tham số
   \theta_a^* = \arg\min_\theta \frac{1}{|\mathcal{D}|} \sum_{i}
   \Big[\lambda_{\text{box}} \mathcal{L}_{\text{box}} + \lambda_{\text{cls}} \mathcal{L}_{\text{cls}}\Big]\big(f^a_\theta(I_i), Y_i\big),
 \]
-trong đó $\mathcal{L}_{\text{box}}$ đo độ lệch khung bao (dựa trên IoU) và
-$\mathcal{L}_{\text{cls}}$ là mất mát phân loại; dạng cụ thể khác nhau giữa các họ mô
-hình. Điều ta thực sự muốn là sai số nhỏ trên \emph{camera chưa thấy},
+trong đó $\mathcal{L}_{\text{box}}$ đo độ lệch khung bao và $\mathcal{L}_{\text{cls}}$
+là mất mát phân loại. Dạng cụ thể khác nhau giữa ba họ mô hình nhóm dùng:
+\begin{itemize}
+  \item \textbf{YOLO:} mỗi xe thật được gán cho một số ô trên lưới đặc trưng;
+        $\mathcal{L}_{\text{box}}$ dựa trên IoU giữa khung dự đoán và khung thật (CIoU,
+        YOLOv8 và YOLO11 cộng thêm DFL), $\mathcal{L}_{\text{cls}}$ là entropy chéo nhị phân
+        cho từng lớp.
+  \item \textbf{Faster R-CNN:} tổng mất mát của hai bước. Bước đề xuất vùng học phân biệt
+        có xe hay không và chỉnh khung (smooth L1); bước hai phân loại từng vùng vào 4 lớp
+        hoặc nền (entropy chéo) và chỉnh khung lần nữa.
+  \item \textbf{RT-DETR:} trước hết ghép một-một mỗi xe thật với một truy vấn bằng thuật
+        toán Hungary, rồi tính mất mát trên các cặp đã ghép: L1 và GIoU cho khung,
+        varifocal loss cho lớp. Truy vấn không được ghép phải dự đoán ``không có xe''.
+\end{itemize} Điều ta thực sự muốn là sai số nhỏ trên \emph{camera chưa thấy},
 $\mathbb{E}_{I \sim P_{\text{cam mới}}}[\ell(f^a_{\theta_a^*}(I), Y)]$, nên đánh giá luôn
 làm trên camera bị loại khỏi tập huấn luyện.
 
 \subsection{Bài toán chọn mô hình}
-Gọi $\text{FPS}_a$ là tốc độ của kiến trúc $a$ ở ảnh 1280 và
-$M_a$ là tỉ lệ bỏ sót trên tập đánh giá (định nghĩa ở mục~\ref{sec:measure}). Nhóm
+Gọi $\text{FPS}_a$ là tốc độ của kiến trúc $a$ ở ảnh 1280, $M_a$ là tỉ lệ bỏ sót và
+$F_a$ là tỉ lệ báo sai trên tập đánh giá, gộp cả 4 lớp (định nghĩa ở
+mục~\ref{sec:measure}):
+\[
+  M_a = \frac{\sum_c \#\{\text{xe thật lớp } c \text{ bị bỏ sót}\}}{\sum_c \#\{\text{xe thật lớp } c\}},
+  \qquad
+  F_a = \frac{\sum_c \#\{\text{khung lớp } c \text{ báo sai}\}}{\sum_c \#\{\text{khung lớp } c\}}.
+\] Nhóm
 chọn
 \[
   a^* = \arg\min_{a} M_a \quad \text{với} \quad \text{FPS}_a \ge 30,
 \]
 rồi mới xét báo sai và độ ổn định của kết quả giữa các camera.
+
+Hai điểm cần lưu ý khi giải bài toán này. Thứ nhất, $M_a$ chỉ là \emph{ước lượng} từ 215
+khung của 23 camera; hai mô hình có $M_a$ chênh nhau 1--2 điểm có thể chỉ do ngẫu nhiên.
+Vì vậy chênh lệch giữa các mô hình được kiểm định bằng bootstrap theo camera
+(mục~\ref{sec:methods}); khi chênh lệch bỏ sót không có ý nghĩa, báo sai $F_a$ là tiêu chí
+tiếp theo. Thứ hai, $M_a$ và $F_a$ phụ thuộc ngưỡng $\tau$: hạ $\tau$ thì bỏ sót giảm
+nhưng báo sai tăng. Nhóm cố định $\tau = 0.35$ cho mọi mô hình, và xem thêm cả đường bỏ sót
+-- báo sai khi $\tau$ thay đổi (Hình~\ref{fig:other-archs}) để chắc rằng kết luận không
+phụ thuộc vào một ngưỡng.
 
 % ============================================================
 \section{Phương pháp (Methods)}
