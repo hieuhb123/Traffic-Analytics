@@ -462,22 +462,72 @@ có 62 xe thật; mô hình tốt phải tìm ra gần đủ 62 xe đó, gán đ
 khung vào chỗ không có xe.
 
 \subsection{Input $\rightarrow$ Output}
+Đây là bài toán phát hiện vật thể trên ảnh, nên input không phải vài cột đặc trưng như bài
+toán dữ liệu bảng mà là \textbf{toàn bộ điểm ảnh}: mỗi điểm ảnh có 3 giá trị màu, và mô
+hình tự học đặc trưng (cạnh, hình dạng, bánh xe\dots) từ các giá trị đó. Output cũng
+không phải một số hay một nhãn, mà là \textbf{một danh sách xe} có độ dài thay đổi theo
+ảnh.
+
+\paragraph{Input.} Một khung hình $I \in \{0,\dots,255\}^{H \times W \times 3}$. Camera
+phát $1920 \times 1080$; khung được thu về $W \times H = 1280 \times 720$, tức
+$1280 \times 720 \times 3 = 2\,764\,800$ giá trị. Trước khi vào mạng, giá trị được chia cho
+255 về $[0,1]$ và ảnh được đệm cho chiều cao chia hết cho 32:
+\begin{center}\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Tensor đưa vào mạng} & \textbf{Số giá trị mỗi ảnh} \\
+\midrule
+YOLO, Faster R-CNN (chạy thật) & $1 \times 3 \times 736 \times 1280$ & 2\,826\,240 \\
+RT-DETR-l (chạy thật, ảnh vuông) & $1 \times 3 \times 1280 \times 1280$ & 4\,915\,200 \\
+Mọi mô hình khi huấn luyện & $B \times 3 \times 640 \times 640$ & 1\,228\,800 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Output thô của mạng.} Trước khi lọc, mạng sinh ra rất nhiều ứng viên khung:
 \begin{itemize}
-  \item \textbf{Input:} một khung hình $I \in [0,255]^{H \times W \times 3}$ lấy từ video
-        camera iHanoi (thường $1920 \times 1080$), được thu về cạnh dài 1280 trước khi đưa vào
-        mô hình.
-  \item \textbf{Output:} tập các xe phát hiện được
-        \[
-          \hat{Y} = f_\theta(I) = \{(\hat{b}_j, \hat{c}_j, \hat{s}_j)\}_{j=1}^{\hat{N}},
-        \]
-        trong đó $\hat{b}_j = (x_1, y_1, x_2, y_2)$ là khung bao, $\hat{c}_j \in
-        \mathcal{C} = \{\text{car}, \text{motorcycle}, \text{truck}, \text{bus}\}$ là
-        loại xe, $\hat{s}_j \in [0,1]$ là độ tin cậy. Chỉ giữ các xe có
-        $\hat{s}_j \ge \tau$ (ngưỡng tin cậy, mặc định $\tau = 0.35$).
-  \item Trên video, mỗi xe còn có mã theo dõi $k$; số xe loại $c$ qua vạch đếm trong
-        khoảng thời gian $T$ là
-        $N_c(T) = \big|\{k : \hat{c}_k = c,\ \text{tâm xe } k \text{ cắt vạch trong } T\}\big|$.
+  \item \textbf{YOLO:} ba lưới đặc trưng $92 \times 160$, $46 \times 80$, $23 \times 40$
+        (mỗi ô ứng với vùng 8, 16, 32 px), tổng $19\,320$ vị trí. Mỗi vị trí dự đoán 4 số
+        cho khung và 4 điểm cho 4 lớp, tức ma trận $8 \times 19\,320$. YOLOv8 và YOLO11 biểu
+        diễn mỗi cạnh khung bằng phân phối 16 giá trị (64 số cho khung, DFL) rồi mới quy về
+        4 số; YOLO26 dự đoán thẳng 4 số.
+  \item \textbf{RT-DETR-l:} 300 truy vấn, mỗi truy vấn 4 số cho khung và 4 điểm lớp.
+  \item \textbf{Faster R-CNN:} bước một đề xuất hàng nghìn vùng, bước hai phân loại và giữ
+        tối đa 100 khung.
 \end{itemize}
+
+\paragraph{Output sau hậu xử lý (output của bài toán phát hiện).} Bỏ khung trùng (NMS với
+YOLOv8, YOLO11 và Faster R-CNN; YOLO26 và RT-DETR-l không cần) và chỉ giữ khung có độ tin
+cậy $\ge \tau = 0.35$, ta được tập
+\[
+  \hat{Y} = f_\theta(I) = \{(\hat{b}_j, \hat{c}_j, \hat{s}_j)\}_{j=1}^{\hat{N}},
+\]
+tức một bảng $\hat{N} \times 6$, mỗi dòng là một xe: $\hat{b}_j = (x_1, y_1, x_2, y_2)$ là
+toạ độ góc trên trái và góc dưới phải tính bằng pixel trên khung $1280 \times 720$,
+$\hat{s}_j \in [0,1]$ là độ tin cậy, $\hat{c}_j \in \{0,1,2,3\}$ tương ứng
+$\mathcal{C} = \{\text{car}, \text{motorcycle}, \text{truck}, \text{bus}\}$. Ví dụ, với
+khung Cam 4 ở Hình~\ref{fig:qual}, YOLO26s trả về bảng 72 dòng (nhiều hơn 62 xe thật vì có cả các xe rất nhỏ dưới 12 px không được chấm và một số khung báo sai); bốn dòng có độ tin cậy cao nhất là:
+\begin{center}\footnotesize
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$x_1$ & $y_1$ & $x_2$ & $y_2$ & $\hat{s}$ & $\hat{c}$ \\
+\midrule
+707.1 & 228.7 & 771.0 & 290.2 & 0.951 & 0 (car) \\
+1014.0 & 244.7 & 1104.5 & 309.3 & 0.950 & 0 (car) \\
+689.0 & 292.1 & 801.8 & 429.0 & 0.949 & 0 (car) \\
+159.3 & 350.2 & 229.2 & 466.5 & 0.933 & 1 (motorcycle) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Output của cả hệ thống (đếm xe).} Trên video, bộ theo dõi gán cho mỗi xe một
+mã $k$ không đổi qua các khung. Số xe loại $c$ qua vạch đếm trong khoảng thời gian $T$ là
+\[
+  N_c(T) = \big|\{k : \hat{c}_k = c,\ \text{tâm xe } k \text{ cắt vạch trong } T\}\big|,
+\]
+nên output cuối cùng là một vectơ 4 số
+$\big(N_{\text{car}}, N_{\text{motorcycle}}, N_{\text{truck}}, N_{\text{bus}}\big)$ cho mỗi
+khoảng $T$.
 
 \paragraph{Nhãn thật.} Mỗi ảnh có nhãn $Y = \{(b_i, c_i)\}_{i=1}^{N}$ gồm khung bao và lớp
 của từng xe, lưu theo định dạng YOLO: mỗi dòng
