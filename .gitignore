@@ -64,3 +64,8 @@ desktop.ini
 
 # Pretrained RT-DETR (Ultralytics tự tải lại)
 /rtdetr*.pt
+
+# Trọng số > 100 MB (giới hạn GitHub), chỉ giữ ở máy
+runs/arch_frcnn_mbv3/weights/last.pt
+runs/arch_yolo26m/weights/*.pt
+runs/arch_yolo26m_b8_bo_do/weights/*.pt

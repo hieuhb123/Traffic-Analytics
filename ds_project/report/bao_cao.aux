@@ -3,68 +3,100 @@
 \providecommand*\HyPL@Entry[1]{}
 \HyPL@Entry{0<</S/D>>}
 \HyPL@Entry{1<</S/D>>}
-\citation{fasterrcnn}
-\citation{yolo}
-\citation{ultralytics}
-\citation{detr}
-\citation{sort}
-\citation{bytetrack}
-\citation{coco}
-\citation{kitti}
-\citation{detrac}
-\citation{roboflow}
 \@writefile{toc}{\contentsline {section}{Tóm tắt}{3}{section*.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {1}Giới thiệu (Introduction)}{3}{section.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{3}{Giới thiệu (Introduction)}{section.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Lý do chọn đề tài}{3}{subsection.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Tổng quan nghiên cứu liên quan (Literature research)}{3}{subsection.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Người ta đã làm thế nào: phương pháp.}{3}{section*.3}\protected@file@percent }
-\citation{distill}
-\citation{noisystudent}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Vấn đề cần giải quyết}{3}{subsection.1.2}\protected@file@percent }
+\citation{coco}
 \citation{roboflow}
 \citation{bdroad}
 \citation{vehicleds}
 \citation{tesi}
-\@writefile{toc}{\contentsline {paragraph}{Người ta đã làm thế nào: dữ liệu.}{4}{section*.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Khi thiếu nhãn trên miền đích.}{4}{section*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Mục tiêu và phạm vi}{4}{subsection.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2}Chuẩn bị dữ liệu (Data Preparation)}{5}{section.2}\protected@file@percent }
-\newlabel{sec:data}{{2}{5}{Chuẩn bị dữ liệu (Data Preparation)}{section.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Cách chuẩn bị dữ liệu}{5}{subsection.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.1}Các nguồn dữ liệu}{5}{subsubsection.2.1.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Các nguồn dữ liệu dùng trong dự án.}}{5}{table.caption.6}\protected@file@percent }
-\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:sources}{{1}{5}{Các nguồn dữ liệu dùng trong dự án}{table.caption.6}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.2}Thu thập video camera iHanoi}{5}{subsubsection.2.1.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Chuỗi xử lý tự động từ camera đến mô hình HN.}}{6}{figure.caption.7}\protected@file@percent }
-\newlabel{fig:pipeline}{{1}{6}{Chuỗi xử lý tự động từ camera đến mô hình HN}{figure.caption.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Khám phá và làm sạch dữ liệu (EDA + Clean)}{6}{subsection.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.1}Bộ Roboflow Việt Nam}{6}{subsubsection.2.2.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Số khung bao theo lớp của bộ Roboflow Việt Nam.}}{6}{table.caption.8}\protected@file@percent }
-\newlabel{tab:class-dist}{{2}{6}{Số khung bao theo lớp của bộ Roboflow Việt Nam}{table.caption.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Khám phá bộ Roboflow Việt Nam.}}{7}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:eda}{{2}{7}{Khám phá bộ Roboflow Việt Nam}{figure.caption.9}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.2}Bộ dữ liệu trộn}{7}{subsubsection.2.2.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Ảnh kiểm tra nhãn của bộ trộn sau khi chọn lại lớp bằng mô hình thầy.}}{8}{figure.caption.10}\protected@file@percent }
-\newlabel{fig:mixcheck}{{3}{8}{Ảnh kiểm tra nhãn của bộ trộn sau khi chọn lại lớp bằng mô hình thầy}{figure.caption.10}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.3}Khung hình camera iHanoi}{8}{subsubsection.2.2.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Quy tắc lọc khung hình camera.}}{9}{table.caption.11}\protected@file@percent }
-\newlabel{tab:filters}{{3}{9}{Quy tắc lọc khung hình camera}{table.caption.11}{}}
-\@writefile{toc}{\contentsline {paragraph}{Gán nhãn bằng mô hình thầy.}{9}{section*.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Chống rò rỉ.}{9}{section*.13}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Một khung huấn luyện HN với nhãn do YOLO26x gán (xanh dương: xe máy, xanh lá: ô tô). Thầy bỏ sót vài xe máy ở xa phía trên ảnh.}}{10}{figure.caption.14}\protected@file@percent }
-\newlabel{fig:hnlabel}{{4}{10}{Một khung huấn luyện HN với nhãn do YOLO26x gán (xanh dương: xe máy, xanh lá: ô tô). Thầy bỏ sót vài xe máy ở xa phía trên ảnh}{figure.caption.14}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.4}Tập đánh giá trên camera thật}{10}{subsubsection.2.2.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Thống kê cuối cùng}{10}{subsection.2.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Các bộ dữ liệu sau khi chuẩn bị.}}{10}{table.caption.15}\protected@file@percent }
-\newlabel{tab:final}{{4}{10}{Các bộ dữ liệu sau khi chuẩn bị}{table.caption.15}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Bộ HN: số ảnh mỗi camera và số khung bị loại theo lý do.}}{11}{figure.caption.16}\protected@file@percent }
-\newlabel{fig:hndata}{{5}{11}{Bộ HN: số ảnh mỗi camera và số khung bị loại theo lý do}{figure.caption.16}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Phát biểu bài toán (Problem Formulation)}{11}{section.3}\protected@file@percent }
-\newlabel{sec:problem}{{3}{11}{Phát biểu bài toán (Problem Formulation)}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Input và Output}{11}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Mục tiêu học}{11}{subsection.3.2}\protected@file@percent }
+\citation{yolo}
 \citation{ultralytics}
+\citation{yolov8}
+\citation{yolo11}
+\citation{yolo26}
+\citation{fasterrcnn}
+\citation{torchvision}
+\citation{mobilenetv3}
+\citation{fpn}
+\citation{rtdetr}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Tổng quan nghiên cứu (Literature Research)}{4}{section.2}\protected@file@percent }
+\newlabel{sec:lit}{{2}{4}{Tổng quan nghiên cứu (Literature Research)}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Nguồn dữ liệu}{4}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:lit-data}{{2.1}{4}{Nguồn dữ liệu}{subsection.2.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Phương pháp phát hiện xe}{4}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:lit-det}{{2.2}{4}{Phương pháp phát hiện xe}{subsection.2.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Một bước: họ YOLO.}{4}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Hai bước: Faster R-CNN.}{4}{section*.4}\protected@file@percent }
+\citation{sort}
+\citation{deepsort}
+\citation{bytetrack}
+\citation{coco}
+\citation{dafrcnn}
+\citation{distill}
+\citation{noisystudent}
+\@writefile{toc}{\contentsline {paragraph}{Transformer: RT-DETR.}{5}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Vì sao so sánh cả ba họ.}{5}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Theo dõi và đếm xe}{5}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:lit-count}{{2.3}{5}{Theo dõi và đếm xe}{subsection.2.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Đánh giá và khoảng trống}{5}{subsection.2.4}\protected@file@percent }
+\newlabel{sec:lit-eval}{{2.4}{5}{Đánh giá và khoảng trống}{subsection.2.4}{}}
+\citation{roboflow}
+\citation{bdroad}
+\citation{vehicleds}
+\citation{tesi}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Chuẩn bị dữ liệu (Data Preparation)}{6}{section.3}\protected@file@percent }
+\newlabel{sec:data}{{3}{6}{Chuẩn bị dữ liệu (Data Preparation)}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Cách chuẩn bị dữ liệu (How you prepare data)}{6}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bộ công khai trộn.}{6}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Train, val và test là gì.}{6}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Thu thập video.}{7}{section*.9}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Chuỗi xử lý từ camera đến các mô hình được so sánh.}}{7}{figure.caption.10}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:pipeline}{{1}{7}{Chuỗi xử lý từ camera đến các mô hình được so sánh}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{Gán nhãn bằng mô hình thầy.}{7}{section*.11}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Một khung huấn luyện với nhãn do YOLO26x gán (xanh dương: xe máy, xanh lá: ô tô). Thầy bỏ sót vài xe máy ở xa phía trên ảnh.}}{7}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:hnlabel}{{2}{7}{Một khung huấn luyện với nhãn do YOLO26x gán (xanh dương: xe máy, xanh lá: ô tô). Thầy bỏ sót vài xe máy ở xa phía trên ảnh}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tập đánh giá.}{7}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}EDA, tiền xử lý và làm sạch (EDA + Data preprocessing + Clean)}{8}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:eda}{{3.2}{8}{EDA, tiền xử lý và làm sạch (EDA + Data preprocessing + Clean)}{subsection.3.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Đặc điểm của dữ liệu xe Việt Nam.}{8}{section*.14}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Khám phá dữ liệu xe Việt Nam.}}{8}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:eda}{{3}{8}{Khám phá dữ liệu xe Việt Nam}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{Làm sạch khung hình camera.}{8}{section*.16}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Quy tắc lọc khung hình camera.}}{9}{table.caption.17}\protected@file@percent }
+\newlabel{tab:filters}{{1}{9}{Quy tắc lọc khung hình camera}{table.caption.17}{}}
+\@writefile{toc}{\contentsline {paragraph}{Chống rò rỉ.}{9}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Thống kê cuối cùng (Final stats)}{9}{subsection.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Dữ liệu sau khi chuẩn bị. Mọi mô hình ở mục~\ref {sec:methods} dùng chung tập huấn luyện và tập val này.}}{9}{table.caption.19}\protected@file@percent }
+\newlabel{tab:final}{{2}{9}{Dữ liệu sau khi chuẩn bị. Mọi mô hình ở mục~\ref {sec:methods} dùng chung tập huấn luyện và tập val này}{table.caption.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Dữ liệu camera: số ảnh mỗi camera và số khung bị loại theo lý do.}}{10}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:hndata}{{4}{10}{Dữ liệu camera: số ảnh mỗi camera và số khung bị loại theo lý do}{figure.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Số xe có nhãn theo camera và theo lớp trong tập đánh giá (23 camera, 215 khung; không tính xe cao dưới 12 px).}}{10}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:evalset}{{5}{10}{Số xe có nhãn theo camera và theo lớp trong tập đánh giá (23 camera, 215 khung; không tính xe cao dưới 12 px)}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Phát biểu bài toán (Problem Formulation)}{11}{section.4}\protected@file@percent }
+\newlabel{sec:problem}{{4}{11}{Phát biểu bài toán (Problem Formulation)}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Phát biểu bằng lời}{11}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Input $\rightarrow $ Output}{11}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Input.}{11}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Nhãn: 4 lớp xe.}{11}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ví dụ cụ thể.}{11}{section*.24}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Input, nhãn và output của một khung hình (Cam 4). Màu khung theo lớp. (d) phóng to 4 xe đánh số: khung nhãn (nét liền) và khung output (nét đứt) gần như trùng nhau; số liệu ở bảng bên dưới.}}{12}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:io}{{6}{12}{Input, nhãn và output của một khung hình (Cam 4). Màu khung theo lớp. (d) phóng to 4 xe đánh số: khung nhãn (nét liền) và khung output (nét đứt) gần như trùng nhau; số liệu ở bảng bên dưới}{figure.caption.25}{}}
+\@writefile{toc}{\contentsline {paragraph}{Output thô của mạng.}{12}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Output sau hậu xử lý (output của bài toán phát hiện).}{13}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Output của cả hệ thống (đếm xe).}{13}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Nhãn thật.}{13}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Vì sao bài toán khó}{13}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Mục tiêu học}{14}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Bài toán chọn mô hình}{14}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Phương pháp (Methods)}{14}{section.5}\protected@file@percent }
+\newlabel{sec:methods}{{5}{14}{Phương pháp (Methods)}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Tiêu chí chọn mô hình}{14}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:arch}{{5.1}{14}{Tiêu chí chọn mô hình}{subsection.5.1}{}}
 \citation{yolov8}
 \citation{yolo11}
 \citation{yolo26}
@@ -72,74 +104,72 @@
 \citation{mobilenetv3}
 \citation{torchvision}
 \citation{rtdetr}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Ràng buộc}{12}{subsection.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Phương pháp (Methods)}{12}{section.4}\protected@file@percent }
-\newlabel{sec:methods}{{4}{12}{Phương pháp (Methods)}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Chọn kiến trúc mô hình}{12}{subsection.4.1}\protected@file@percent }
-\newlabel{sec:arch}{{4.1}{12}{Chọn kiến trúc mô hình}{subsection.4.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Tiêu chí.}{12}{section*.17}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Ứng viên.}{12}{section*.18}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Công thức huấn luyện.}{12}{section*.19}\protected@file@percent }
-\citation{yolo26}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Các mô hình được so sánh}{15}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Các mô hình được so sánh.}}{15}{table.caption.30}\protected@file@percent }
+\newlabel{tab:candidates}{{3}{15}{Các mô hình được so sánh}{table.caption.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Công thức huấn luyện}{15}{subsection.5.3}\protected@file@percent }
 \citation{bytetrack}
-\@writefile{toc}{\contentsline {paragraph}{Lý do khác.}{13}{section*.20}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Chuỗi huấn luyện (cùng kiến trúc YOLO26s)}{13}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Tối ưu lúc suy luận}{13}{subsection.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Theo dõi và đếm xe}{13}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Kết quả (Results)}{14}{section.5}\protected@file@percent }
-\newlabel{sec:results}{{5}{14}{Kết quả (Results)}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Thước đo (Measure)}{14}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Trên các bộ dữ liệu công khai}{14}{section*.21}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Trên khung hình camera.}{14}{section*.22}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Hiệu năng và các hiện tượng quan sát được}{14}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:phenomena}{{5.2}{14}{Hiệu năng và các hiện tượng quan sát được}{subsection.5.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1}Điểm cao trên tập test không chuyển thành hiệu năng trên camera}{14}{subsubsection.5.2.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Kết quả trên tập test Roboflow Việt Nam (302 ảnh), đo bằng \texttt  {model.val} của Ultralytics. Dòng COCO đo bằng script \texttt  {02\_evaluate.py} (cách gom ảnh hơi khác; cùng cách đó model VN được 0.867 / 0.669).}}{14}{table.caption.23}\protected@file@percent }
-\newlabel{tab:vntest}{{5}{14}{Kết quả trên tập test Roboflow Việt Nam (302 ảnh), đo bằng \texttt {model.val} của Ultralytics. Dòng COCO đo bằng script \texttt {02\_evaluate.py} (cách gom ảnh hơi khác; cùng cách đó model VN được 0.867 / 0.669)}{table.caption.23}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2}Trộn dữ liệu nước ngoài cải thiện ít}{15}{subsubsection.5.2.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Tập đánh giá 1 (100 khung, 2 camera). Ô: bỏ sót / nhầm lớp / báo sai (\%). \emph  {vehicle} = ô tô + xe tải + xe buýt, cho các mô hình không phân biệt loại xe.}}{15}{table.caption.24}\protected@file@percent }
-\newlabel{tab:eval1}{{6}{15}{Tập đánh giá 1 (100 khung, 2 camera). Ô: bỏ sót / nhầm lớp / báo sai (\%). \emph {vehicle} = ô tô + xe tải + xe buýt, cho các mô hình không phân biệt loại xe}{table.caption.24}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3}Tăng kích thước ảnh giúp model trộn, nhưng không đủ}{15}{subsubsection.5.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.4}Học trên chính camera iHanoi giảm mạnh tỉ lệ bỏ sót}{15}{subsubsection.5.2.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Tập đánh giá 2 (215 khung, 23 camera chưa thấy khi huấn luyện, nhãn sửa tay). Ô: bỏ sót / nhầm lớp / báo sai (\%).}}{15}{table.caption.25}\protected@file@percent }
-\newlabel{tab:eval2}{{7}{15}{Tập đánh giá 2 (215 khung, 23 camera chưa thấy khi huấn luyện, nhãn sửa tay). Ô: bỏ sót / nhầm lớp / báo sai (\%)}{table.caption.25}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Tỉ lệ bỏ sót và báo sai trên tập đánh giá 2.}}{16}{figure.caption.26}\protected@file@percent }
-\newlabel{fig:hnvsmix}{{6}{16}{Tỉ lệ bỏ sót và báo sai trên tập đánh giá 2}{figure.caption.26}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.5}Báo sai tăng: phần lớn là xe thật chưa có trong nhãn}{16}{subsubsection.5.2.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.6}So sánh kiến trúc}{16}{subsubsection.5.2.6}\protected@file@percent }
-\newlabel{sec:arch-ft}{{5.2.6}{16}{So sánh kiến trúc}{subsubsection.5.2.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces So sánh các mô hình đã fine-tune trên cùng dữ liệu (bộ trộn + HN, ảnh 640), chấm trên tập đánh giá 2 (215 khung, 23 camera chưa thấy khi huấn luyện), ngưỡng 0.35. Ô: bỏ sót / báo sai (\%); ``Tất cả là gộp 4 lớp. FPS đo trên RTX 3050 Laptop, batch 1, FP32. Dòng đầu là mốc duy nhất không fine-tune. In đậm: mô hình được chọn.}}{17}{table.caption.27}\protected@file@percent }
-\newlabel{tab:models}{{8}{17}{So sánh các mô hình đã fine-tune trên cùng dữ liệu (bộ trộn + HN, ảnh 640), chấm trên tập đánh giá 2 (215 khung, 23 camera chưa thấy khi huấn luyện), ngưỡng 0.35. Ô: bỏ sót / báo sai (\%); ``Tất cả là gộp 4 lớp. FPS đo trên RTX 3050 Laptop, batch 1, FP32. Dòng đầu là mốc duy nhất không fine-tune. In đậm: mô hình được chọn}{table.caption.27}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, trên tập đánh giá 2; nét đứt là mốc YOLO26s không fine-tune. Góc trái dưới là tốt; nhãn ghi FPS trên RTX 3050.}}{17}{figure.caption.28}\protected@file@percent }
-\newlabel{fig:other-archs}{{7}{17}{Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, trên tập đánh giá 2; nét đứt là mốc YOLO26s không fine-tune. Góc trái dưới là tốt; nhãn ghi FPS trên RTX 3050}{figure.caption.28}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Chênh lệch so với YOLO26s (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh lệch có ý nghĩa.}}{17}{table.caption.29}\protected@file@percent }
-\newlabel{tab:arch-boot}{{9}{17}{Chênh lệch so với YOLO26s (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh lệch có ý nghĩa}{table.caption.29}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.7}Các hiện tượng khác}{19}{subsubsection.5.2.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Kết luận (Conclusion)}{19}{section.6}\protected@file@percent }
-\newlabel{sec:conclusion}{{6}{19}{Kết luận (Conclusion)}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Trả lời câu hỏi nghiên cứu}{19}{subsection.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Bài học từ dữ liệu}{19}{subsection.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Hạn chế và hướng phát triển}{20}{subsection.6.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Sản phẩm}{20}{subsection.6.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Trái: mAP@50--95 trên tập val theo epoch của các mô hình huấn luyện bằng Ultralytics (Faster R-CNN tính mAP bằng script riêng nên không vẽ chung). Phải: tổng thời gian huấn luyện.}}{16}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:train}{{7}{16}{Trái: mAP@50--95 trên tập val theo epoch của các mô hình huấn luyện bằng Ultralytics (Faster R-CNN tính mAP bằng script riêng nên không vẽ chung). Phải: tổng thời gian huấn luyện}{figure.caption.31}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Đánh giá}{16}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Theo dõi và đếm xe}{16}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Kết quả (Results)}{16}{section.6}\protected@file@percent }
+\newlabel{sec:results}{{6}{16}{Kết quả (Results)}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Thước đo (Measure)}{16}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:measure}{{6.1}{16}{Thước đo (Measure)}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Trên khung hình camera (thước đo chính).}{16}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Trên bộ công khai (tham khảo).}{17}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Tốc độ.}{17}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Hiệu năng (Performance)}{17}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:arch-ft}{{6.2}{17}{Hiệu năng (Performance)}{subsection.6.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 1280, ngưỡng 0.35, trên tập đánh giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với batch 1, FP32. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn.}}{17}{table.caption.35}\protected@file@percent }
+\newlabel{tab:models}{{4}{17}{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 1280, ngưỡng 0.35, trên tập đánh giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với batch 1, FP32. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn}{table.caption.35}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Bỏ sót theo lớp của 6 mô hình ở ảnh 1280. Xe tải khó nhất với mọi mô hình; ở ô tô và xe máy, bốn mô hình YOLO tách hẳn khỏi Faster R-CNN và RT-DETR-l.}}{17}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:perclass}{{8}{17}{Bỏ sót theo lớp của 6 mô hình ở ảnh 1280. Xe tải khó nhất với mọi mô hình; ở ô tô và xe máy, bốn mô hình YOLO tách hẳn khỏi Faster R-CNN và RT-DETR-l}{figure.caption.36}{}}
+\@writefile{toc}{\contentsline {paragraph}{Bỏ sót theo kích thước xe.}{17}{section*.37}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Bỏ sót theo chiều cao khung xe thật (ảnh 1280, ngưỡng 0.35). Số xe mỗi nhóm ghi trên tiêu đề ô. Các mô hình YOLO đều nhau ở mọi cỡ; Faster R-CNN kém ở xe nhỏ, RT-DETR-l kém ở xe lớn.}}{18}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:size}{{9}{18}{Bỏ sót theo chiều cao khung xe thật (ảnh 1280, ngưỡng 0.35). Số xe mỗi nhóm ghi trên tiêu đề ô. Các mô hình YOLO đều nhau ở mọi cỡ; Faster R-CNN kém ở xe nhỏ, RT-DETR-l kém ở xe lớn}{figure.caption.38}{}}
+\@writefile{toc}{\contentsline {paragraph}{Lọc theo tiêu chí tốc độ.}{18}{section*.39}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Tốc độ và tỉ lệ bỏ sót ở ảnh 1280. Vùng xám: dưới 30 khung/giây. Góc phải dưới là tốt.}}{19}{figure.caption.40}\protected@file@percent }
+\newlabel{fig:speed}{{10}{19}{Tốc độ và tỉ lệ bỏ sót ở ảnh 1280. Vùng xám: dưới 30 khung/giây. Góc phải dưới là tốt}{figure.caption.40}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, ảnh 1280, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS.}}{19}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:other-archs}{{11}{19}{Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, ảnh 1280, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS}{figure.caption.41}{}}
+\@writefile{toc}{\contentsline {paragraph}{Kiểm định chênh lệch.}{19}{section*.42}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Bỏ sót theo từng camera ở ảnh 1280, xếp theo YOLO26s. Chấm xanh: YOLO26s; vạch xám: khoảng giữa ba mô hình YOLO còn lại. Trong ngoặc: số xe của camera.}}{20}{figure.caption.43}\protected@file@percent }
+\newlabel{fig:percam}{{12}{20}{Bỏ sót theo từng camera ở ảnh 1280, xếp theo YOLO26s. Chấm xanh: YOLO26s; vạch xám: khoảng giữa ba mô hình YOLO còn lại. Trong ngoặc: số xe của camera}{figure.caption.43}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Chênh lệch so với YOLO26s ở ảnh 1280 (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh lệch có ý nghĩa.}}{20}{table.caption.44}\protected@file@percent }
+\newlabel{tab:arch-boot}{{5}{20}{Chênh lệch so với YOLO26s ở ảnh 1280 (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh lệch có ý nghĩa}{table.caption.44}{}}
+\@writefile{toc}{\contentsline {paragraph}{Các hiện tượng quan sát được.}{20}{section*.45}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Một khung của Cam 4 (ảnh 1280, ngưỡng 0.35): nhãn tay và dự đoán của YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp.}}{22}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:qual}{{13}{22}{Một khung của Cam 4 (ảnh 1280, ngưỡng 0.35): nhãn tay và dự đoán của YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp}{figure.caption.46}{}}
+\@writefile{toc}{\contentsline {paragraph}{Hạn chế của phép so sánh.}{22}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Kết luận (Conclusion)}{22}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{22}{Kết luận (Conclusion)}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Thông điệp chính (Take-home message)}{22}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Hạn chế và hướng phát triển}{23}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Sản phẩm}{23}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Phụ lục: mã camera}{23}{section*.48}\protected@file@percent }
 \bibcite{mobilenetv3}{1}
 \bibcite{torchvision}{2}
 \bibcite{fasterrcnn}{3}
 \bibcite{yolo}{4}
-\bibcite{detr}{5}
-\bibcite{yolov8}{6}
-\bibcite{yolo11}{7}
-\bibcite{yolo26}{8}
-\bibcite{rtdetr}{9}
-\bibcite{ultralytics}{10}
-\bibcite{sort}{11}
-\bibcite{bytetrack}{12}
-\bibcite{coco}{13}
-\bibcite{kitti}{14}
-\bibcite{detrac}{15}
-\bibcite{distill}{16}
-\bibcite{noisystudent}{17}
-\bibcite{roboflow}{18}
-\bibcite{bdroad}{19}
-\bibcite{vehicleds}{20}
-\bibcite{tesi}{21}
-\gdef \@abspage@last{23}
+\bibcite{yolov8}{5}
+\bibcite{yolo11}{6}
+\bibcite{yolo26}{7}
+\bibcite{rtdetr}{8}
+\bibcite{ultralytics}{9}
+\bibcite{sort}{10}
+\bibcite{bytetrack}{11}
+\bibcite{coco}{12}
+\bibcite{distill}{13}
+\bibcite{noisystudent}{14}
+\bibcite{roboflow}{15}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Đối chiếu tên camera trong báo cáo với mã camera của hệ thống iHanoi (tập đánh giá; đánh số theo số xe giảm dần).}}{24}{table.caption.49}\protected@file@percent }
+\newlabel{tab:cams}{{6}{24}{Đối chiếu tên camera trong báo cáo với mã camera của hệ thống iHanoi (tập đánh giá; đánh số theo số xe giảm dần)}{table.caption.49}{}}
+\bibcite{bdroad}{16}
+\bibcite{vehicleds}{17}
+\bibcite{tesi}{18}
+\bibcite{fpn}{19}
+\bibcite{deepsort}{20}
+\bibcite{dafrcnn}{21}
+\gdef \@abspage@last{26}
