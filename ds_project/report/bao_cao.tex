@@ -642,6 +642,36 @@ RT-DETR-l~\cite{rtdetr} & Transformer & 33.0\,M & Đại diện hướng Transfo
 \end{table}
 
 \subsection{Công thức huấn luyện}
+\paragraph{Huấn luyện cái gì.} Với mỗi kiến trúc, nhóm huấn luyện \emph{toàn bộ} tham số
+$\theta$ của mạng (Bảng~\ref{tab:candidates}: 2.6--33 triệu tham số), bắt đầu từ trọng
+số đã học trên COCO. Mạng học ánh xạ từ ảnh $I$ sang tập xe $Y$ của ảnh đó
+(mục~\ref{sec:problem}): với mỗi ảnh train, các khung bao và lớp trong file nhãn của ảnh là
+đáp án mà output của mạng phải khớp, và hàm mất mát ở mục~\ref{sec:problem} đo độ lệch
+giữa hai bên.
+
+\paragraph{Theo những nhãn nào.} Tập train có 17\,573 ảnh với 294\,828 khung bao. Nhãn
+đến từ ba nguồn khác nhau:
+\begin{center}\footnotesize
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\textbf{Khung bao} & \textbf{Khung bao do} & \textbf{Lớp do} & \textbf{Số khung} \\
+\midrule
+Mọi khung của Roboflow Việt Nam ($\times 3$) và Bangladesh, & người vẽ & người gán & 60\,389 \\
+\quad xe máy của vehicledataset, xe buýt của tesi & & & \\
+Khung ``vehicle'' của vehicledataset và tesi & người vẽ & YOLO26x chọn & 46\,682 \\
+Khung trên ảnh camera iHanoi (90 camera) & YOLO26x & YOLO26x & 187\,757 \\
+\midrule
+Tổng & & & 294\,828 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Như vậy khoảng 20\,\% số khung là nhãn người gán hoàn toàn, 16\,\% có khung do người vẽ
+nhưng lớp do YOLO26x chọn, và \textbf{64\,\% là nhãn giả} do YOLO26x sinh ra trên khung
+hình camera (đã làm sạch theo mục~\ref{sec:data}). Ảnh Bangladesh dùng nhãn người gán của
+bộ gốc, chỉ đổi tên lớp. Tập val gồm 201 ảnh valid Việt Nam (nhãn người) và 700 ảnh của 10
+camera iHanoi (nhãn YOLO26x). Chỉ tập đánh giá 215 khung là nhãn được sửa tay hoàn toàn,
+và tập này không bao giờ được dùng để huấn luyện hay chọn epoch.
+
 Mọi mô hình đều khởi tạo từ trọng số COCO và học trên \emph{cùng} tập huấn luyện và tập
 val (Bảng~\ref{tab:final}), ở ảnh 640, giữ checkpoint có mAP@50--95 tốt nhất trên tập val.
 \begin{itemize}
