@@ -403,22 +403,22 @@ không theo ảnh, và toàn bộ camera của tập đánh giá bị loại kh�
 huấn luyện và tập val này.}
 \label{tab:final}
 \footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-\textbf{Phần} & \textbf{Ảnh} & \textbf{Camera} & \textbf{car} & \textbf{motorcycle} & \textbf{truck} & \textbf{bus} \\
+\textbf{Phần} & \textbf{Ảnh} & \textbf{car} & \textbf{motorcycle} & \textbf{truck} & \textbf{bus} \\
 \midrule
-Bộ công khai trộn (train)         & 11\,070 & --  & 65\,603 & 30\,819 & 6583 & 4066 \\
-\quad Roboflow Việt Nam ($\times 3$)  & 4527  & --  & 15\,105 & 18\,429 & 1218 & 375 \\
-\quad Bangladesh                  & 2704  & --  & 7087   & 1986    & 2540 & 3002 \\
-\quad vehicledataset (Malaysia)   & 2400  & --  & 30\,304 & 10\,393 & 2386 & 435 \\
-\quad tesi (Montreal)             & 1439  & --  & 13\,107 & 11      & 439  & 254 \\
-Roboflow Việt Nam, valid (val)    & 201   & --  & 722    & 827     & 48   & 16 \\
-Roboflow Việt Nam, test (test VN) & 302   & --  & 975    & 1263    & 73   & 27 \\
+Bộ công khai trộn (train)         & 11\,070 & 65\,603 & 30\,819 & 6583 & 4066 \\
+\quad Roboflow Việt Nam ($\times 3$)  & 4527  & 15\,105 & 18\,429 & 1218 & 375 \\
+\quad Bangladesh                  & 2704  & 7087   & 1986    & 2540 & 3002 \\
+\quad vehicledataset (Malaysia)   & 2400  & 30\,304 & 10\,393 & 2386 & 435 \\
+\quad tesi (Montreal)             & 1439  & 13\,107 & 11      & 439  & 254 \\
+Roboflow Việt Nam, valid (val)    & 201   & 722    & 827     & 48   & 16 \\
+Roboflow Việt Nam, test (test VN) & 302   & 975    & 1263    & 73   & 27 \\
 \midrule
-Camera iHanoi (nhãn YOLO26x)      & 7203  & 100 & 74\,032 & 119\,869 & 5455 & 3416 \\
-\quad trong đó train / val        & 6503 / 700 & 90 / 10 & & & & \\
+Camera iHanoi, 100 camera (nhãn YOLO26x) & 7203  & 74\,032 & 119\,869 & 5455 & 3416 \\
+\quad trong đó train / val (90 / 10 camera) & 6503 / 700 & & & & \\
 \midrule
-Tập đánh giá (sửa tay toàn bộ)    & 215   & 23  & 1719   & 2342    & 402  & 154  \\
+Tập đánh giá, 23 camera (sửa tay toàn bộ) & 215   & 1719   & 2342    & 402  & 154  \\
 \bottomrule
 \end{tabular}
 \end{table}
