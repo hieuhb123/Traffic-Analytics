@@ -170,42 +170,31 @@ camera iHanoi.
 
 \subsection{Phương pháp phát hiện xe}
 \label{sec:lit-det}
-\paragraph{Phương pháp cổ điển.} Trước học sâu, camera cố định thường dùng trừ nền: học
-một mô hình nền theo thời gian rồi coi pixel thay đổi là xe~\cite{stauffer}, hoặc trượt
-cửa sổ với đặc trưng HOG và bộ phân loại SVM~\cite{hog}. Cách này nhanh và không cần nhiều
-nhãn, nhưng không phân biệt được loại xe, dễ hỏng khi đổi ánh sáng, có bóng đổ hoặc xe đứng
-yên, và gộp các xe sát nhau thành một khối. Với dòng xe máy dày đặc ở Hà Nội, nhược điểm
-cuối là nghiêm trọng nhất.
+Nhóm dùng ba họ mô hình phát hiện, mỗi họ một cách giải bài toán khác nhau:
 
-\paragraph{Hai bước.} R-CNN~\cite{rcnn} mở đầu hướng học sâu: đề xuất vùng có thể chứa
-vật, rồi dùng mạng tích chập phân loại từng vùng. Fast R-CNN~\cite{fastrcnn} dùng chung
-đặc trưng cho mọi vùng, Faster R-CNN~\cite{fasterrcnn} thay bước đề xuất vùng bằng một mạng
-con học được, và FPN~\cite{fpn} thêm kim tự tháp đặc trưng để bắt vật ở nhiều cỡ. Họ này
-chính xác, đặc biệt với vật lớn, nhưng chậm vì phải xử lý từng vùng.
+\paragraph{Một bước: họ YOLO.} YOLO~\cite{yolo} dự đoán thẳng khung bao và lớp trên lưới
+đặc trưng trong một lần chạy mạng, nên nhanh. Nhóm dùng ba thế hệ của
+Ultralytics~\cite{ultralytics}: YOLOv8~\cite{yolov8} và YOLO11~\cite{yolo11} (không dùng
+anchor, cuối cùng lọc khung trùng bằng NMS) và YOLO26~\cite{yolo26} (bản mới nhất, dự đoán
+thẳng tập khung nên không cần NMS). Riêng YOLO26 có hai cỡ, n và s, để đo xem đổi độ chính
+xác lấy tốc độ được bao nhiêu.
 
-\paragraph{Một bước.} SSD~\cite{ssd} và YOLO~\cite{yolo} dự đoán thẳng khung bao và lớp
-trên lưới đặc trưng trong một lần chạy mạng, nhanh hơn nhiều so với hai bước.
-RetinaNet~\cite{retinanet} chỉ ra điểm yếu chính của một bước là mất cân bằng giữa nền và
-vật, và đề xuất focal loss để sửa. Họ YOLO được cải tiến liên tục:
-YOLOv3~\cite{yolov3} thêm dự đoán ở ba cỡ, YOLOv4~\cite{yolov4} gom nhiều kỹ thuật tăng
-cường dữ liệu như mosaic; các bản của Ultralytics~\cite{ultralytics}
-(YOLOv8~\cite{yolov8}, YOLO11~\cite{yolo11}) bỏ anchor và trở thành lựa chọn phổ biến
-cho ứng dụng thời gian thực. YOLO26~\cite{yolo26} là bản mới nhất, dự đoán thẳng tập khung
-nên không cần bước lọc trùng NMS ở cuối.
+\paragraph{Hai bước: Faster R-CNN.} Faster R-CNN~\cite{fasterrcnn} chạy qua hai bước:
+một mạng con đề xuất các vùng có thể chứa xe, rồi một đầu phân loại và chỉnh khung cho
+từng vùng. Nhóm dùng bản nhẹ nhất trong torchvision~\cite{torchvision}, với xương sống
+MobileNetV3~\cite{mobilenetv3} và kim tự tháp đặc trưng FPN~\cite{fpn} để bắt xe ở nhiều
+cỡ. Họ này thường chính xác với vật lớn nhưng chậm hơn một bước.
 
-\paragraph{Transformer.} DETR~\cite{detr} coi phát hiện là bài toán dự đoán tập: mỗi
-truy vấn sinh tối đa một khung, ghép với nhãn thật bằng thuật toán Hungary, nên không cần
-anchor hay NMS. Đổi lại, DETR hội tụ chậm và kém với vật nhỏ. Deformable
-DETR~\cite{deformdetr} chỉ chú ý tới vài điểm quanh mỗi vị trí để sửa hai nhược điểm này,
-và RT-DETR~\cite{rtdetr} là bản tối ưu cho thời gian thực, được công bố là vượt các bản YOLO
-cùng thời trên COCO.
+\paragraph{Transformer: RT-DETR.} RT-DETR~\cite{rtdetr} coi phát hiện là bài toán dự đoán
+tập: mỗi truy vấn sinh tối đa một khung, ghép với nhãn thật bằng thuật toán Hungary, nên
+không cần anchor hay NMS. Đây là bản Transformer tối ưu cho thời gian thực, được công bố là
+vượt các bản YOLO cùng thời trên COCO. Nhóm dùng bản RT-DETR-l.
 
-\paragraph{So sánh các họ.} Các công bố so sánh chủ yếu trên COCO, nơi thứ hạng thay đổi
-theo từng thế hệ mô hình: Transformer và hai bước thường có mAP cao hơn, một bước nhanh
-hơn. Thứ hạng trên COCO chưa chắc giữ nguyên trên camera giao thông Việt Nam, vì vật ở đây
-nhỏ hơn và dày đặc hơn nhiều. Vì vậy báo cáo chọn đại diện của cả ba họ (một bước, hai
-bước, Transformer) và so sánh chúng trên cùng dữ liệu iHanoi thay vì dựa vào bảng xếp hạng
-COCO.
+\paragraph{Vì sao so sánh cả ba họ.} Thứ hạng công bố của các mô hình đều đo trên COCO,
+nơi Transformer và hai bước thường có mAP cao hơn, còn một bước nhanh hơn. Thứ hạng này chưa
+chắc giữ nguyên trên camera giao thông Việt Nam, vì xe ở đây nhỏ hơn và dày đặc hơn nhiều.
+Vì vậy nhóm fine-tune cả 6 mô hình trên cùng dữ liệu và chấm trên cùng tập camera iHanoi
+(mục~\ref{sec:methods}).
 
 \subsection{Theo dõi và đếm xe}
 \label{sec:lit-count}
@@ -798,8 +787,6 @@ camera trên ứng dụng.
   Real-Time Object Detection with Region Proposal Networks. \emph{NeurIPS}, 2015.
 \bibitem{yolo} J. Redmon, S. Divvala, R. Girshick, A. Farhadi. You Only Look Once:
   Unified, Real-Time Object Detection. \emph{CVPR}, 2016.
-\bibitem{detr} N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov, S. Zagoruyko.
-  End-to-End Object Detection with Transformers. \emph{ECCV}, 2020.
 \bibitem{yolov8} G. Jocher, A. Chaurasia, J. Qiu. \emph{Ultralytics YOLOv8}, 2023.
   \url{https://github.com/ultralytics/ultralytics}
 \bibitem{yolo11} G. Jocher, J. Qiu. \emph{Ultralytics YOLO11}, 2024.
@@ -828,24 +815,8 @@ camera trên ứng dụng.
   \url{https://universe.roboflow.com/ees-workspace-ooaul/vehicledataset-apzab}
 \bibitem{tesi} \emph{tesi}. Roboflow Universe.
   \url{https://universe.roboflow.com/cv-2022-kyjj6/tesi}
-\bibitem{stauffer} C. Stauffer, W. E. L. Grimson. Adaptive background mixture models for
-  real-time tracking. \emph{CVPR}, 1999.
-\bibitem{hog} N. Dalal, B. Triggs. Histograms of Oriented Gradients for Human Detection.
-  \emph{CVPR}, 2005.
-\bibitem{rcnn} R. Girshick, J. Donahue, T. Darrell, J. Malik. Rich feature hierarchies for
-  accurate object detection and semantic segmentation. \emph{CVPR}, 2014.
-\bibitem{fastrcnn} R. Girshick. Fast R-CNN. \emph{ICCV}, 2015.
 \bibitem{fpn} T.-Y. Lin, P. Dollár, R. Girshick, K. He, B. Hariharan, S. Belongie. Feature
   Pyramid Networks for Object Detection. \emph{CVPR}, 2017.
-\bibitem{ssd} W. Liu et al. SSD: Single Shot MultiBox Detector. \emph{ECCV}, 2016.
-\bibitem{retinanet} T.-Y. Lin, P. Goyal, R. Girshick, K. He, P. Dollár. Focal Loss for
-  Dense Object Detection. \emph{ICCV}, 2017.
-\bibitem{yolov3} J. Redmon, A. Farhadi. YOLOv3: An Incremental Improvement.
-  \emph{arXiv:1804.02767}, 2018.
-\bibitem{yolov4} A. Bochkovskiy, C.-Y. Wang, H.-Y. M. Liao. YOLOv4: Optimal Speed and
-  Accuracy of Object Detection. \emph{arXiv:2004.10934}, 2020.
-\bibitem{deformdetr} X. Zhu, W. Su, L. Lu, B. Li, X. Wang, J. Dai. Deformable DETR:
-  Deformable Transformers for End-to-End Object Detection. \emph{ICLR}, 2021.
 \bibitem{deepsort} N. Wojke, A. Bewley, D. Paulus. Simple Online and Realtime Tracking
   with a Deep Association Metric. \emph{ICIP}, 2017.
 \bibitem{dafrcnn} Y. Chen, W. Li, C. Sakaridis, D. Dai, L. Van Gool. Domain Adaptive
