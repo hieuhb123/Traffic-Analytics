@@ -42,7 +42,7 @@
 \contentsline {subsubsection}{\numberline {5.2.4}Học trên chính camera iHanoi giảm mạnh tỉ lệ bỏ sót}{15}{subsubsection.5.2.4}%
 \contentsline {subsubsection}{\numberline {5.2.5}Báo sai tăng: phần lớn là xe thật chưa có trong nhãn}{16}{subsubsection.5.2.5}%
 \contentsline {subsubsection}{\numberline {5.2.6}So sánh kiến trúc}{16}{subsubsection.5.2.6}%
-\contentsline {subsubsection}{\numberline {5.2.7}Các hiện tượng khác}{18}{subsubsection.5.2.7}%
+\contentsline {subsubsection}{\numberline {5.2.7}Các hiện tượng khác}{19}{subsubsection.5.2.7}%
 \contentsline {section}{\numberline {6}Kết luận (Conclusion)}{19}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Trả lời câu hỏi nghiên cứu}{19}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Bài học từ dữ liệu}{19}{subsection.6.2}%

@@ -741,7 +741,7 @@ Từ các bảng và hình:
         chúng trên Hình~\ref{fig:other-archs} gần như trùng nhau; ở ảnh 1280 chúng cách
         nhau trong khoảng $\pm 2$ điểm bỏ sót, và ngay cả YOLO26n, nhỏ hơn 4 lần, cũng chỉ
         kém YOLO26s 1.4 điểm. Dữ liệu đúng miền quyết định kết quả nhiều hơn kiến trúc.
-  \item \textbf{YOLO26s không thua có ý nghĩa ở bất kỳ ô nào.} Ở ảnh 640, YOLO26s bỏ sót ít
+  \item \textbf{Trong họ YOLO, YOLO26s không thua có ý nghĩa ở bất kỳ ô nào.} Ở ảnh 640, YOLO26s bỏ sót ít
         hơn YOLOv8s (2.8 điểm) và YOLO26n (5.2 điểm) một cách có ý nghĩa, ngang YOLO11s.
         Ở ảnh 1280, cấu hình dùng làm sản phẩm, YOLO26s báo sai ít hơn YOLO11s (3.3
         điểm) và YOLOv8s (3.8 điểm) một cách có ý nghĩa.
@@ -761,9 +761,16 @@ Từ các bảng và hình:
         trên tập test VN cũng thấp hơn (0.578 so với 0.701), và chỉ đạt 26 khung/giây ở
         ảnh 1280, dưới tiêu chí 30. Một phần khoảng cách có thể do công thức huấn luyện
         yếu hơn (12 epoch, không có mosaic), nhưng tốc độ thì không đổi theo công thức.
-  \item \textbf{RT-DETR-l} chỉ đạt 8 khung/giây ở ảnh 1280 (23 khung/giây ở ảnh 640),
-        không đạt tiêu chí tốc độ dù độ chính xác ra sao.
-        % TODO: thêm kết quả độ chính xác khi RT-DETR-l huấn luyện xong
+  \item \textbf{RT-DETR-l chính xác nhất ở ảnh 640 nhưng quá chậm.} Ở ngưỡng 0.35 nó bỏ
+        sót 10.7\,\% (YOLO26s: 19.8\,\%) nhưng báo sai 36.5\,\% (YOLO26s: 21.4\,\%). Phần lớn
+        chênh lệch này đến từ cách phân bố điểm tin cậy: so ở cùng mức báo sai khoảng
+        24--25\,\% (RT-DETR-l ở ngưỡng 0.5, YOLO26s ở ngưỡng 0.3), RT-DETR-l bỏ sót 15.8 so
+        với 17.7\,\%, tức tốt hơn khoảng 2 điểm; đường của nó trên
+        Hình~\ref{fig:other-archs} nằm dưới đường YOLO26s. mAP@50--95 trên tập test VN cũng
+        cao nhất (0.708, bằng YOLO11s). Đổi lại, nó chỉ đạt 23 khung/giây ở ảnh 640, chậm
+        hơn YOLO26s 5 lần và dưới tiêu chí 30. Ở ảnh 1280 nó kém hẳn (bỏ sót 38.3\,\%, 8
+        khung/giây), có thể vì chỉ được huấn luyện ở ảnh 640, trong khi các mô hình YOLO vẫn
+        tốt khi chạy ở ảnh lớn hơn.
   \item \textbf{Chuỗi khởi tạo nhiều bước không cần thiết.} YOLO26s huấn luyện thẳng từ
         COCO trên bộ trộn + HN đạt kết quả gần như model HN (khởi tạo qua model VN rồi
         model trộn): ở ảnh 1280, ô tô 13.8 so với 14.1\,\%, xe máy 20.2 so với 17.9\,\%,
@@ -773,7 +780,8 @@ Từ các bảng và hình:
 Hạn chế: mỗi kiến trúc chỉ huấn luyện một lần (một seed), nên khoảng tin cậy trên chỉ
 phản ánh dao động theo camera, chưa phản ánh dao động giữa các lần huấn luyện; Faster
 R-CNN và RT-DETR-l dùng công thức khác các mô hình YOLO (số epoch, batch) vì giới hạn
-của thư viện và phần cứng.
+của thư viện và phần cứng. Riêng RT-DETR-l mới huấn luyện 15 epoch và mAP val vẫn còn
+tăng ở epoch cuối (0.712), nên độ chính xác của nó có thể còn cao hơn.
 
 \subsubsection{Các hiện tượng khác}
 \begin{itemize}
@@ -821,8 +829,9 @@ Mô hình vẫn chạy được thời gian thực trên GPU laptop.
   \item \textbf{Fine-tune quan trọng hơn chọn kiến trúc.} Sau fine-tune trên dữ liệu đích,
         bốn mô hình họ YOLO chỉ cách nhau khoảng $\pm 2$ điểm bỏ sót, trong khi riêng bước
         fine-tune đã giảm bỏ sót của YOLO26s từ 38.6 xuống 20.3\,\% ở ảnh 1280. YOLO26s được
-        chọn vì không kém có ý nghĩa ở cả ảnh 640 lẫn 1280 và đạt tiêu chí tốc độ
-        (mục~\ref{sec:arch-ft}), không phải vì vượt trội rõ rệt.
+        chọn vì trong các mô hình đạt tiêu chí tốc độ, nó không kém có ý nghĩa ở cả ảnh 640
+        lẫn 1280 (mục~\ref{sec:arch-ft}), không phải vì vượt trội rõ rệt. RT-DETR-l chính xác
+        hơn một chút ở ảnh 640 nhưng chậm hơn 5 lần.
   \item \textbf{Dữ liệu đúng miền quan trọng hơn dữ liệu nhiều.} 11\,070 ảnh trộn từ bốn
         nước chỉ giảm bỏ sót xe máy 1 điểm; 6503 ảnh camera Hà Nội nhãn tự động giảm 41
         điểm.
@@ -843,6 +852,8 @@ Mô hình vẫn chạy được thời gian thực trên GPU laptop.
         nhiều mô hình thầy bỏ phiếu.
   \item Lặp lại vòng tự huấn luyện: dùng model HN (hoặc thầy mạnh hơn) gán nhãn lại.
   \item Đếm tay vài đoạn video để đo sai số đếm xe qua vạch.
+  \item Thử lại RT-DETR-l khi có GPU mạnh hơn: huấn luyện đủ 30 epoch và ở ảnh lớn hơn,
+        vì ở ảnh 640 nó đã bỏ sót ít hơn YOLO26s khoảng 2 điểm ở cùng mức báo sai.
 \end{itemize}
 
 \subsection{Sản phẩm}

@@ -2341,6 +2341,165 @@
     "map50": 0.897,
     "map50_95": 0.701
    }
+  },
+  "ft|RT-DETR-l": {
+   "nhom": "ft",
+   "ten": "RT-DETR-l",
+   "weights": "G:\\code\\traffic_anlytic\\runs\\arch_rtdetr-l\\weights\\best.pt",
+   "params_M": 32.81,
+   "gflops": 109.9,
+   "imgsz": {
+    "640": {
+     "toc_do": {
+      "preprocess": 1.21,
+      "inference": 41.41,
+      "postprocess": 0.57,
+      "total": 43.19,
+      "fps": 23.2
+     },
+     "tat_ca": {
+      "car": {
+       "gt": 1719,
+       "bo_sot_%": 7.8,
+       "nham_lop_%": 0.8,
+       "bao_sai_%": 37.1
+      },
+      "motorcycle": {
+       "gt": 2342,
+       "bo_sot_%": 8.8,
+       "nham_lop_%": 0.6,
+       "bao_sai_%": 36.3
+      },
+      "truck": {
+       "gt": 402,
+       "bo_sot_%": 32.1,
+       "nham_lop_%": 21.4,
+       "bao_sai_%": 42.1
+      },
+      "bus": {
+       "gt": 154,
+       "bo_sot_%": 14.3,
+       "nham_lop_%": 12.3,
+       "bao_sai_%": 21.0
+      },
+      "all": {
+       "gt": 4617,
+       "bo_sot_%": 10.7,
+       "nham_lop_%": 2.9,
+       "bao_sai_%": 36.5
+      }
+     },
+     "xe_gan": {
+      "car": {
+       "gt": 678,
+       "bo_sot_%": 6.8,
+       "nham_lop_%": 1.2,
+       "bao_sai_%": 57.4
+      },
+      "motorcycle": {
+       "gt": 974,
+       "bo_sot_%": 6.7,
+       "nham_lop_%": 0.3,
+       "bao_sai_%": 55.7
+      },
+      "truck": {
+       "gt": 279,
+       "bo_sot_%": 30.8,
+       "nham_lop_%": 19.4,
+       "bao_sai_%": 46.1
+      },
+      "bus": {
+       "gt": 110,
+       "bo_sot_%": 13.6,
+       "nham_lop_%": 9.1,
+       "bao_sai_%": 24.8
+      },
+      "all": {
+       "gt": 2041,
+       "bo_sot_%": 10.4,
+       "nham_lop_%": 3.7,
+       "bao_sai_%": 54.8
+      }
+     }
+    },
+    "1280": {
+     "toc_do": {
+      "preprocess": 3.2,
+      "inference": 128.87,
+      "postprocess": 0.59,
+      "total": 132.66,
+      "fps": 7.5
+     },
+     "tat_ca": {
+      "car": {
+       "gt": 1719,
+       "bo_sot_%": 32.2,
+       "nham_lop_%": 0.6,
+       "bao_sai_%": 36.8
+      },
+      "motorcycle": {
+       "gt": 2342,
+       "bo_sot_%": 40.9,
+       "nham_lop_%": 0.8,
+       "bao_sai_%": 40.0
+      },
+      "truck": {
+       "gt": 402,
+       "bo_sot_%": 53.5,
+       "nham_lop_%": 13.9,
+       "bao_sai_%": 44.3
+      },
+      "bus": {
+       "gt": 154,
+       "bo_sot_%": 28.6,
+       "nham_lop_%": 7.8,
+       "bao_sai_%": 26.3
+      },
+      "all": {
+       "gt": 4617,
+       "bo_sot_%": 38.3,
+       "nham_lop_%": 2.1,
+       "bao_sai_%": 38.5
+      }
+     },
+     "xe_gan": {
+      "car": {
+       "gt": 678,
+       "bo_sot_%": 37.3,
+       "nham_lop_%": 1.0,
+       "bao_sai_%": 57.2
+      },
+      "motorcycle": {
+       "gt": 974,
+       "bo_sot_%": 51.7,
+       "nham_lop_%": 0.7,
+       "bao_sai_%": 61.8
+      },
+      "truck": {
+       "gt": 279,
+       "bo_sot_%": 53.4,
+       "nham_lop_%": 12.5,
+       "bao_sai_%": 44.1
+      },
+      "bus": {
+       "gt": 110,
+       "bo_sot_%": 29.1,
+       "nham_lop_%": 7.3,
+       "bao_sai_%": 30.0
+      },
+      "all": {
+       "gt": 2041,
+       "bo_sot_%": 46.0,
+       "nham_lop_%": 2.8,
+       "bao_sai_%": 57.4
+      }
+     }
+    }
+   },
+   "vn_test": {
+    "map50": 0.89,
+    "map50_95": 0.708
+   }
   }
  }
 }

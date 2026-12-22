@@ -26,3 +26,5 @@
 | YOLO11s (fine-tune) | YOLO (đối chiếu) | 9.4 | 1280 | 23.3 | 42.9 | 18.3 / 28.6 | 20.6 / 25.5 (conf 0.4) |
 | YOLO26n (fine-tune) | YOLO (đối chiếu) | 2.5 | 640 | 10.1 | 99.3 | 24.9 / 20.2 | 24.9 / 20.2 (conf 0.35) |
 | YOLO26n (fine-tune) | YOLO (đối chiếu) | 2.5 | 1280 | 11.9 | 84.1 | 21.7 / 24.4 | 24.6 / 21.4 (conf 0.4) |
+| RT-DETR-l (fine-tune) | YOLO (đối chiếu) | 32.8 | 640 | 55.9 | 17.9 | 10.6 / 36.5 | 15.8 / 24.9 (conf 0.5) |
+| RT-DETR-l (fine-tune) | YOLO (đối chiếu) | 32.8 | 1280 | 141.2 | 7.1 | 38.3 / 38.5 | 43.0 / 33.3 (conf 0.4) |

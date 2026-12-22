@@ -21,12 +21,12 @@ SHORT = {SEL: 'YOLO26s', BASE: 'YOLO26s COCO (không fine-tune)', 'YOLOv8s (fine
          'Faster R-CNN MobileNetV3-FPN (fine-tune)': 'Faster R-CNN MobileNetV3', 'RT-DETR-l (fine-tune)': 'RT-DETR-l'}
 # vị trí nhãn so với điểm ngưỡng 0.35: (dx, dy, căn lề), đơn vị điểm; nhãn có mũi tên khi đặt xa điểm
 OFF = {
-    ('640', BASE): (8, 2, 'left'), ('640', SEL): (-10, -14, 'right'), ('640', 'YOLOv8s (fine-tune)'): (50, -40, 'left'),
+    ('640', BASE): (8, 2, 'left'), ('640', SEL): (-10, -14, 'right'), ('640', 'YOLOv8s (fine-tune)'): (-25, -62, 'right'),
     ('640', 'YOLO11s (fine-tune)'): (40, 22, 'left'), ('640', 'YOLO26n (fine-tune)'): (40, 30, 'left'),
-    ('640', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (8, 4, 'left'), ('640', 'RT-DETR-l (fine-tune)'): (8, 4, 'left'),
+    ('640', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (8, 4, 'left'), ('640', 'RT-DETR-l (fine-tune)'): (8, 6, 'left'),
     ('1280', BASE): (8, 2, 'left'), ('1280', SEL): (-10, -16, 'right'), ('1280', 'YOLOv8s (fine-tune)'): (50, -45, 'left'),
     ('1280', 'YOLO11s (fine-tune)'): (-40, -40, 'right'), ('1280', 'YOLO26n (fine-tune)'): (-30, 40, 'right'),
-    ('1280', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (8, 4, 'left'), ('1280', 'RT-DETR-l (fine-tune)'): (8, 4, 'left'),
+    ('1280', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (8, 4, 'left'), ('1280', 'RT-DETR-l (fine-tune)'): (40, 30, 'left'),
 }
 ARROW_MIN = 25  # khoảng cách (điểm) từ đó vẽ mũi tên
 

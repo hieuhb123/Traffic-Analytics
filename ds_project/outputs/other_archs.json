@@ -3106,5 +3106,287 @@
     }
    }
   }
+ },
+ "RT-DETR-l (fine-tune)": {
+  "ho": "YOLO (đối chiếu)",
+  "params_M": 32.8,
+  "imgsz": {
+   "640": {
+    "ms": 55.9,
+    "fps": 17.9,
+    "nguong": {
+     "0.2": {
+      "car": {
+       "bo_sot_%": 4.8,
+       "bao_sai_%": 52.6
+      },
+      "motorcycle": {
+       "bo_sot_%": 4.3,
+       "bao_sai_%": 51.3
+      },
+      "truck": {
+       "bo_sot_%": 23.9,
+       "bao_sai_%": 58.3
+      },
+      "bus": {
+       "bo_sot_%": 5.8,
+       "bao_sai_%": 41.8
+      },
+      "all": {
+       "bo_sot_%": 6.2,
+       "bao_sai_%": 52.0
+      }
+     },
+     "0.25": {
+      "car": {
+       "bo_sot_%": 5.8,
+       "bao_sai_%": 46.7
+      },
+      "motorcycle": {
+       "bo_sot_%": 6.0,
+       "bao_sai_%": 45.9
+      },
+      "truck": {
+       "bo_sot_%": 27.4,
+       "bao_sai_%": 52.2
+      },
+      "bus": {
+       "bo_sot_%": 8.4,
+       "bao_sai_%": 34.8
+      },
+      "all": {
+       "bo_sot_%": 7.8,
+       "bao_sai_%": 46.3
+      }
+     },
+     "0.3": {
+      "car": {
+       "bo_sot_%": 6.9,
+       "bao_sai_%": 41.6
+      },
+      "motorcycle": {
+       "bo_sot_%": 7.2,
+       "bao_sai_%": 41.0
+      },
+      "truck": {
+       "bo_sot_%": 30.1,
+       "bao_sai_%": 46.3
+      },
+      "bus": {
+       "bo_sot_%": 9.7,
+       "bao_sai_%": 27.9
+      },
+      "all": {
+       "bo_sot_%": 9.2,
+       "bao_sai_%": 41.2
+      }
+     },
+     "0.35": {
+      "car": {
+       "bo_sot_%": 7.7,
+       "bao_sai_%": 36.9
+      },
+      "motorcycle": {
+       "bo_sot_%": 8.8,
+       "bao_sai_%": 36.2
+      },
+      "truck": {
+       "bo_sot_%": 32.1,
+       "bao_sai_%": 42.1
+      },
+      "bus": {
+       "bo_sot_%": 14.3,
+       "bao_sai_%": 21.0
+      },
+      "all": {
+       "bo_sot_%": 10.6,
+       "bao_sai_%": 36.5
+      }
+     },
+     "0.4": {
+      "car": {
+       "bo_sot_%": 8.8,
+       "bao_sai_%": 33.4
+      },
+      "motorcycle": {
+       "bo_sot_%": 10.5,
+       "bao_sai_%": 31.4
+      },
+      "truck": {
+       "bo_sot_%": 34.6,
+       "bao_sai_%": 36.4
+      },
+      "bus": {
+       "bo_sot_%": 15.6,
+       "bao_sai_%": 17.6
+      },
+      "all": {
+       "bo_sot_%": 12.2,
+       "bao_sai_%": 32.1
+      }
+     },
+     "0.5": {
+      "car": {
+       "bo_sot_%": 11.2,
+       "bao_sai_%": 26.9
+      },
+      "motorcycle": {
+       "bo_sot_%": 15.2,
+       "bao_sai_%": 23.7
+      },
+      "truck": {
+       "bo_sot_%": 37.8,
+       "bao_sai_%": 27.5
+      },
+      "bus": {
+       "bo_sot_%": 18.8,
+       "bao_sai_%": 12.8
+      },
+      "all": {
+       "bo_sot_%": 15.8,
+       "bao_sai_%": 24.9
+      }
+     }
+    }
+   },
+   "1280": {
+    "ms": 141.2,
+    "fps": 7.1,
+    "nguong": {
+     "0.2": {
+      "car": {
+       "bo_sot_%": 22.4,
+       "bao_sai_%": 54.8
+      },
+      "motorcycle": {
+       "bo_sot_%": 25.9,
+       "bao_sai_%": 56.8
+      },
+      "truck": {
+       "bo_sot_%": 34.1,
+       "bao_sai_%": 60.2
+      },
+      "bus": {
+       "bo_sot_%": 15.6,
+       "bao_sai_%": 50.4
+      },
+      "all": {
+       "bo_sot_%": 25.0,
+       "bao_sai_%": 56.0
+      }
+     },
+     "0.25": {
+      "car": {
+       "bo_sot_%": 25.6,
+       "bao_sai_%": 48.3
+      },
+      "motorcycle": {
+       "bo_sot_%": 30.1,
+       "bao_sai_%": 50.8
+      },
+      "truck": {
+       "bo_sot_%": 40.3,
+       "bao_sai_%": 55.5
+      },
+      "bus": {
+       "bo_sot_%": 17.5,
+       "bao_sai_%": 41.8
+      },
+      "all": {
+       "bo_sot_%": 28.9,
+       "bao_sai_%": 49.8
+      }
+     },
+     "0.3": {
+      "car": {
+       "bo_sot_%": 28.7,
+       "bao_sai_%": 41.9
+      },
+      "motorcycle": {
+       "bo_sot_%": 35.2,
+       "bao_sai_%": 45.5
+      },
+      "truck": {
+       "bo_sot_%": 47.3,
+       "bao_sai_%": 49.2
+      },
+      "bus": {
+       "bo_sot_%": 22.1,
+       "bao_sai_%": 32.3
+      },
+      "all": {
+       "bo_sot_%": 33.4,
+       "bao_sai_%": 43.9
+      }
+     },
+     "0.35": {
+      "car": {
+       "bo_sot_%": 32.2,
+       "bao_sai_%": 36.8
+      },
+      "motorcycle": {
+       "bo_sot_%": 40.9,
+       "bao_sai_%": 40.0
+      },
+      "truck": {
+       "bo_sot_%": 53.5,
+       "bao_sai_%": 44.3
+      },
+      "bus": {
+       "bo_sot_%": 28.6,
+       "bao_sai_%": 26.3
+      },
+      "all": {
+       "bo_sot_%": 38.3,
+       "bao_sai_%": 38.5
+      }
+     },
+     "0.4": {
+      "car": {
+       "bo_sot_%": 36.2,
+       "bao_sai_%": 32.2
+      },
+      "motorcycle": {
+       "bo_sot_%": 46.5,
+       "bao_sai_%": 34.5
+      },
+      "truck": {
+       "bo_sot_%": 56.0,
+       "bao_sai_%": 38.0
+      },
+      "bus": {
+       "bo_sot_%": 31.2,
+       "bao_sai_%": 23.3
+      },
+      "all": {
+       "bo_sot_%": 43.0,
+       "bao_sai_%": 33.3
+      }
+     },
+     "0.5": {
+      "car": {
+       "bo_sot_%": 43.2,
+       "bao_sai_%": 23.5
+      },
+      "motorcycle": {
+       "bo_sot_%": 57.9,
+       "bao_sai_%": 25.7
+      },
+      "truck": {
+       "bo_sot_%": 66.7,
+       "bao_sai_%": 32.1
+      },
+      "bus": {
+       "bo_sot_%": 43.5,
+       "bao_sai_%": 13.3
+      },
+      "all": {
+       "bo_sot_%": 52.7,
+       "bao_sai_%": 24.6
+      }
+     }
+    }
+   }
+  }
  }
 }
