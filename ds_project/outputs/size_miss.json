@@ -1,0 +1,146 @@
+{
+ "YOLO26s (fine-tune)": {
+  "all": {
+   "12–24 px": {
+    "gt": 871,
+    "bo_sot": 177,
+    "nham_lop": 12
+   },
+   "24–48 px": {
+    "gt": 1705,
+    "bo_sot": 346,
+    "nham_lop": 34
+   },
+   "48–96 px": {
+    "gt": 1412,
+    "bo_sot": 282,
+    "nham_lop": 55
+   },
+   "≥ 96 px": {
+    "gt": 629,
+    "bo_sot": 134,
+    "nham_lop": 27
+   }
+  }
+ },
+ "YOLOv8s (fine-tune)": {
+  "all": {
+   "12–24 px": {
+    "gt": 871,
+    "bo_sot": 153,
+    "nham_lop": 11
+   },
+   "24–48 px": {
+    "gt": 1705,
+    "bo_sot": 334,
+    "nham_lop": 37
+   },
+   "48–96 px": {
+    "gt": 1412,
+    "bo_sot": 286,
+    "nham_lop": 53
+   },
+   "≥ 96 px": {
+    "gt": 629,
+    "bo_sot": 140,
+    "nham_lop": 47
+   }
+  }
+ },
+ "YOLO11s (fine-tune)": {
+  "all": {
+   "12–24 px": {
+    "gt": 871,
+    "bo_sot": 145,
+    "nham_lop": 15
+   },
+   "24–48 px": {
+    "gt": 1705,
+    "bo_sot": 296,
+    "nham_lop": 31
+   },
+   "48–96 px": {
+    "gt": 1412,
+    "bo_sot": 254,
+    "nham_lop": 59
+   },
+   "≥ 96 px": {
+    "gt": 629,
+    "bo_sot": 149,
+    "nham_lop": 35
+   }
+  }
+ },
+ "YOLO26n (fine-tune)": {
+  "all": {
+   "12–24 px": {
+    "gt": 871,
+    "bo_sot": 220,
+    "nham_lop": 9
+   },
+   "24–48 px": {
+    "gt": 1705,
+    "bo_sot": 381,
+    "nham_lop": 43
+   },
+   "48–96 px": {
+    "gt": 1412,
+    "bo_sot": 266,
+    "nham_lop": 66
+   },
+   "≥ 96 px": {
+    "gt": 629,
+    "bo_sot": 137,
+    "nham_lop": 37
+   }
+  }
+ },
+ "RT-DETR-l (fine-tune)": {
+  "all": {
+   "12–24 px": {
+    "gt": 871,
+    "bo_sot": 242,
+    "nham_lop": 10
+   },
+   "24–48 px": {
+    "gt": 1705,
+    "bo_sot": 599,
+    "nham_lop": 29
+   },
+   "48–96 px": {
+    "gt": 1412,
+    "bo_sot": 600,
+    "nham_lop": 39
+   },
+   "≥ 96 px": {
+    "gt": 629,
+    "bo_sot": 328,
+    "nham_lop": 18
+   }
+  }
+ },
+ "Faster R-CNN MobileNetV3-FPN (fine-tune)": {
+  "all": {
+   "12–24 px": {
+    "gt": 871,
+    "bo_sot": 428,
+    "nham_lop": 12
+   },
+   "24–48 px": {
+    "gt": 1705,
+    "bo_sot": 420,
+    "nham_lop": 60
+   },
+   "48–96 px": {
+    "gt": 1412,
+    "bo_sot": 242,
+    "nham_lop": 75
+   },
+   "≥ 96 px": {
+    "gt": 629,
+    "bo_sot": 107,
+    "nham_lop": 35
+   }
+  }
+ }
+}

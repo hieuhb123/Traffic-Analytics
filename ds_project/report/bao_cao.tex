@@ -492,7 +492,7 @@ ngưỡng IoU 0.5--0.95) trên tập test Roboflow Việt Nam (302 ảnh), ký h
 \subsection{Hiệu năng (Performance)}
 \label{sec:arch-ft}
 Bảng~\ref{tab:models} là kết quả chính, ở ảnh 1280 (cấu hình dùng thật). Các hình sau
-nhìn cùng kết quả theo từng góc: bỏ sót theo lớp (Hình~\ref{fig:perclass}), tốc độ so với
+nhìn cùng kết quả theo từng góc: bỏ sót theo lớp (Hình~\ref{fig:perclass}), theo kích thước xe (Hình~\ref{fig:size}), tốc độ so với
 bỏ sót (Hình~\ref{fig:speed}), bỏ sót -- báo sai qua các ngưỡng
 (Hình~\ref{fig:other-archs}), bỏ sót theo từng camera (Hình~\ref{fig:percam}) và một khung
 minh hoạ (Hình~\ref{fig:qual}).
@@ -505,6 +505,32 @@ minh hoạ (Hình~\ref{fig:qual}).
 \caption{Bỏ sót theo lớp của 6 mô hình ở ảnh 1280. Xe tải khó nhất với mọi mô hình; ở ô tô
 và xe máy, bốn mô hình YOLO tách hẳn khỏi Faster R-CNN và RT-DETR-l.}
 \label{fig:perclass}
+\end{figure}
+
+\paragraph{Bỏ sót theo kích thước xe.} Mục EDA cho thấy xe máy rất nhỏ, nên nhóm chia
+4617 xe thật của tập đánh giá theo chiều cao khung trên khung hình 1280$\times$720 và
+tính bỏ sót trong từng nhóm (Hình~\ref{fig:size}, script \texttt{33\_size\_miss.py}).
+\begin{itemize}
+  \item \textbf{Bốn mô hình YOLO gần như không phụ thuộc kích thước:} YOLO26s bỏ sót
+        20.0--21.3\,\% ở cả bốn nhóm, kể cả nhóm xe cao 12--24 px (871 xe). Chạy ở ảnh 1280
+        đã xử lý được vấn đề xe nhỏ nêu ở mục EDA. Riêng YOLO26n bỏ sót nhiều hơn ở xe nhỏ
+        (25.3\,\%), đây là cái giá của mô hình nhỏ hơn 4 lần.
+  \item \textbf{Faster R-CNN hỏng ở xe nhỏ:} bỏ sót 49.1\,\% ở nhóm 12--24 px, nhưng
+        tốt nhất ở xe lớn (17\,\%). Toàn bộ khoảng cách giữa nó và các mô hình YOLO nằm ở
+        xe nhỏ.
+  \item \textbf{RT-DETR-l ngược lại, càng to càng bỏ sót} (27.8\,\% lên 52.1\,\%). Mô hình
+        được huấn luyện ở ảnh 640 nên chưa từng thấy xe to cỡ này; khi chạy ở 1280, xe gần
+        camera to gấp đôi so với lúc huấn luyện. Điều này giải thích vì sao RT-DETR-l có mAP
+        cao trên tập test VN (cùng cỡ 640) mà lại kém ở ảnh 1280.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_size_miss.png}
+\caption{Bỏ sót theo chiều cao khung xe thật (ảnh 1280, ngưỡng 0.35). Số xe mỗi nhóm ghi
+trên tiêu đề ô. Các mô hình YOLO đều nhau ở mọi cỡ; Faster R-CNN kém ở xe nhỏ, RT-DETR-l
+kém ở xe lớn.}
+\label{fig:size}
 \end{figure}
 
 \paragraph{Lọc theo tiêu chí tốc độ.} Ở ảnh 1280 chỉ bốn mô hình YOLO đạt 30 khung/giây
