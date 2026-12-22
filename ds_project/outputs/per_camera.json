@@ -1,0 +1,3783 @@
+{
+ "YOLO26s (fine-tune)": {
+  "C040_08": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 111,
+    "nham_lop": 0,
+    "pred": 128,
+    "bao_sai": 23
+   },
+   "motorcycle": {
+    "bo_sot": 18,
+    "gt": 153,
+    "nham_lop": 0,
+    "pred": 185,
+    "bao_sai": 50
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 7,
+    "nham_lop": 1,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C043_08": {
+   "car": {
+    "bo_sot": 0,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 4,
+    "gt": 6,
+    "nham_lop": 1,
+    "pred": 1,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C054_07": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 39,
+    "nham_lop": 0,
+    "pred": 46,
+    "bao_sai": 12
+   },
+   "motorcycle": {
+    "bo_sot": 18,
+    "gt": 129,
+    "nham_lop": 0,
+    "pred": 134,
+    "bao_sai": 23
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 13,
+    "nham_lop": 3,
+    "pred": 6,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 5,
+    "gt": 11,
+    "nham_lop": 1,
+    "pred": 6,
+    "bao_sai": 1
+   }
+  },
+  "C069_09": {
+   "car": {
+    "bo_sot": 13,
+    "gt": 21,
+    "nham_lop": 1,
+    "pred": 8,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 1,
+    "gt": 4,
+    "nham_lop": 0,
+    "pred": 5,
+    "bao_sai": 2
+   }
+  },
+  "C070_10": {
+   "car": {
+    "bo_sot": 7,
+    "gt": 9,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C079_06": {
+   "car": {
+    "bo_sot": 17,
+    "gt": 127,
+    "nham_lop": 1,
+    "pred": 131,
+    "bao_sai": 22
+   },
+   "motorcycle": {
+    "bo_sot": 13,
+    "gt": 55,
+    "nham_lop": 0,
+    "pred": 52,
+    "bao_sai": 10
+   },
+   "truck": {
+    "bo_sot": 9,
+    "gt": 23,
+    "nham_lop": 3,
+    "pred": 14,
+    "bao_sai": 3
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 12,
+    "nham_lop": 2,
+    "pred": 7,
+    "bao_sai": 1
+   }
+  },
+  "C094_09": {
+   "car": {
+    "bo_sot": 18,
+    "gt": 152,
+    "nham_lop": 2,
+    "pred": 167,
+    "bao_sai": 35
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 14,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 11,
+    "gt": 33,
+    "nham_lop": 4,
+    "pred": 23,
+    "bao_sai": 5
+   },
+   "motorcycle": {
+    "bo_sot": 43,
+    "gt": 247,
+    "nham_lop": 0,
+    "pred": 313,
+    "bao_sai": 109
+   }
+  },
+  "C095_12": {
+   "car": {
+    "bo_sot": 18,
+    "gt": 142,
+    "nham_lop": 1,
+    "pred": 163,
+    "bao_sai": 40
+   },
+   "motorcycle": {
+    "bo_sot": 35,
+    "gt": 210,
+    "nham_lop": 3,
+    "pred": 218,
+    "bao_sai": 46
+   },
+   "truck": {
+    "bo_sot": 10,
+    "gt": 19,
+    "nham_lop": 5,
+    "pred": 6,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 8,
+    "nham_lop": 2,
+    "pred": 4,
+    "bao_sai": 0
+   }
+  },
+  "C101_07": {
+   "car": {
+    "bo_sot": 13,
+    "gt": 221,
+    "nham_lop": 3,
+    "pred": 303,
+    "bao_sai": 98
+   },
+   "motorcycle": {
+    "bo_sot": 31,
+    "gt": 226,
+    "nham_lop": 0,
+    "pred": 287,
+    "bao_sai": 92
+   },
+   "truck": {
+    "bo_sot": 17,
+    "gt": 45,
+    "nham_lop": 15,
+    "pred": 32,
+    "bao_sai": 19
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 16,
+    "nham_lop": 1,
+    "pred": 15,
+    "bao_sai": 3
+   }
+  },
+  "C103_06": {
+   "car": {
+    "bo_sot": 10,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 5,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 15,
+    "gt": 24,
+    "nham_lop": 0,
+    "pred": 12,
+    "bao_sai": 3
+   },
+   "truck": {
+    "bo_sot": 0,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C106_09": {
+   "car": {
+    "bo_sot": 4,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C114_09": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 25,
+    "nham_lop": 0,
+    "pred": 25,
+    "bao_sai": 6
+   },
+   "truck": {
+    "bo_sot": 9,
+    "gt": 16,
+    "nham_lop": 4,
+    "pred": 3,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 18,
+    "gt": 37,
+    "nham_lop": 0,
+    "pred": 28,
+    "bao_sai": 9
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C120_09": {
+   "car": {
+    "bo_sot": 12,
+    "gt": 29,
+    "nham_lop": 0,
+    "pred": 25,
+    "bao_sai": 8
+   },
+   "motorcycle": {
+    "bo_sot": 4,
+    "gt": 11,
+    "nham_lop": 3,
+    "pred": 11,
+    "bao_sai": 7
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 1,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C128_07": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 14,
+    "nham_lop": 0,
+    "pred": 9,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 10,
+    "gt": 13,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C133_06": {
+   "bus": {
+    "bo_sot": 1,
+    "gt": 5,
+    "nham_lop": 2,
+    "pred": 3,
+    "bao_sai": 1
+   },
+   "car": {
+    "bo_sot": 13,
+    "gt": 108,
+    "nham_lop": 0,
+    "pred": 138,
+    "bao_sai": 43
+   },
+   "motorcycle": {
+    "bo_sot": 47,
+    "gt": 145,
+    "nham_lop": 0,
+    "pred": 146,
+    "bao_sai": 48
+   },
+   "truck": {
+    "bo_sot": 29,
+    "gt": 42,
+    "nham_lop": 10,
+    "pred": 9,
+    "bao_sai": 6
+   }
+  },
+  "C136_09": {
+   "car": {
+    "bo_sot": 11,
+    "gt": 146,
+    "nham_lop": 0,
+    "pred": 179,
+    "bao_sai": 44
+   },
+   "motorcycle": {
+    "bo_sot": 45,
+    "gt": 262,
+    "nham_lop": 0,
+    "pred": 280,
+    "bao_sai": 63
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 12,
+    "nham_lop": 2,
+    "pred": 8,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 5,
+    "gt": 22,
+    "nham_lop": 10,
+    "pred": 8,
+    "bao_sai": 1
+   }
+  },
+  "C137_14": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 80,
+    "nham_lop": 0,
+    "pred": 98,
+    "bao_sai": 24
+   },
+   "motorcycle": {
+    "bo_sot": 43,
+    "gt": 174,
+    "nham_lop": 0,
+    "pred": 184,
+    "bao_sai": 53
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 12,
+    "nham_lop": 1,
+    "pred": 7,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 12,
+    "gt": 19,
+    "nham_lop": 5,
+    "pred": 5,
+    "bao_sai": 3
+   }
+  },
+  "C140_13": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 106,
+    "nham_lop": 0,
+    "pred": 123,
+    "bao_sai": 23
+   },
+   "motorcycle": {
+    "bo_sot": 42,
+    "gt": 202,
+    "nham_lop": 0,
+    "pred": 185,
+    "bao_sai": 25
+   },
+   "truck": {
+    "bo_sot": 9,
+    "gt": 19,
+    "nham_lop": 4,
+    "pred": 8,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 18,
+    "nham_lop": 1,
+    "pred": 14,
+    "bao_sai": 2
+   }
+  },
+  "C186_14": {
+   "car": {
+    "bo_sot": 8,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 10,
+    "bao_sai": 6
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C188_07": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C191_13": {
+   "car": {
+    "bo_sot": 28,
+    "gt": 129,
+    "nham_lop": 1,
+    "pred": 132,
+    "bao_sai": 32
+   },
+   "truck": {
+    "bo_sot": 29,
+    "gt": 65,
+    "nham_lop": 10,
+    "pred": 30,
+    "bao_sai": 4
+   },
+   "motorcycle": {
+    "bo_sot": 32,
+    "gt": 125,
+    "nham_lop": 0,
+    "pred": 102,
+    "bao_sai": 9
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C192_11": {
+   "car": {
+    "bo_sot": 16,
+    "gt": 129,
+    "nham_lop": 3,
+    "pred": 149,
+    "bao_sai": 39
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 25,
+    "nham_lop": 2,
+    "pred": 21,
+    "bao_sai": 3
+   },
+   "motorcycle": {
+    "bo_sot": 30,
+    "gt": 186,
+    "nham_lop": 9,
+    "pred": 180,
+    "bao_sai": 33
+   },
+   "truck": {
+    "bo_sot": 13,
+    "gt": 27,
+    "nham_lop": 5,
+    "pred": 12,
+    "bao_sai": 3
+   }
+  },
+  "C193_13": {
+   "motorcycle": {
+    "bo_sot": 17,
+    "gt": 127,
+    "nham_lop": 0,
+    "pred": 166,
+    "bao_sai": 56
+   },
+   "car": {
+    "bo_sot": 10,
+    "gt": 91,
+    "nham_lop": 0,
+    "pred": 121,
+    "bao_sai": 40
+   },
+   "truck": {
+    "bo_sot": 11,
+    "gt": 36,
+    "nham_lop": 5,
+    "pred": 21,
+    "bao_sai": 1
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 8,
+    "nham_lop": 0,
+    "pred": 8,
+    "bao_sai": 2
+   }
+  }
+ },
+ "YOLOv8s (fine-tune)": {
+  "C040_08": {
+   "car": {
+    "bo_sot": 9,
+    "gt": 111,
+    "nham_lop": 0,
+    "pred": 121,
+    "bao_sai": 19
+   },
+   "motorcycle": {
+    "bo_sot": 30,
+    "gt": 153,
+    "nham_lop": 0,
+    "pred": 139,
+    "bao_sai": 16
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 7,
+    "nham_lop": 1,
+    "pred": 4,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 1
+   }
+  },
+  "C043_08": {
+   "car": {
+    "bo_sot": 0,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 4,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 4,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C054_07": {
+   "motorcycle": {
+    "bo_sot": 15,
+    "gt": 129,
+    "nham_lop": 0,
+    "pred": 138,
+    "bao_sai": 24
+   },
+   "car": {
+    "bo_sot": 4,
+    "gt": 39,
+    "nham_lop": 0,
+    "pred": 48,
+    "bao_sai": 13
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 11,
+    "nham_lop": 3,
+    "pred": 6,
+    "bao_sai": 1
+   },
+   "bus": {
+    "bo_sot": 6,
+    "gt": 13,
+    "nham_lop": 1,
+    "pred": 9,
+    "bao_sai": 3
+   }
+  },
+  "C069_09": {
+   "car": {
+    "bo_sot": 15,
+    "gt": 21,
+    "nham_lop": 0,
+    "pred": 7,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 0,
+    "gt": 4,
+    "nham_lop": 0,
+    "pred": 4,
+    "bao_sai": 0
+   }
+  },
+  "C070_10": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 9,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 0,
+    "gt": 0,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 3
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C079_06": {
+   "car": {
+    "bo_sot": 24,
+    "gt": 127,
+    "nham_lop": 2,
+    "pred": 123,
+    "bao_sai": 22
+   },
+   "motorcycle": {
+    "bo_sot": 19,
+    "gt": 55,
+    "nham_lop": 1,
+    "pred": 41,
+    "bao_sai": 6
+   },
+   "truck": {
+    "bo_sot": 8,
+    "gt": 23,
+    "nham_lop": 7,
+    "pred": 9,
+    "bao_sai": 1
+   },
+   "bus": {
+    "bo_sot": 6,
+    "gt": 12,
+    "nham_lop": 2,
+    "pred": 5,
+    "bao_sai": 1
+   }
+  },
+  "C094_09": {
+   "car": {
+    "bo_sot": 9,
+    "gt": 152,
+    "nham_lop": 1,
+    "pred": 184,
+    "bao_sai": 42
+   },
+   "truck": {
+    "bo_sot": 11,
+    "gt": 33,
+    "nham_lop": 5,
+    "pred": 20,
+    "bao_sai": 3
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 14,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 43,
+    "gt": 247,
+    "nham_lop": 0,
+    "pred": 306,
+    "bao_sai": 102
+   }
+  },
+  "C095_12": {
+   "car": {
+    "bo_sot": 11,
+    "gt": 142,
+    "nham_lop": 0,
+    "pred": 185,
+    "bao_sai": 54
+   },
+   "motorcycle": {
+    "bo_sot": 28,
+    "gt": 210,
+    "nham_lop": 3,
+    "pred": 240,
+    "bao_sai": 61
+   },
+   "truck": {
+    "bo_sot": 7,
+    "gt": 19,
+    "nham_lop": 7,
+    "pred": 16,
+    "bao_sai": 11
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 8,
+    "nham_lop": 2,
+    "pred": 3,
+    "bao_sai": 0
+   }
+  },
+  "C101_07": {
+   "car": {
+    "bo_sot": 7,
+    "gt": 221,
+    "nham_lop": 1,
+    "pred": 366,
+    "bao_sai": 153
+   },
+   "motorcycle": {
+    "bo_sot": 36,
+    "gt": 226,
+    "nham_lop": 0,
+    "pred": 290,
+    "bao_sai": 100
+   },
+   "truck": {
+    "bo_sot": 17,
+    "gt": 45,
+    "nham_lop": 15,
+    "pred": 25,
+    "bao_sai": 12
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 16,
+    "nham_lop": 1,
+    "pred": 18,
+    "bao_sai": 5
+   }
+  },
+  "C103_06": {
+   "car": {
+    "bo_sot": 11,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 7,
+    "bao_sai": 3
+   },
+   "motorcycle": {
+    "bo_sot": 15,
+    "gt": 24,
+    "nham_lop": 0,
+    "pred": 11,
+    "bao_sai": 2
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 3,
+    "nham_lop": 2,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C106_09": {
+   "car": {
+    "bo_sot": 3,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C114_09": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 25,
+    "nham_lop": 0,
+    "pred": 33,
+    "bao_sai": 14
+   },
+   "truck": {
+    "bo_sot": 8,
+    "gt": 16,
+    "nham_lop": 6,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 18,
+    "gt": 37,
+    "nham_lop": 1,
+    "pred": 27,
+    "bao_sai": 9
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 3,
+    "nham_lop": 2,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C120_09": {
+   "car": {
+    "bo_sot": 10,
+    "gt": 29,
+    "nham_lop": 2,
+    "pred": 25,
+    "bao_sai": 8
+   },
+   "motorcycle": {
+    "bo_sot": 7,
+    "gt": 11,
+    "nham_lop": 0,
+    "pred": 12,
+    "bao_sai": 8
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 1,
+    "bao_sai": 1
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C128_07": {
+   "car": {
+    "bo_sot": 4,
+    "gt": 14,
+    "nham_lop": 0,
+    "pred": 14,
+    "bao_sai": 4
+   },
+   "motorcycle": {
+    "bo_sot": 5,
+    "gt": 13,
+    "nham_lop": 2,
+    "pred": 10,
+    "bao_sai": 4
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C133_06": {
+   "bus": {
+    "bo_sot": 2,
+    "gt": 5,
+    "nham_lop": 1,
+    "pred": 3,
+    "bao_sai": 1
+   },
+   "car": {
+    "bo_sot": 16,
+    "gt": 108,
+    "nham_lop": 4,
+    "pred": 129,
+    "bao_sai": 41
+   },
+   "motorcycle": {
+    "bo_sot": 55,
+    "gt": 145,
+    "nham_lop": 0,
+    "pred": 137,
+    "bao_sai": 47
+   },
+   "truck": {
+    "bo_sot": 28,
+    "gt": 42,
+    "nham_lop": 8,
+    "pred": 11,
+    "bao_sai": 5
+   }
+  },
+  "C136_09": {
+   "car": {
+    "bo_sot": 7,
+    "gt": 146,
+    "nham_lop": 0,
+    "pred": 218,
+    "bao_sai": 79
+   },
+   "motorcycle": {
+    "bo_sot": 43,
+    "gt": 262,
+    "nham_lop": 0,
+    "pred": 298,
+    "bao_sai": 79
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 12,
+    "nham_lop": 5,
+    "pred": 6,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 5,
+    "gt": 22,
+    "nham_lop": 9,
+    "pred": 10,
+    "bao_sai": 2
+   }
+  },
+  "C137_14": {
+   "motorcycle": {
+    "bo_sot": 26,
+    "gt": 174,
+    "nham_lop": 0,
+    "pred": 253,
+    "bao_sai": 105
+   },
+   "car": {
+    "bo_sot": 4,
+    "gt": 80,
+    "nham_lop": 0,
+    "pred": 134,
+    "bao_sai": 58
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 12,
+    "nham_lop": 1,
+    "pred": 12,
+    "bao_sai": 3
+   },
+   "truck": {
+    "bo_sot": 11,
+    "gt": 19,
+    "nham_lop": 4,
+    "pred": 9,
+    "bao_sai": 5
+   }
+  },
+  "C140_13": {
+   "car": {
+    "bo_sot": 9,
+    "gt": 106,
+    "nham_lop": 0,
+    "pred": 136,
+    "bao_sai": 39
+   },
+   "motorcycle": {
+    "bo_sot": 51,
+    "gt": 202,
+    "nham_lop": 0,
+    "pred": 175,
+    "bao_sai": 24
+   },
+   "truck": {
+    "bo_sot": 9,
+    "gt": 19,
+    "nham_lop": 7,
+    "pred": 4,
+    "bao_sai": 1
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 18,
+    "nham_lop": 2,
+    "pred": 20,
+    "bao_sai": 7
+   }
+  },
+  "C186_14": {
+   "car": {
+    "bo_sot": 8,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 6,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 1,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C188_07": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 0,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 3
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C191_13": {
+   "car": {
+    "bo_sot": 26,
+    "gt": 129,
+    "nham_lop": 3,
+    "pred": 135,
+    "bao_sai": 35
+   },
+   "truck": {
+    "bo_sot": 26,
+    "gt": 65,
+    "nham_lop": 10,
+    "pred": 31,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 35,
+    "gt": 125,
+    "nham_lop": 0,
+    "pred": 105,
+    "bao_sai": 15
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 1,
+    "pred": 4,
+    "bao_sai": 4
+   }
+  },
+  "C192_11": {
+   "car": {
+    "bo_sot": 17,
+    "gt": 129,
+    "nham_lop": 1,
+    "pred": 150,
+    "bao_sai": 39
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 25,
+    "nham_lop": 1,
+    "pred": 20,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 30,
+    "gt": 186,
+    "nham_lop": 9,
+    "pred": 187,
+    "bao_sai": 40
+   },
+   "truck": {
+    "bo_sot": 13,
+    "gt": 27,
+    "nham_lop": 4,
+    "pred": 15,
+    "bao_sai": 5
+   }
+  },
+  "C193_13": {
+   "motorcycle": {
+    "bo_sot": 11,
+    "gt": 127,
+    "nham_lop": 0,
+    "pred": 171,
+    "bao_sai": 55
+   },
+   "car": {
+    "bo_sot": 9,
+    "gt": 91,
+    "nham_lop": 0,
+    "pred": 130,
+    "bao_sai": 48
+   },
+   "truck": {
+    "bo_sot": 15,
+    "gt": 36,
+    "nham_lop": 8,
+    "pred": 15,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 8,
+    "nham_lop": 1,
+    "pred": 7,
+    "bao_sai": 1
+   }
+  }
+ },
+ "YOLO11s (fine-tune)": {
+  "C040_08": {
+   "car": {
+    "bo_sot": 4,
+    "gt": 111,
+    "nham_lop": 0,
+    "pred": 130,
+    "bao_sai": 23
+   },
+   "motorcycle": {
+    "bo_sot": 21,
+    "gt": 153,
+    "nham_lop": 0,
+    "pred": 170,
+    "bao_sai": 38
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 7,
+    "nham_lop": 2,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 1
+   }
+  },
+  "C043_08": {
+   "car": {
+    "bo_sot": 0,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 6,
+    "bao_sai": 4
+   },
+   "motorcycle": {
+    "bo_sot": 4,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C054_07": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 39,
+    "nham_lop": 0,
+    "pred": 46,
+    "bao_sai": 12
+   },
+   "motorcycle": {
+    "bo_sot": 10,
+    "gt": 129,
+    "nham_lop": 0,
+    "pred": 149,
+    "bao_sai": 30
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 11,
+    "nham_lop": 4,
+    "pred": 6,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 13,
+    "nham_lop": 3,
+    "pred": 7,
+    "bao_sai": 2
+   }
+  },
+  "C069_09": {
+   "car": {
+    "bo_sot": 13,
+    "gt": 21,
+    "nham_lop": 0,
+    "pred": 8,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 1,
+    "gt": 4,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 0
+   }
+  },
+  "C070_10": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 9,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C079_06": {
+   "motorcycle": {
+    "bo_sot": 21,
+    "gt": 55,
+    "nham_lop": 0,
+    "pred": 44,
+    "bao_sai": 10
+   },
+   "car": {
+    "bo_sot": 25,
+    "gt": 127,
+    "nham_lop": 0,
+    "pred": 119,
+    "bao_sai": 17
+   },
+   "truck": {
+    "bo_sot": 9,
+    "gt": 23,
+    "nham_lop": 8,
+    "pred": 6,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 9,
+    "bao_sai": 2
+   }
+  },
+  "C094_09": {
+   "truck": {
+    "bo_sot": 12,
+    "gt": 33,
+    "nham_lop": 4,
+    "pred": 22,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 13,
+    "bao_sai": 1
+   },
+   "car": {
+    "bo_sot": 9,
+    "gt": 152,
+    "nham_lop": 2,
+    "pred": 186,
+    "bao_sai": 45
+   },
+   "motorcycle": {
+    "bo_sot": 29,
+    "gt": 247,
+    "nham_lop": 0,
+    "pred": 356,
+    "bao_sai": 138
+   }
+  },
+  "C095_12": {
+   "car": {
+    "bo_sot": 12,
+    "gt": 142,
+    "nham_lop": 1,
+    "pred": 179,
+    "bao_sai": 50
+   },
+   "motorcycle": {
+    "bo_sot": 21,
+    "gt": 210,
+    "nham_lop": 3,
+    "pred": 247,
+    "bao_sai": 61
+   },
+   "truck": {
+    "bo_sot": 7,
+    "gt": 19,
+    "nham_lop": 6,
+    "pred": 16,
+    "bao_sai": 10
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 8,
+    "nham_lop": 2,
+    "pred": 4,
+    "bao_sai": 0
+   }
+  },
+  "C101_07": {
+   "car": {
+    "bo_sot": 10,
+    "gt": 221,
+    "nham_lop": 3,
+    "pred": 320,
+    "bao_sai": 112
+   },
+   "truck": {
+    "bo_sot": 16,
+    "gt": 45,
+    "nham_lop": 15,
+    "pred": 27,
+    "bao_sai": 13
+   },
+   "motorcycle": {
+    "bo_sot": 26,
+    "gt": 226,
+    "nham_lop": 0,
+    "pred": 299,
+    "bao_sai": 99
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 16,
+    "nham_lop": 1,
+    "pred": 13,
+    "bao_sai": 3
+   }
+  },
+  "C103_06": {
+   "car": {
+    "bo_sot": 12,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 5,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 18,
+    "gt": 24,
+    "nham_lop": 0,
+    "pred": 9,
+    "bao_sai": 3
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 2,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C106_09": {
+   "car": {
+    "bo_sot": 4,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C114_09": {
+   "car": {
+    "bo_sot": 7,
+    "gt": 25,
+    "nham_lop": 0,
+    "pred": 31,
+    "bao_sai": 13
+   },
+   "truck": {
+    "bo_sot": 8,
+    "gt": 16,
+    "nham_lop": 6,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 23,
+    "gt": 37,
+    "nham_lop": 0,
+    "pred": 21,
+    "bao_sai": 7
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C120_09": {
+   "car": {
+    "bo_sot": 11,
+    "gt": 29,
+    "nham_lop": 0,
+    "pred": 22,
+    "bao_sai": 4
+   },
+   "motorcycle": {
+    "bo_sot": 10,
+    "gt": 11,
+    "nham_lop": 0,
+    "pred": 10,
+    "bao_sai": 9
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 1,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C128_07": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 14,
+    "nham_lop": 0,
+    "pred": 11,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 8,
+    "gt": 13,
+    "nham_lop": 0,
+    "pred": 6,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C133_06": {
+   "bus": {
+    "bo_sot": 2,
+    "gt": 5,
+    "nham_lop": 1,
+    "pred": 3,
+    "bao_sai": 1
+   },
+   "car": {
+    "bo_sot": 21,
+    "gt": 108,
+    "nham_lop": 1,
+    "pred": 130,
+    "bao_sai": 44
+   },
+   "motorcycle": {
+    "bo_sot": 50,
+    "gt": 145,
+    "nham_lop": 0,
+    "pred": 146,
+    "bao_sai": 51
+   },
+   "truck": {
+    "bo_sot": 31,
+    "gt": 42,
+    "nham_lop": 7,
+    "pred": 12,
+    "bao_sai": 8
+   }
+  },
+  "C136_09": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 146,
+    "nham_lop": 1,
+    "pred": 200,
+    "bao_sai": 60
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 12,
+    "nham_lop": 3,
+    "pred": 7,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 35,
+    "gt": 262,
+    "nham_lop": 1,
+    "pred": 303,
+    "bao_sai": 77
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 22,
+    "nham_lop": 10,
+    "pred": 11,
+    "bao_sai": 3
+   }
+  },
+  "C137_14": {
+   "car": {
+    "bo_sot": 4,
+    "gt": 80,
+    "nham_lop": 0,
+    "pred": 122,
+    "bao_sai": 46
+   },
+   "motorcycle": {
+    "bo_sot": 19,
+    "gt": 174,
+    "nham_lop": 0,
+    "pred": 253,
+    "bao_sai": 98
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 12,
+    "nham_lop": 1,
+    "pred": 10,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 10,
+    "gt": 19,
+    "nham_lop": 5,
+    "pred": 7,
+    "bao_sai": 3
+   }
+  },
+  "C140_13": {
+   "car": {
+    "bo_sot": 8,
+    "gt": 106,
+    "nham_lop": 0,
+    "pred": 135,
+    "bao_sai": 37
+   },
+   "motorcycle": {
+    "bo_sot": 34,
+    "gt": 202,
+    "nham_lop": 0,
+    "pred": 204,
+    "bao_sai": 36
+   },
+   "truck": {
+    "bo_sot": 8,
+    "gt": 19,
+    "nham_lop": 5,
+    "pred": 8,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 18,
+    "nham_lop": 3,
+    "pred": 12,
+    "bao_sai": 1
+   }
+  },
+  "C186_14": {
+   "car": {
+    "bo_sot": 7,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 8,
+    "bao_sai": 3
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C188_07": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C191_13": {
+   "car": {
+    "bo_sot": 25,
+    "gt": 129,
+    "nham_lop": 0,
+    "pred": 135,
+    "bao_sai": 31
+   },
+   "truck": {
+    "bo_sot": 27,
+    "gt": 65,
+    "nham_lop": 10,
+    "pred": 31,
+    "bao_sai": 3
+   },
+   "motorcycle": {
+    "bo_sot": 28,
+    "gt": 125,
+    "nham_lop": 0,
+    "pred": 111,
+    "bao_sai": 14
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 1,
+    "pred": 2,
+    "bao_sai": 2
+   }
+  },
+  "C192_11": {
+   "car": {
+    "bo_sot": 16,
+    "gt": 129,
+    "nham_lop": 2,
+    "pred": 152,
+    "bao_sai": 41
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 25,
+    "nham_lop": 0,
+    "pred": 24,
+    "bao_sai": 3
+   },
+   "motorcycle": {
+    "bo_sot": 23,
+    "gt": 186,
+    "nham_lop": 10,
+    "pred": 188,
+    "bao_sai": 35
+   },
+   "truck": {
+    "bo_sot": 12,
+    "gt": 27,
+    "nham_lop": 5,
+    "pred": 10,
+    "bao_sai": 0
+   }
+  },
+  "C193_13": {
+   "motorcycle": {
+    "bo_sot": 14,
+    "gt": 127,
+    "nham_lop": 0,
+    "pred": 191,
+    "bao_sai": 78
+   },
+   "car": {
+    "bo_sot": 13,
+    "gt": 91,
+    "nham_lop": 2,
+    "pred": 125,
+    "bao_sai": 49
+   },
+   "truck": {
+    "bo_sot": 10,
+    "gt": 36,
+    "nham_lop": 6,
+    "pred": 25,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 8,
+    "nham_lop": 1,
+    "pred": 7,
+    "bao_sai": 1
+   }
+  }
+ },
+ "YOLO26n (fine-tune)": {
+  "C040_08": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 111,
+    "nham_lop": 0,
+    "pred": 122,
+    "bao_sai": 17
+   },
+   "motorcycle": {
+    "bo_sot": 17,
+    "gt": 153,
+    "nham_lop": 0,
+    "pred": 187,
+    "bao_sai": 51
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 7,
+    "nham_lop": 1,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C043_08": {
+   "car": {
+    "bo_sot": 0,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 6,
+    "bao_sai": 4
+   },
+   "motorcycle": {
+    "bo_sot": 4,
+    "gt": 6,
+    "nham_lop": 2,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C054_07": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 39,
+    "nham_lop": 0,
+    "pred": 41,
+    "bao_sai": 7
+   },
+   "motorcycle": {
+    "bo_sot": 17,
+    "gt": 129,
+    "nham_lop": 0,
+    "pred": 135,
+    "bao_sai": 23
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 13,
+    "nham_lop": 3,
+    "pred": 6,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 11,
+    "nham_lop": 4,
+    "pred": 7,
+    "bao_sai": 2
+   }
+  },
+  "C069_09": {
+   "car": {
+    "bo_sot": 18,
+    "gt": 21,
+    "nham_lop": 0,
+    "pred": 9,
+    "bao_sai": 6
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 4,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 1
+   }
+  },
+  "C070_10": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 9,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C079_06": {
+   "motorcycle": {
+    "bo_sot": 17,
+    "gt": 55,
+    "nham_lop": 0,
+    "pred": 44,
+    "bao_sai": 6
+   },
+   "car": {
+    "bo_sot": 26,
+    "gt": 127,
+    "nham_lop": 2,
+    "pred": 113,
+    "bao_sai": 14
+   },
+   "truck": {
+    "bo_sot": 12,
+    "gt": 23,
+    "nham_lop": 4,
+    "pred": 11,
+    "bao_sai": 4
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 7,
+    "bao_sai": 0
+   }
+  },
+  "C094_09": {
+   "truck": {
+    "bo_sot": 12,
+    "gt": 33,
+    "nham_lop": 5,
+    "pred": 21,
+    "bao_sai": 5
+   },
+   "car": {
+    "bo_sot": 17,
+    "gt": 152,
+    "nham_lop": 3,
+    "pred": 168,
+    "bao_sai": 36
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 13,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 47,
+    "gt": 247,
+    "nham_lop": 0,
+    "pred": 288,
+    "bao_sai": 88
+   }
+  },
+  "C095_12": {
+   "car": {
+    "bo_sot": 14,
+    "gt": 142,
+    "nham_lop": 0,
+    "pred": 177,
+    "bao_sai": 49
+   },
+   "motorcycle": {
+    "bo_sot": 30,
+    "gt": 210,
+    "nham_lop": 4,
+    "pred": 218,
+    "bao_sai": 42
+   },
+   "truck": {
+    "bo_sot": 8,
+    "gt": 19,
+    "nham_lop": 5,
+    "pred": 11,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 8,
+    "nham_lop": 2,
+    "pred": 2,
+    "bao_sai": 0
+   }
+  },
+  "C101_07": {
+   "motorcycle": {
+    "bo_sot": 45,
+    "gt": 226,
+    "nham_lop": 0,
+    "pred": 226,
+    "bao_sai": 45
+   },
+   "car": {
+    "bo_sot": 11,
+    "gt": 221,
+    "nham_lop": 0,
+    "pred": 337,
+    "bao_sai": 127
+   },
+   "truck": {
+    "bo_sot": 16,
+    "gt": 45,
+    "nham_lop": 19,
+    "pred": 21,
+    "bao_sai": 11
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 16,
+    "nham_lop": 2,
+    "pred": 12,
+    "bao_sai": 2
+   }
+  },
+  "C103_06": {
+   "car": {
+    "bo_sot": 10,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 9,
+    "bao_sai": 4
+   },
+   "motorcycle": {
+    "bo_sot": 15,
+    "gt": 24,
+    "nham_lop": 1,
+    "pred": 13,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 2,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 3,
+    "nham_lop": 2,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C106_09": {
+   "car": {
+    "bo_sot": 3,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 1,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C114_09": {
+   "car": {
+    "bo_sot": 13,
+    "gt": 25,
+    "nham_lop": 0,
+    "pred": 20,
+    "bao_sai": 8
+   },
+   "truck": {
+    "bo_sot": 13,
+    "gt": 16,
+    "nham_lop": 2,
+    "pred": 2,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 20,
+    "gt": 37,
+    "nham_lop": 2,
+    "pred": 18,
+    "bao_sai": 3
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C120_09": {
+   "car": {
+    "bo_sot": 11,
+    "gt": 29,
+    "nham_lop": 1,
+    "pred": 24,
+    "bao_sai": 7
+   },
+   "motorcycle": {
+    "bo_sot": 6,
+    "gt": 11,
+    "nham_lop": 2,
+    "pred": 6,
+    "bao_sai": 3
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 1,
+    "bao_sai": 1
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C128_07": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 14,
+    "nham_lop": 0,
+    "pred": 10,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 6,
+    "gt": 13,
+    "nham_lop": 0,
+    "pred": 7,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C133_06": {
+   "car": {
+    "bo_sot": 12,
+    "gt": 108,
+    "nham_lop": 4,
+    "pred": 135,
+    "bao_sai": 43
+   },
+   "motorcycle": {
+    "bo_sot": 44,
+    "gt": 145,
+    "nham_lop": 0,
+    "pred": 147,
+    "bao_sai": 46
+   },
+   "truck": {
+    "bo_sot": 28,
+    "gt": 42,
+    "nham_lop": 8,
+    "pred": 13,
+    "bao_sai": 7
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   }
+  },
+  "C136_09": {
+   "car": {
+    "bo_sot": 15,
+    "gt": 146,
+    "nham_lop": 0,
+    "pred": 173,
+    "bao_sai": 42
+   },
+   "motorcycle": {
+    "bo_sot": 53,
+    "gt": 262,
+    "nham_lop": 0,
+    "pred": 261,
+    "bao_sai": 52
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 12,
+    "nham_lop": 3,
+    "pred": 9,
+    "bao_sai": 2
+   },
+   "truck": {
+    "bo_sot": 6,
+    "gt": 22,
+    "nham_lop": 11,
+    "pred": 8,
+    "bao_sai": 3
+   }
+  },
+  "C137_14": {
+   "motorcycle": {
+    "bo_sot": 25,
+    "gt": 174,
+    "nham_lop": 0,
+    "pred": 215,
+    "bao_sai": 66
+   },
+   "car": {
+    "bo_sot": 7,
+    "gt": 80,
+    "nham_lop": 0,
+    "pred": 111,
+    "bao_sai": 38
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 12,
+    "nham_lop": 1,
+    "pred": 7,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 12,
+    "gt": 19,
+    "nham_lop": 6,
+    "pred": 4,
+    "bao_sai": 3
+   }
+  },
+  "C140_13": {
+   "car": {
+    "bo_sot": 8,
+    "gt": 106,
+    "nham_lop": 1,
+    "pred": 122,
+    "bao_sai": 25
+   },
+   "motorcycle": {
+    "bo_sot": 48,
+    "gt": 202,
+    "nham_lop": 0,
+    "pred": 176,
+    "bao_sai": 22
+   },
+   "truck": {
+    "bo_sot": 9,
+    "gt": 19,
+    "nham_lop": 6,
+    "pred": 4,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 18,
+    "nham_lop": 3,
+    "pred": 10,
+    "bao_sai": 0
+   }
+  },
+  "C186_14": {
+   "car": {
+    "bo_sot": 10,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 4,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 0,
+    "gt": 2,
+    "nham_lop": 1,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C188_07": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C191_13": {
+   "car": {
+    "bo_sot": 41,
+    "gt": 129,
+    "nham_lop": 2,
+    "pred": 106,
+    "bao_sai": 20
+   },
+   "truck": {
+    "bo_sot": 24,
+    "gt": 65,
+    "nham_lop": 12,
+    "pred": 32,
+    "bao_sai": 3
+   },
+   "motorcycle": {
+    "bo_sot": 32,
+    "gt": 125,
+    "nham_lop": 0,
+    "pred": 103,
+    "bao_sai": 10
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 1,
+    "pred": 2,
+    "bao_sai": 2
+   }
+  },
+  "C192_11": {
+   "bus": {
+    "bo_sot": 8,
+    "gt": 25,
+    "nham_lop": 3,
+    "pred": 14,
+    "bao_sai": 0
+   },
+   "car": {
+    "bo_sot": 19,
+    "gt": 129,
+    "nham_lop": 0,
+    "pred": 154,
+    "bao_sai": 44
+   },
+   "motorcycle": {
+    "bo_sot": 38,
+    "gt": 186,
+    "nham_lop": 8,
+    "pred": 175,
+    "bao_sai": 35
+   },
+   "truck": {
+    "bo_sot": 14,
+    "gt": 27,
+    "nham_lop": 7,
+    "pred": 9,
+    "bao_sai": 3
+   }
+  },
+  "C193_13": {
+   "motorcycle": {
+    "bo_sot": 16,
+    "gt": 127,
+    "nham_lop": 0,
+    "pred": 153,
+    "bao_sai": 42
+   },
+   "car": {
+    "bo_sot": 15,
+    "gt": 91,
+    "nham_lop": 0,
+    "pred": 104,
+    "bao_sai": 28
+   },
+   "truck": {
+    "bo_sot": 15,
+    "gt": 36,
+    "nham_lop": 8,
+    "pred": 13,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 8,
+    "nham_lop": 0,
+    "pred": 5,
+    "bao_sai": 0
+   }
+  }
+ },
+ "RT-DETR-l (fine-tune)": {
+  "C040_08": {
+   "car": {
+    "bo_sot": 23,
+    "gt": 111,
+    "nham_lop": 0,
+    "pred": 113,
+    "bao_sai": 25
+   },
+   "motorcycle": {
+    "bo_sot": 38,
+    "gt": 153,
+    "nham_lop": 0,
+    "pred": 195,
+    "bao_sai": 80
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 7,
+    "nham_lop": 2,
+    "pred": 4,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C043_08": {
+   "car": {
+    "bo_sot": 0,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 4,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 1
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C054_07": {
+   "car": {
+    "bo_sot": 8,
+    "gt": 39,
+    "nham_lop": 0,
+    "pred": 48,
+    "bao_sai": 17
+   },
+   "motorcycle": {
+    "bo_sot": 31,
+    "gt": 129,
+    "nham_lop": 1,
+    "pred": 160,
+    "bao_sai": 63
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 11,
+    "nham_lop": 2,
+    "pred": 11,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 13,
+    "nham_lop": 4,
+    "pred": 10,
+    "bao_sai": 4
+   }
+  },
+  "C069_09": {
+   "car": {
+    "bo_sot": 15,
+    "gt": 21,
+    "nham_lop": 1,
+    "pred": 5,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 0,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 1,
+    "gt": 4,
+    "nham_lop": 0,
+    "pred": 4,
+    "bao_sai": 1
+   }
+  },
+  "C070_10": {
+   "car": {
+    "bo_sot": 8,
+    "gt": 9,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 1
+   }
+  },
+  "C079_06": {
+   "car": {
+    "bo_sot": 42,
+    "gt": 127,
+    "nham_lop": 2,
+    "pred": 113,
+    "bao_sai": 30
+   },
+   "motorcycle": {
+    "bo_sot": 25,
+    "gt": 55,
+    "nham_lop": 0,
+    "pred": 52,
+    "bao_sai": 22
+   },
+   "truck": {
+    "bo_sot": 11,
+    "gt": 23,
+    "nham_lop": 6,
+    "pred": 21,
+    "bao_sai": 15
+   },
+   "bus": {
+    "bo_sot": 6,
+    "gt": 12,
+    "nham_lop": 2,
+    "pred": 6,
+    "bao_sai": 2
+   }
+  },
+  "C094_09": {
+   "car": {
+    "bo_sot": 57,
+    "gt": 152,
+    "nham_lop": 0,
+    "pred": 137,
+    "bao_sai": 42
+   },
+   "truck": {
+    "bo_sot": 14,
+    "gt": 33,
+    "nham_lop": 4,
+    "pred": 17,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 15,
+    "nham_lop": 1,
+    "pred": 16,
+    "bao_sai": 4
+   },
+   "motorcycle": {
+    "bo_sot": 115,
+    "gt": 247,
+    "nham_lop": 0,
+    "pred": 260,
+    "bao_sai": 128
+   }
+  },
+  "C095_12": {
+   "car": {
+    "bo_sot": 35,
+    "gt": 142,
+    "nham_lop": 1,
+    "pred": 183,
+    "bao_sai": 77
+   },
+   "motorcycle": {
+    "bo_sot": 73,
+    "gt": 210,
+    "nham_lop": 3,
+    "pred": 225,
+    "bao_sai": 91
+   },
+   "truck": {
+    "bo_sot": 8,
+    "gt": 19,
+    "nham_lop": 4,
+    "pred": 21,
+    "bao_sai": 14
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 8,
+    "nham_lop": 0,
+    "pred": 6,
+    "bao_sai": 1
+   }
+  },
+  "C101_07": {
+   "truck": {
+    "bo_sot": 24,
+    "gt": 45,
+    "nham_lop": 6,
+    "pred": 25,
+    "bao_sai": 10
+   },
+   "car": {
+    "bo_sot": 51,
+    "gt": 221,
+    "nham_lop": 0,
+    "pred": 309,
+    "bao_sai": 139
+   },
+   "motorcycle": {
+    "bo_sot": 100,
+    "gt": 226,
+    "nham_lop": 0,
+    "pred": 211,
+    "bao_sai": 85
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 16,
+    "nham_lop": 1,
+    "pred": 17,
+    "bao_sai": 7
+   }
+  },
+  "C103_06": {
+   "car": {
+    "bo_sot": 12,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 13,
+    "gt": 24,
+    "nham_lop": 0,
+    "pred": 21,
+    "bao_sai": 10
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C106_09": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 11,
+    "bao_sai": 11
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C114_09": {
+   "truck": {
+    "bo_sot": 9,
+    "gt": 16,
+    "nham_lop": 3,
+    "pred": 8,
+    "bao_sai": 4
+   },
+   "car": {
+    "bo_sot": 8,
+    "gt": 25,
+    "nham_lop": 1,
+    "pred": 24,
+    "bao_sai": 8
+   },
+   "motorcycle": {
+    "bo_sot": 23,
+    "gt": 37,
+    "nham_lop": 0,
+    "pred": 20,
+    "bao_sai": 6
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 1
+   }
+  },
+  "C120_09": {
+   "car": {
+    "bo_sot": 11,
+    "gt": 29,
+    "nham_lop": 1,
+    "pred": 30,
+    "bao_sai": 13
+   },
+   "motorcycle": {
+    "bo_sot": 6,
+    "gt": 11,
+    "nham_lop": 2,
+    "pred": 10,
+    "bao_sai": 7
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 4,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   }
+  },
+  "C128_07": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 14,
+    "nham_lop": 0,
+    "pred": 11,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 7,
+    "gt": 13,
+    "nham_lop": 0,
+    "pred": 9,
+    "bao_sai": 3
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C133_06": {
+   "bus": {
+    "bo_sot": 3,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "car": {
+    "bo_sot": 70,
+    "gt": 108,
+    "nham_lop": 1,
+    "pred": 50,
+    "bao_sai": 13
+   },
+   "motorcycle": {
+    "bo_sot": 104,
+    "gt": 145,
+    "nham_lop": 0,
+    "pred": 62,
+    "bao_sai": 21
+   },
+   "truck": {
+    "bo_sot": 37,
+    "gt": 42,
+    "nham_lop": 2,
+    "pred": 4,
+    "bao_sai": 1
+   }
+  },
+  "C136_09": {
+   "car": {
+    "bo_sot": 40,
+    "gt": 146,
+    "nham_lop": 0,
+    "pred": 167,
+    "bao_sai": 61
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 12,
+    "nham_lop": 1,
+    "pred": 16,
+    "bao_sai": 6
+   },
+   "motorcycle": {
+    "bo_sot": 128,
+    "gt": 262,
+    "nham_lop": 0,
+    "pred": 202,
+    "bao_sai": 68
+   },
+   "truck": {
+    "bo_sot": 7,
+    "gt": 22,
+    "nham_lop": 6,
+    "pred": 19,
+    "bao_sai": 10
+   }
+  },
+  "C137_14": {
+   "car": {
+    "bo_sot": 17,
+    "gt": 80,
+    "nham_lop": 1,
+    "pred": 97,
+    "bao_sai": 35
+   },
+   "motorcycle": {
+    "bo_sot": 82,
+    "gt": 174,
+    "nham_lop": 1,
+    "pred": 175,
+    "bao_sai": 84
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 9,
+    "bao_sai": 2
+   },
+   "truck": {
+    "bo_sot": 13,
+    "gt": 19,
+    "nham_lop": 3,
+    "pred": 12,
+    "bao_sai": 9
+   }
+  },
+  "C140_13": {
+   "car": {
+    "bo_sot": 34,
+    "gt": 106,
+    "nham_lop": 0,
+    "pred": 102,
+    "bao_sai": 30
+   },
+   "motorcycle": {
+    "bo_sot": 84,
+    "gt": 202,
+    "nham_lop": 0,
+    "pred": 168,
+    "bao_sai": 50
+   },
+   "truck": {
+    "bo_sot": 11,
+    "gt": 19,
+    "nham_lop": 4,
+    "pred": 8,
+    "bao_sai": 4
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 18,
+    "nham_lop": 1,
+    "pred": 14,
+    "bao_sai": 1
+   }
+  },
+  "C186_14": {
+   "car": {
+    "bo_sot": 12,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C188_07": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C191_13": {
+   "truck": {
+    "bo_sot": 31,
+    "gt": 65,
+    "nham_lop": 6,
+    "pred": 43,
+    "bao_sai": 15
+   },
+   "car": {
+    "bo_sot": 54,
+    "gt": 129,
+    "nham_lop": 0,
+    "pred": 129,
+    "bao_sai": 54
+   },
+   "motorcycle": {
+    "bo_sot": 50,
+    "gt": 125,
+    "nham_lop": 2,
+    "pred": 92,
+    "bao_sai": 19
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C192_11": {
+   "car": {
+    "bo_sot": 20,
+    "gt": 129,
+    "nham_lop": 1,
+    "pred": 175,
+    "bao_sai": 67
+   },
+   "truck": {
+    "bo_sot": 12,
+    "gt": 27,
+    "nham_lop": 5,
+    "pred": 19,
+    "bao_sai": 9
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 25,
+    "nham_lop": 0,
+    "pred": 24,
+    "bao_sai": 3
+   },
+   "motorcycle": {
+    "bo_sot": 32,
+    "gt": 186,
+    "nham_lop": 9,
+    "pred": 215,
+    "bao_sai": 70
+   }
+  },
+  "C193_13": {
+   "motorcycle": {
+    "bo_sot": 35,
+    "gt": 127,
+    "nham_lop": 0,
+    "pred": 182,
+    "bao_sai": 90
+   },
+   "car": {
+    "bo_sot": 20,
+    "gt": 91,
+    "nham_lop": 0,
+    "pred": 127,
+    "bao_sai": 56
+   },
+   "truck": {
+    "bo_sot": 20,
+    "gt": 36,
+    "nham_lop": 2,
+    "pred": 16,
+    "bao_sai": 2
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 8,
+    "nham_lop": 1,
+    "pred": 8,
+    "bao_sai": 3
+   }
+  }
+ },
+ "Faster R-CNN MobileNetV3-FPN (fine-tune)": {
+  "C040_08": {
+   "car": {
+    "bo_sot": 20,
+    "gt": 111,
+    "nham_lop": 0,
+    "pred": 130,
+    "bao_sai": 39
+   },
+   "motorcycle": {
+    "bo_sot": 60,
+    "gt": 153,
+    "nham_lop": 0,
+    "pred": 110,
+    "bao_sai": 17
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 7,
+    "nham_lop": 2,
+    "pred": 3,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 1
+   }
+  },
+  "C043_08": {
+   "car": {
+    "bo_sot": 0,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 8,
+    "bao_sai": 6
+   },
+   "motorcycle": {
+    "bo_sot": 4,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 0
+   },
+   "truck": {
+    "bo_sot": 1,
+    "gt": 1,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 2
+   }
+  },
+  "C054_07": {
+   "car": {
+    "bo_sot": 5,
+    "gt": 39,
+    "nham_lop": 0,
+    "pred": 69,
+    "bao_sai": 35
+   },
+   "motorcycle": {
+    "bo_sot": 15,
+    "gt": 129,
+    "nham_lop": 3,
+    "pred": 169,
+    "bao_sai": 58
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 13,
+    "nham_lop": 2,
+    "pred": 12,
+    "bao_sai": 5
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 11,
+    "nham_lop": 3,
+    "pred": 15,
+    "bao_sai": 9
+   }
+  },
+  "C069_09": {
+   "truck": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 0,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 1
+   },
+   "car": {
+    "bo_sot": 15,
+    "gt": 21,
+    "nham_lop": 0,
+    "pred": 14,
+    "bao_sai": 8
+   },
+   "motorcycle": {
+    "bo_sot": 1,
+    "gt": 4,
+    "nham_lop": 1,
+    "pred": 2,
+    "bao_sai": 0
+   }
+  },
+  "C070_10": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 9,
+    "nham_lop": 0,
+    "pred": 4,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 1
+   }
+  },
+  "C079_06": {
+   "car": {
+    "bo_sot": 26,
+    "gt": 127,
+    "nham_lop": 2,
+    "pred": 129,
+    "bao_sai": 30
+   },
+   "motorcycle": {
+    "bo_sot": 22,
+    "gt": 55,
+    "nham_lop": 2,
+    "pred": 37,
+    "bao_sai": 6
+   },
+   "truck": {
+    "bo_sot": 9,
+    "gt": 23,
+    "nham_lop": 6,
+    "pred": 13,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 4,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 11,
+    "bao_sai": 3
+   }
+  },
+  "C094_09": {
+   "car": {
+    "bo_sot": 41,
+    "gt": 152,
+    "nham_lop": 1,
+    "pred": 186,
+    "bao_sai": 76
+   },
+   "bus": {
+    "bo_sot": 1,
+    "gt": 15,
+    "nham_lop": 3,
+    "pred": 14,
+    "bao_sai": 3
+   },
+   "truck": {
+    "bo_sot": 13,
+    "gt": 33,
+    "nham_lop": 8,
+    "pred": 13,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 57,
+    "gt": 247,
+    "nham_lop": 0,
+    "pred": 338,
+    "bao_sai": 148
+   }
+  },
+  "C095_12": {
+   "car": {
+    "bo_sot": 27,
+    "gt": 142,
+    "nham_lop": 2,
+    "pred": 203,
+    "bao_sai": 90
+   },
+   "motorcycle": {
+    "bo_sot": 60,
+    "gt": 210,
+    "nham_lop": 4,
+    "pred": 190,
+    "bao_sai": 44
+   },
+   "truck": {
+    "bo_sot": 10,
+    "gt": 19,
+    "nham_lop": 6,
+    "pred": 12,
+    "bao_sai": 9
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 8,
+    "nham_lop": 1,
+    "pred": 7,
+    "bao_sai": 2
+   }
+  },
+  "C101_07": {
+   "car": {
+    "bo_sot": 41,
+    "gt": 221,
+    "nham_lop": 0,
+    "pred": 429,
+    "bao_sai": 249
+   },
+   "motorcycle": {
+    "bo_sot": 36,
+    "gt": 226,
+    "nham_lop": 3,
+    "pred": 322,
+    "bao_sai": 135
+   },
+   "truck": {
+    "bo_sot": 16,
+    "gt": 45,
+    "nham_lop": 21,
+    "pred": 19,
+    "bao_sai": 11
+   },
+   "bus": {
+    "bo_sot": 5,
+    "gt": 16,
+    "nham_lop": 2,
+    "pred": 14,
+    "bao_sai": 5
+   }
+  },
+  "C103_06": {
+   "car": {
+    "bo_sot": 10,
+    "gt": 15,
+    "nham_lop": 0,
+    "pred": 10,
+    "bao_sai": 5
+   },
+   "motorcycle": {
+    "bo_sot": 14,
+    "gt": 24,
+    "nham_lop": 1,
+    "pred": 12,
+    "bao_sai": 3
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 2,
+    "bao_sai": 1
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C106_09": {
+   "car": {
+    "bo_sot": 3,
+    "gt": 5,
+    "nham_lop": 0,
+    "pred": 6,
+    "bao_sai": 4
+   },
+   "motorcycle": {
+    "bo_sot": 1,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 3,
+    "bao_sai": 2
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 0,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 1
+   }
+  },
+  "C114_09": {
+   "car": {
+    "bo_sot": 11,
+    "gt": 25,
+    "nham_lop": 0,
+    "pred": 32,
+    "bao_sai": 18
+   },
+   "truck": {
+    "bo_sot": 11,
+    "gt": 16,
+    "nham_lop": 3,
+    "pred": 3,
+    "bao_sai": 1
+   },
+   "motorcycle": {
+    "bo_sot": 18,
+    "gt": 37,
+    "nham_lop": 1,
+    "pred": 23,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 2,
+    "bao_sai": 2
+   }
+  },
+  "C120_09": {
+   "car": {
+    "bo_sot": 8,
+    "gt": 29,
+    "nham_lop": 1,
+    "pred": 40,
+    "bao_sai": 20
+   },
+   "motorcycle": {
+    "bo_sot": 4,
+    "gt": 11,
+    "nham_lop": 1,
+    "pred": 14,
+    "bao_sai": 8
+   },
+   "truck": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 3,
+    "nham_lop": 1,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C128_07": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 14,
+    "nham_lop": 0,
+    "pred": 16,
+    "bao_sai": 8
+   },
+   "motorcycle": {
+    "bo_sot": 6,
+    "gt": 13,
+    "nham_lop": 3,
+    "pred": 7,
+    "bao_sai": 3
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 5,
+    "nham_lop": 1,
+    "pred": 4,
+    "bao_sai": 3
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 0,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 1
+   }
+  },
+  "C133_06": {
+   "bus": {
+    "bo_sot": 1,
+    "gt": 5,
+    "nham_lop": 1,
+    "pred": 6,
+    "bao_sai": 3
+   },
+   "car": {
+    "bo_sot": 9,
+    "gt": 108,
+    "nham_lop": 3,
+    "pred": 146,
+    "bao_sai": 50
+   },
+   "motorcycle": {
+    "bo_sot": 51,
+    "gt": 145,
+    "nham_lop": 0,
+    "pred": 151,
+    "bao_sai": 57
+   },
+   "truck": {
+    "bo_sot": 28,
+    "gt": 42,
+    "nham_lop": 5,
+    "pred": 35,
+    "bao_sai": 26
+   }
+  },
+  "C136_09": {
+   "car": {
+    "bo_sot": 23,
+    "gt": 146,
+    "nham_lop": 0,
+    "pred": 197,
+    "bao_sai": 74
+   },
+   "motorcycle": {
+    "bo_sot": 31,
+    "gt": 262,
+    "nham_lop": 0,
+    "pred": 369,
+    "bao_sai": 138
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 12,
+    "nham_lop": 3,
+    "pred": 11,
+    "bao_sai": 2
+   },
+   "truck": {
+    "bo_sot": 4,
+    "gt": 22,
+    "nham_lop": 10,
+    "pred": 15,
+    "bao_sai": 7
+   }
+  },
+  "C137_14": {
+   "motorcycle": {
+    "bo_sot": 19,
+    "gt": 174,
+    "nham_lop": 0,
+    "pred": 302,
+    "bao_sai": 147
+   },
+   "car": {
+    "bo_sot": 8,
+    "gt": 80,
+    "nham_lop": 2,
+    "pred": 141,
+    "bao_sai": 71
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 12,
+    "nham_lop": 2,
+    "pred": 20,
+    "bao_sai": 13
+   },
+   "truck": {
+    "bo_sot": 12,
+    "gt": 19,
+    "nham_lop": 5,
+    "pred": 9,
+    "bao_sai": 7
+   }
+  },
+  "C140_13": {
+   "car": {
+    "bo_sot": 24,
+    "gt": 106,
+    "nham_lop": 2,
+    "pred": 141,
+    "bao_sai": 61
+   },
+   "motorcycle": {
+    "bo_sot": 50,
+    "gt": 202,
+    "nham_lop": 2,
+    "pred": 190,
+    "bao_sai": 40
+   },
+   "truck": {
+    "bo_sot": 10,
+    "gt": 19,
+    "nham_lop": 7,
+    "pred": 7,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 3,
+    "gt": 18,
+    "nham_lop": 2,
+    "pred": 19,
+    "bao_sai": 6
+   }
+  },
+  "C186_14": {
+   "car": {
+    "bo_sot": 9,
+    "gt": 12,
+    "nham_lop": 0,
+    "pred": 5,
+    "bao_sai": 2
+   },
+   "motorcycle": {
+    "bo_sot": 1,
+    "gt": 2,
+    "nham_lop": 0,
+    "pred": 1,
+    "bao_sai": 0
+   }
+  },
+  "C188_07": {
+   "car": {
+    "bo_sot": 6,
+    "gt": 6,
+    "nham_lop": 0,
+    "pred": 5,
+    "bao_sai": 5
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 0,
+    "nham_lop": 0,
+    "pred": 4,
+    "bao_sai": 4
+   },
+   "truck": {
+    "bo_sot": 3,
+    "gt": 3,
+    "nham_lop": 0,
+    "pred": 0,
+    "bao_sai": 0
+   }
+  },
+  "C191_13": {
+   "car": {
+    "bo_sot": 38,
+    "gt": 129,
+    "nham_lop": 2,
+    "pred": 159,
+    "bao_sai": 70
+   },
+   "truck": {
+    "bo_sot": 17,
+    "gt": 65,
+    "nham_lop": 12,
+    "pred": 50,
+    "bao_sai": 14
+   },
+   "motorcycle": {
+    "bo_sot": 35,
+    "gt": 125,
+    "nham_lop": 2,
+    "pred": 112,
+    "bao_sai": 24
+   },
+   "bus": {
+    "bo_sot": 0,
+    "gt": 1,
+    "nham_lop": 1,
+    "pred": 10,
+    "bao_sai": 10
+   }
+  },
+  "C192_11": {
+   "bus": {
+    "bo_sot": 11,
+    "gt": 25,
+    "nham_lop": 1,
+    "pred": 20,
+    "bao_sai": 7
+   },
+   "car": {
+    "bo_sot": 54,
+    "gt": 129,
+    "nham_lop": 2,
+    "pred": 152,
+    "bao_sai": 79
+   },
+   "motorcycle": {
+    "bo_sot": 66,
+    "gt": 186,
+    "nham_lop": 9,
+    "pred": 169,
+    "bao_sai": 58
+   },
+   "truck": {
+    "bo_sot": 9,
+    "gt": 27,
+    "nham_lop": 11,
+    "pred": 17,
+    "bao_sai": 10
+   }
+  },
+  "C193_13": {
+   "motorcycle": {
+    "bo_sot": 21,
+    "gt": 127,
+    "nham_lop": 1,
+    "pred": 198,
+    "bao_sai": 93
+   },
+   "car": {
+    "bo_sot": 28,
+    "gt": 91,
+    "nham_lop": 0,
+    "pred": 138,
+    "bao_sai": 75
+   },
+   "truck": {
+    "bo_sot": 7,
+    "gt": 36,
+    "nham_lop": 10,
+    "pred": 23,
+    "bao_sai": 4
+   },
+   "bus": {
+    "bo_sot": 2,
+    "gt": 8,
+    "nham_lop": 0,
+    "pred": 14,
+    "bao_sai": 8
+   }
+  }
+ }
+}

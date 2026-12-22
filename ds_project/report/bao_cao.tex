@@ -326,6 +326,18 @@ nhất (379 khung); lỗi giải mã và màn hình xám/xanh rất ít nhờ qu
 \label{fig:hndata}
 \end{figure}
 
+Tập đánh giá cũng chênh lệch nhiều giữa các camera (Hình~\ref{fig:evalset}): 13 camera đông
+xe có 190--510 xe mỗi camera, còn 10 camera vắng chỉ có 9--81 xe. Xe máy và ô tô chiếm phần
+lớn; xe tải và xe buýt tập trung ở một số camera trên trục đường lớn.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_eval_set.png}
+\caption{Số xe có nhãn theo camera và theo lớp trong tập đánh giá (23 camera, 215 khung; không
+tính xe cao dưới 12 px).}
+\label{fig:evalset}
+\end{figure}
+
 % ============================================================
 \section{Phát biểu bài toán (Problem Formulation)}
 \label{sec:problem}
@@ -420,6 +432,19 @@ val (Bảng~\ref{tab:final}), ở ảnh 640, giữ checkpoint có mAP@50--95 t�
         0.01, momentum 0.9), khởi động 1000 bước rồi giảm cosine, lật ngang; mất 2.6 giờ.
         Mô hình giữ đầu phân loại COCO và gán 4 lớp vào đúng mã COCO, giống cách làm với YOLO.
 \end{itemize}
+Hình~\ref{fig:train} cho thấy quá trình huấn luyện. Các mô hình YOLO cỡ s đạt mAP val cao
+nhất quanh epoch 15--20 rồi đi ngang, nên dừng sớm hoạt động đúng. RT-DETR-l có mAP val cao
+nhất ngay từ đầu và vẫn còn tăng ở epoch 15, nhưng tốn 10.5 giờ, gấp hơn 3 lần các mô hình
+khác.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_train_curves.png}
+\caption{Trái: mAP@50--95 trên tập val theo epoch của các mô hình huấn luyện bằng
+Ultralytics (Faster R-CNN tính mAP bằng script riêng nên không vẽ chung). Phải: tổng thời
+gian huấn luyện.}
+\label{fig:train}
+\end{figure}
 
 \subsection{Đánh giá}
 Tất cả mô hình được chấm theo cùng một cách (mục~\ref{sec:measure}) bằng
@@ -464,10 +489,34 @@ ngưỡng IoU 0.5--0.95) trên tập test Roboflow Việt Nam (302 ảnh), ký h
 
 \subsection{Hiệu năng (Performance)}
 \label{sec:arch-ft}
-Bảng~\ref{tab:models} là kết quả chính, ở ảnh 1280 (cấu hình dùng thật);
-Hình~\ref{fig:other-archs} vẽ đường bỏ sót -- báo sai qua các ngưỡng.
+Bảng~\ref{tab:models} là kết quả chính, ở ảnh 1280 (cấu hình dùng thật). Các hình sau
+nhìn cùng kết quả theo từng góc: bỏ sót theo lớp (Hình~\ref{fig:perclass}), tốc độ so với
+bỏ sót (Hình~\ref{fig:speed}), bỏ sót -- báo sai qua các ngưỡng
+(Hình~\ref{fig:other-archs}), bỏ sót theo từng camera (Hình~\ref{fig:percam}) và một khung
+minh hoạ (Hình~\ref{fig:qual}).
 
 \input{tab_models}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_perclass_miss.png}
+\caption{Bỏ sót theo lớp của 6 mô hình ở ảnh 1280. Xe tải khó nhất với mọi mô hình; ở ô tô
+và xe máy, bốn mô hình YOLO tách hẳn khỏi Faster R-CNN và RT-DETR-l.}
+\label{fig:perclass}
+\end{figure}
+
+\paragraph{Lọc theo tiêu chí tốc độ.} Ở ảnh 1280 chỉ bốn mô hình YOLO đạt 30 khung/giây
+(43--85 khung/giây). Faster R-CNN chỉ đạt 26 khung/giây, RT-DETR-l 8 khung/giây
+(Hình~\ref{fig:speed}). Hai mô hình này vừa chậm hơn vừa bỏ sót nhiều hơn, nên không có
+đánh đổi nào giữa tốc độ và độ chính xác để cân nhắc.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_speed_miss.png}
+\caption{Tốc độ và tỉ lệ bỏ sót ở ảnh 1280. Vùng xám: dưới 30 khung/giây. Góc phải dưới là
+tốt.}
+\label{fig:speed}
+\end{figure}
 
 \begin{figure}[H]
 \centering
@@ -475,6 +524,19 @@ Hình~\ref{fig:other-archs} vẽ đường bỏ sót -- báo sai qua các ngư�
 \caption{Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ
 0.2 đến 0.5, ảnh 1280, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS.}
 \label{fig:other-archs}
+\end{figure}
+
+\paragraph{Kiểm định chênh lệch.} Bỏ sót dao động rất mạnh giữa các camera
+(Hình~\ref{fig:percam}): YOLO26s bỏ sót 11--30\,\% ở 13 camera đông xe nhưng 44--100\,\% ở 10
+camera vắng. Dao động giữa camera lớn hơn nhiều so với chênh lệch giữa các mô hình YOLO, nên
+nhóm dùng bootstrap theo camera (Bảng~\ref{tab:arch-boot}) để biết chênh lệch nào là thật.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_per_camera.png}
+\caption{Bỏ sót theo từng camera ở ảnh 1280, xếp theo YOLO26s. Chấm xanh: YOLO26s; vạch
+xám: khoảng giữa ba mô hình YOLO còn lại. Trong ngoặc: số xe của camera.}
+\label{fig:percam}
 \end{figure}
 
 \begin{table}[H]
@@ -494,9 +556,6 @@ YOLO26n & $+1.4$ [$-0.3$, 2.9] & $-0.8$ [$-2.1$, 0.7] \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\paragraph{Lọc theo tiêu chí tốc độ.} Ở ảnh 1280 chỉ bốn mô hình YOLO đạt 30 khung/giây
-(43--85 khung/giây). Faster R-CNN chỉ đạt 26 khung/giây, RT-DETR-l 8 khung/giây.
 
 \paragraph{Các hiện tượng quan sát được.}
 \begin{itemize}
@@ -537,13 +596,28 @@ YOLO26n & $+1.4$ [$-0.3$, 2.9] & $-0.8$ [$-2.1$, 0.7] \\
         như tất cả là \textbf{xe máy thật bị thiếu trong nhãn}, chủ yếu ở xa hoặc bị che;
         chỉ 1--2 trường hợp là người đi bộ. Con số báo sai vì vậy đang phóng đại lỗi của
         các mô hình.
-  \item \textbf{Camera vắng hoặc ban đêm:} ở vài camera ít xe (2--24 xe), bỏ sót ô tô dao
-        động lớn; dữ liệu camera quay buổi sáng nên còn thiếu cảnh tối.
+  \item \textbf{Camera vắng là nơi mọi mô hình kém nhất:} ở 10 camera có dưới 100 xe, bỏ
+        sót 44--100\,\% (Hình~\ref{fig:percam}). Số xe ở đây ít nên dao động lớn, nhưng
+        cũng có thể do các camera này mờ, tối hoặc góc khác hẳn tập huấn luyện; dữ liệu
+        camera quay buổi sáng nên còn thiếu cảnh tối.
   \item \textbf{Thiên lệch của tập đánh giá:} nhãn đánh giá xuất phát từ nhãn nháp của
         YOLO26x, nên có thể ưu ái những xe thầy nhìn thấy. Việc sửa tay toàn bộ (khoảng 430
         khung bao) giảm thiên lệch này; ảnh hưởng còn lại làm tăng báo sai chứ không giảm
         bỏ sót.
 \end{itemize}
+
+Hình~\ref{fig:qual} là một khung đông xe điển hình (khung có nhiều xe nhất trong các khung
+có cả xe tải và xe buýt). YOLO26s bỏ sót 5/62 xe; Faster R-CNN bỏ sót 15 xe; RT-DETR-l bỏ sót 21 xe, kể cả những xe to ngay gần camera (ô tô
+bạc và xe máy đỏ ở góc trái dưới), đúng với nhận xét rằng nó không chạy tốt ở ảnh lớn hơn ảnh huấn
+luyện.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_qualitative.jpg}
+\caption{Một khung của camera C095.12 (ảnh 1280, ngưỡng 0.35): nhãn tay và dự đoán của
+YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp.}
+\label{fig:qual}
+\end{figure}
 
 \paragraph{Hạn chế của phép so sánh.} Mỗi mô hình chỉ huấn luyện một lần (một seed),
 nên khoảng tin cậy chỉ phản ánh dao động theo camera, chưa phản ánh dao động giữa các lần
