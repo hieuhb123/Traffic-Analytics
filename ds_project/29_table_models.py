@@ -64,8 +64,8 @@ def line(label, fam, params, fps6, fps12, acc, bold=False):
 
 def main():
     L = [r'\begin{table}[H]', r'\centering',
-         r'\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu (bộ trộn + HN, ảnh 640), chấm trên tập đánh giá 2 '
-         r'(215 khung, 23 camera chưa thấy khi huấn luyện), ngưỡng 0.35. Ô: bỏ sót / báo sai (\%); ``Tất cả'' là gộp '
+         r'\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu huấn luyện (ảnh 640), chấm trên tập đánh giá '
+         "(215 khung, 23 camera chưa thấy khi huấn luyện), ngưỡng 0.35. Ô: bỏ sót / báo sai (\\%); ``Tất cả'' là gộp "
          r'4 lớp. FPS đo trên RTX 3050 Laptop, batch 1, FP32. Dòng đầu là mốc duy nhất không fine-tune. '
          r'In đậm: mô hình được chọn.}',
          r'\label{tab:models}', r'\footnotesize\setlength{\tabcolsep}{3.5pt}',
