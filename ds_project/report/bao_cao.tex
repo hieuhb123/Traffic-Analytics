@@ -457,7 +457,7 @@ tính xe cao dưới 12 px).}
 Cho một khung hình lấy từ camera giao thông iHanoi, cần tìm \emph{mọi} xe trong khung: vị
 trí (khung bao) và loại xe (ô tô, xe máy, xe tải, xe buýt), đủ nhanh để chạy liên tục trên
 nhiều camera. Nối kết quả của các khung liên tiếp lại, ta đếm được số xe mỗi loại đi qua
-một vạch trong một khoảng thời gian. Ví dụ khung minh hoạ ở Hình~\ref{fig:qual} (Cam 4)
+một vạch trong một khoảng thời gian. Ví dụ khung ở Hình~\ref{fig:io} (Cam 4)
 có 62 xe thật; mô hình tốt phải tìm ra gần đủ 62 xe đó, gán đúng loại, và không vẽ thêm
 khung vào chỗ không có xe.
 
@@ -484,6 +484,57 @@ Mọi mô hình khi huấn luyện & $B \times 3 \times 640 \times 640$ & 1\,228
 \end{tabular}
 \end{center}
 
+\paragraph{Nhãn: 4 lớp xe.} Mỗi xe được gán một trong 4 mã lớp. Các bộ dữ liệu gốc đặt
+tên khác nhau, nên nhóm quy ước thống nhất như sau:
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}c l X@{}}
+\toprule
+\textbf{Mã} & \textbf{Lớp} & \textbf{Gồm những xe nào} \\
+\midrule
+0 & car (ô tô) & Ô tô con, SUV, taxi, xe van, xe 7 chỗ, xe cứu thương, xe cảnh sát \\
+1 & motorcycle (xe máy) & Xe máy, xe tay ga; khung bao gồm cả người lái \\
+2 & truck (xe tải) & Xe tải, xe bán tải, xe bồn, xe rác, xe quân sự \\
+3 & bus (xe buýt) & Xe buýt, xe khách, minibus \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Xe đạp, xe ba bánh, xích lô và người đi bộ không được gán nhãn.
+
+\paragraph{Ví dụ cụ thể.} Hình~\ref{fig:io} cho một khung hình (Cam 4) đi qua cả ba bước:
+input là ảnh, nhãn là danh sách khung do người gán, output là danh sách khung do YOLO26s dự
+đoán.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_io_example.jpg}
+\caption{Input, nhãn và output của một khung hình (Cam 4). Màu khung theo lớp. (d) phóng to 4
+xe đánh số: khung nhãn (nét liền) và khung output (nét đứt) gần như trùng nhau; số liệu ở
+bảng bên dưới.}
+\label{fig:io}
+\end{figure}
+
+\emph{Nhãn} của ảnh là một file văn bản cùng tên, mỗi dòng một xe, theo định dạng YOLO
+$(c, x_{\text{tâm}}, y_{\text{tâm}}, w, h)$, toạ độ chia cho chiều rộng 1280 và chiều cao
+720 nên nằm trong $[0,1]$. \emph{Output} của mô hình là mỗi dòng một xe
+$(x_1, y_1, x_2, y_2, \hat{s}, \hat{c})$, toạ độ tính bằng pixel. Với 4 xe đánh số trong
+Hình~\ref{fig:io}:
+\begin{center}\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}c l l l@{}}
+\toprule
+\textbf{Xe} & \textbf{Dòng nhãn (file .txt)} & \textbf{Nhãn đổi ra pixel} $(x_1,y_1,x_2,y_2)$ & \textbf{Output YOLO26s} $(x_1,y_1,x_2,y_2,\hat{s},\hat{c})$ \\
+\midrule
+1 & \texttt{0 0.5777 0.3604 0.0500 0.0847} & (707.5, 229.0, 771.5, 290.0), car & (707.1, 228.7, 771.0, 290.2, 0.951, 0) \\
+2 & \texttt{0 0.8273 0.3840 0.0703 0.0889} & (1014.0, 244.5, 1104.0, 308.5), car & (1014.0, 244.7, 1104.5, 309.3, 0.950, 0) \\
+3 & \texttt{0 0.5828 0.5014 0.0883 0.1931} & (689.5, 291.5, 802.5, 430.5), car & (689.0, 292.1, 801.8, 429.0, 0.949, 0) \\
+4 & \texttt{1 0.1500 0.5882 0.0523 0.1181} & (158.5, 381.0, 225.5, 466.0), motorcycle & (159.3, 350.2, 229.2, 466.5, 0.933, 1) \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Ba ô tô được dự đoán gần như trùng khít với nhãn. Ở xe máy số 4, khung của mô hình cao hơn
+khung nhãn vì bao cả đầu người lái; đây là lý do khi chấm, xe máy dùng ngưỡng IoU 0.3 thay
+vì 0.5 (mục~\ref{sec:measure}).
+
 \paragraph{Output thô của mạng.} Trước khi lọc, mạng sinh ra rất nhiều ứng viên khung:
 \begin{itemize}
   \item \textbf{YOLO:} ba lưới đặc trưng $92 \times 160$, $46 \times 80$, $23 \times 40$
@@ -505,20 +556,9 @@ cậy $\ge \tau = 0.35$, ta được tập
 tức một bảng $\hat{N} \times 6$, mỗi dòng là một xe: $\hat{b}_j = (x_1, y_1, x_2, y_2)$ là
 toạ độ góc trên trái và góc dưới phải tính bằng pixel trên khung $1280 \times 720$,
 $\hat{s}_j \in [0,1]$ là độ tin cậy, $\hat{c}_j \in \{0,1,2,3\}$ tương ứng
-$\mathcal{C} = \{\text{car}, \text{motorcycle}, \text{truck}, \text{bus}\}$. Ví dụ, với
-khung Cam 4 ở Hình~\ref{fig:qual}, YOLO26s trả về bảng 72 dòng (nhiều hơn 62 xe thật vì có cả các xe rất nhỏ dưới 12 px không được chấm và một số khung báo sai); bốn dòng có độ tin cậy cao nhất là:
-\begin{center}\footnotesize
-\begin{tabular}{@{}rrrrrl@{}}
-\toprule
-$x_1$ & $y_1$ & $x_2$ & $y_2$ & $\hat{s}$ & $\hat{c}$ \\
-\midrule
-707.1 & 228.7 & 771.0 & 290.2 & 0.951 & 0 (car) \\
-1014.0 & 244.7 & 1104.5 & 309.3 & 0.950 & 0 (car) \\
-689.0 & 292.1 & 801.8 & 429.0 & 0.949 & 0 (car) \\
-159.3 & 350.2 & 229.2 & 466.5 & 0.933 & 1 (motorcycle) \\
-\bottomrule
-\end{tabular}
-\end{center}
+$\mathcal{C} = \{\text{car}, \text{motorcycle}, \text{truck}, \text{bus}\}$. Với khung
+ở Hình~\ref{fig:io}, YOLO26s trả về bảng 72 dòng (nhiều hơn 62 xe trong nhãn vì có một số
+khung báo sai và khung ở các xe rất nhỏ không được chấm).
 
 \paragraph{Output của cả hệ thống (đếm xe).} Trên video, bộ theo dõi gán cho mỗi xe một
 mã $k$ không đổi qua các khung. Số xe loại $c$ qua vạch đếm trong khoảng thời gian $T$ là
@@ -656,7 +696,7 @@ giữa hai bên.
 \toprule
 \textbf{Khung bao} & \textbf{Khung bao do} & \textbf{Lớp do} & \textbf{Số khung} \\
 \midrule
-Mọi khung của Roboflow Việt Nam ($\times 3$) và Bangladesh, & người vẽ & người gán & 60\,389 \\
+Roboflow Việt Nam ($\times 3$), Bangladesh, & người vẽ & người gán & 60\,389 \\
 \quad xe máy của vehicledataset, xe buýt của tesi & & & \\
 Khung ``vehicle'' của vehicledataset và tesi & người vẽ & YOLO26x chọn & 46\,682 \\
 Khung trên ảnh camera iHanoi (90 camera) & YOLO26x & YOLO26x & 187\,757 \\
