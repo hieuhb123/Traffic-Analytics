@@ -326,7 +326,9 @@ nhất (379 khung); lỗi giải mã và màn hình xám/xanh rất ít nhờ qu
 \label{fig:hndata}
 \end{figure}
 
-Tập đánh giá cũng chênh lệch nhiều giữa các camera (Hình~\ref{fig:evalset}): 13 camera đông
+Trong báo cáo, 23 camera của tập đánh giá được gọi là Cam 1 đến Cam 23, đánh số theo số
+xe giảm dần (mã camera gốc của iHanoi ở Bảng~\ref{tab:cams}, phần Phụ lục). Tập đánh giá
+chênh lệch nhiều giữa các camera (Hình~\ref{fig:evalset}): 13 camera đông
 xe có 190--510 xe mỗi camera, còn 10 camera vắng chỉ có 9--81 xe. Xe máy và ô tô chiếm phần
 lớn; xe tải và xe buýt tập trung ở một số camera trên trục đường lớn.
 
@@ -527,8 +529,8 @@ tốt.}
 \end{figure}
 
 \paragraph{Kiểm định chênh lệch.} Bỏ sót dao động rất mạnh giữa các camera
-(Hình~\ref{fig:percam}): YOLO26s bỏ sót 11--30\,\% ở 13 camera đông xe nhưng 44--100\,\% ở 10
-camera vắng. Dao động giữa camera lớn hơn nhiều so với chênh lệch giữa các mô hình YOLO, nên
+(Hình~\ref{fig:percam}): YOLO26s bỏ sót 11--30\,\% ở 13 camera đông xe (Cam 1--13) nhưng 44--100\,\% ở 10
+camera vắng (Cam 14--23). Dao động giữa camera lớn hơn nhiều so với chênh lệch giữa các mô hình YOLO, nên
 nhóm dùng bootstrap theo camera (Bảng~\ref{tab:arch-boot}) để biết chênh lệch nào là thật.
 
 \begin{figure}[H]
@@ -614,7 +616,7 @@ luyện.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_qualitative.jpg}
-\caption{Một khung của camera C095.12 (ảnh 1280, ngưỡng 0.35): nhãn tay và dự đoán của
+\caption{Một khung của Cam 4 (ảnh 1280, ngưỡng 0.35): nhãn tay và dự đoán của
 YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp.}
 \label{fig:qual}
 \end{figure}
@@ -681,6 +683,15 @@ hình; khi đã có dữ liệu đó, YOLO26s là lựa chọn cân bằng nhấ
   \item Các script so sánh mô hình \texttt{ds\_project/25}--\texttt{30}; kết quả và biểu
         đồ ở \texttt{ds\_project/outputs/}.
 \end{itemize}
+
+% ============================================================
+\appendix
+\section*{Phụ lục: mã camera}
+\addcontentsline{toc}{section}{Phụ lục: mã camera}
+Mã camera có dạng \texttt{Cxxx.yy} là mã của hệ thống camera iHanoi, dùng để tra cứu vị trí
+camera trên ứng dụng.
+
+\input{tab_cams}
 
 \begin{thebibliography}{99}
 \bibitem{mobilenetv3} A. Howard et al. Searching for MobileNetV3. \emph{ICCV}, 2019.

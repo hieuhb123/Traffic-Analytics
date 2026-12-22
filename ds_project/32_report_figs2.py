@@ -164,6 +164,7 @@ def fig_per_camera(per):
     ref = per['YOLO26s (fine-tune)']
     cams = sorted(ref, key=lambda c: rate(ref, 'bo_sot', 'gt', cams={c}))
     n = {c: sum(s['gt'] for s in ref[c].values()) for c in cams}
+    ids = cam_ids()
     fig, ax = plt.subplots(figsize=(7.5, 6.2))
     others = ['YOLO26n (fine-tune)', 'YOLOv8s (fine-tune)', 'YOLO11s (fine-tune)']
     for i, c in enumerate(cams):
@@ -173,7 +174,7 @@ def fig_per_camera(per):
         ax.scatter([rate(ref, 'bo_sot', 'gt', cams={c})], [i], s=40, color=BLUE, edgecolor='white', linewidth=1.2,
                    zorder=3)
     ax.set_yticks(range(len(cams)))
-    ax.set_yticklabels([f'{c.replace("_", ".")}  ({n[c]} xe)' for c in cams], fontsize=7.5)
+    ax.set_yticklabels([f'{ids[c]}  ({n[c]} xe)' for c in cams], fontsize=7.5)
     ax.tick_params(axis='y', length=0)
     tot = rate(ref, 'bo_sot', 'gt')
     ax.axvline(tot, color=BLUE, lw=1, ls='--')
@@ -199,8 +200,30 @@ def eval_counts():
     return cnt
 
 
+def cam_ids():
+    """Mã iHanoi (C095_12) -> 'Cam k', đánh số theo số xe giảm dần; ghi bảng đối chiếu cho phụ lục báo cáo."""
+    cnt = eval_counts()
+    order = sorted(cnt, key=lambda c: -sum(cnt[c].values()))
+    ids = {c: f'Cam {i}' for i, c in enumerate(order, 1)}
+    L = [r'\begin{table}[H]', r'\centering', r'\caption{Đối chiếu tên camera trong báo cáo với mã camera '
+         r'của hệ thống iHanoi (tập đánh giá; đánh số theo số xe giảm dần).}', r'\label{tab:cams}', r'\footnotesize',
+         r'\begin{tabular}{@{}llr@{\hspace{2em}}llr@{\hspace{2em}}llr@{}}', r'\toprule',
+         ' & '.join([r'\textbf{Tên} & \textbf{Mã iHanoi} & \textbf{Số xe}'] * 3) + r' \\', r'\midrule']
+    rows = [(ids[c], c.replace('_', '.'), sum(cnt[c].values())) for c in order]
+    k = -(-len(rows) // 3)
+    for i in range(k):
+        cells = []
+        for j in range(3):
+            cells += [str(x) for x in rows[i + j * k]] if i + j * k < len(rows) else ['', '', '']
+        L.append(' & '.join(cells) + r' \\')
+    L += [r'\bottomrule', r'\end{tabular}', r'\end{table}']
+    (ROOT / 'ds_project/report/tab_cams.tex').write_text('\n'.join(L) + '\n', encoding='utf-8')
+    return ids
+
+
 def fig_eval_set():
     cnt = eval_counts()
+    ids = cam_ids()
     cams = sorted(cnt, key=lambda c: sum(cnt[c].values()))
     order = ['motorcycle', 'car', 'truck', 'bus']
     fig, ax = plt.subplots(figsize=(7.5, 5.6))
@@ -212,7 +235,7 @@ def fig_eval_set():
         left = [a + b for a, b in zip(left, v)]
     for i, t in enumerate(left):
         ax.text(t + 4, i, str(t), va='center', fontsize=7.5, color=TEXT2)
-    ax.set_yticks(range(len(cams))); ax.set_yticklabels([c.replace('_', '.') for c in cams], fontsize=7.5)
+    ax.set_yticks(range(len(cams))); ax.set_yticklabels([ids[c] for c in cams], fontsize=7.5)
     ax.tick_params(axis='y', length=0)
     ax.set_xlabel('Số xe có nhãn trong tập đánh giá')
     ax.legend(loc='lower right', frameon=False, fontsize=8, title='Lớp', title_fontsize=8)
@@ -249,7 +272,7 @@ def fig_qualitative(frame=None):
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc='lower center', ncol=4, frameon=False, fontsize=9)
     fig.subplots_adjust(left=0.005, right=0.995, top=0.96, bottom=0.06, wspace=0.02, hspace=0.12)
     fig.savefig(OUT / 'fig_qualitative.jpg', dpi=200); plt.close(fig)
-    print('khung minh hoạ:', frame)
+    print('khung minh hoạ:', frame, '=', cam_ids()[frame.rsplit('_f', 1)[0]])
 
 
 def main():
