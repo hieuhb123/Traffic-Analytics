@@ -140,34 +140,111 @@ bốn loại xe trên camera iHanoi mà vẫn chạy thời gian thực, và vì
 \section{Tổng quan nghiên cứu (Literature Research)}
 \label{sec:lit}
 Mục này tóm tắt người khác đã làm bài toán phát hiện và đếm xe như thế nào: dùng dữ liệu
-gì và phương pháp gì.
+gì (mục~\ref{sec:lit-data}), phương pháp phát hiện nào (mục~\ref{sec:lit-det}), đếm xe ra
+sao (mục~\ref{sec:lit-count}) và đánh giá thế nào (mục~\ref{sec:lit-eval}). Cuối mục là
+khoảng trống mà báo cáo này nhắm tới.
 
 \subsection{Nguồn dữ liệu}
-Các bộ dữ liệu lớn có nhãn xe gồm COCO~\cite{coco} (ảnh đời thường, 80 lớp, có car,
-motorcycle, bus, truck), KITTI~\cite{kitti} (camera gắn trên ô tô, châu Âu) và
-UA-DETRAC~\cite{detrac} (camera giao thông cố định ở Trung Quốc, gần như không có xe
-máy). Với giao thông nhiều xe máy, các nhóm thường tự gán nhãn và chia sẻ trên
-Roboflow Universe, ví dụ bộ \emph{vietnam-vehicle-detection}~\cite{roboflow}. Các bộ
-này thường nhỏ (vài nghìn ảnh), chia train/test theo ảnh chứ không theo camera, nên
-điểm test dễ cao hơn hiệu năng thật trên camera mới.
-
-\subsection{Phương pháp}
+\label{sec:lit-data}
+Các bộ dữ liệu có nhãn xe khác nhau chủ yếu ở \emph{góc nhìn} và \emph{khu vực}, hai yếu tố
+quyết định bộ đó có dùng được cho camera giao thông Hà Nội hay không:
 \begin{itemize}
-  \item \textbf{Hai bước}, tiêu biểu là Faster R-CNN~\cite{fasterrcnn}: đề xuất vùng có
-        thể chứa vật, rồi phân loại và chỉnh từng vùng. Thường chính xác nhưng chậm.
-  \item \textbf{Một bước}, tiêu biểu là họ YOLO~\cite{yolo}: dự đoán thẳng khung bao và
-        lớp trong một lần chạy mạng. Các bản của Ultralytics~\cite{ultralytics}
-        (YOLOv8~\cite{yolov8}, YOLO11~\cite{yolo11}, YOLO26~\cite{yolo26}) phổ biến cho
-        ứng dụng thời gian thực.
-  \item \textbf{Transformer}, từ DETR~\cite{detr}: dự đoán thẳng tập khung, bỏ được bước
-        NMS nhưng tốn tính toán; RT-DETR~\cite{rtdetr} là bản dành cho thời gian thực.
-  \item \textbf{Đếm xe:} ghép bộ phát hiện với bộ theo dõi như SORT~\cite{sort} hoặc
-        ByteTrack~\cite{bytetrack}, đếm khi xe đi qua một vạch ảo.
-  \item \textbf{Khi thiếu nhãn trên miền đích:} dùng mô hình lớn gán nhãn giả rồi huấn
-        luyện mô hình nhỏ, theo ý tưởng chưng cất tri thức~\cite{distill} và Noisy
-        Student~\cite{noisystudent}.
+  \item \textbf{Ảnh đời thường:} PASCAL VOC~\cite{voc} (20 lớp, có car, bus, motorbike) và
+        COCO~\cite{coco} (80 lớp, khoảng 118 nghìn ảnh huấn luyện, có car, motorcycle, bus,
+        truck). Đây là nguồn tiền huấn luyện mặc định của hầu hết các mô hình phát hiện
+        hiện nay, kể cả các mô hình trong báo cáo này. Xe trong COCO thường to, ở giữa ảnh
+        và chụp ngang tầm mắt, khác hẳn camera giao thông nhìn từ trên cao.
+  \item \textbf{Camera gắn trên ô tô:} KITTI~\cite{kitti} (7\,481 ảnh huấn luyện, Đức) và
+        BDD100K~\cite{bdd100k} (100 nghìn video, Mỹ, nhiều điều kiện thời tiết và ngày
+        đêm). Góc nhìn ngang mặt đường, ít xe máy.
+  \item \textbf{Camera giao thông cố định:} UA-DETRAC~\cite{detrac} (100 video, khoảng
+        140 nghìn khung hình ở Bắc Kinh và Thiên Tân) và các bộ của AI City
+        Challenge~\cite{aicity} (camera đường phố Mỹ). Đúng góc nhìn của bài toán nhưng
+        gần như không có xe máy, và UA-DETRAC chỉ gán nhãn ô tô, xe buýt, xe tải và xe khác.
+  \item \textbf{Giao thông nhiều xe hai bánh:} IDD~\cite{idd} (đường phố Ấn Độ, nhiều xe
+        máy và xe ba bánh, không theo làn) là bộ lớn gần với Việt Nam nhất, nhưng là camera
+        gắn trên xe. Với Việt Nam, các bộ công khai chủ yếu do nhóm nhỏ tự gán nhãn và chia
+        sẻ trên Roboflow Universe, ví dụ \emph{vietnam-vehicle-detection}~\cite{roboflow}.
 \end{itemize}
-Báo cáo này so sánh đại diện của cả ba họ phương pháp trên cùng dữ liệu camera iHanoi.
+Các bộ Việt Nam thường nhỏ (vài nghìn ảnh), lấy từ ít camera, và chia train/test theo
+\emph{ảnh} chứ không theo \emph{camera}. Ảnh test vì vậy cùng cảnh với ảnh train, nên điểm
+test dễ cao hơn hiệu năng thật trên một camera mới (mục~\ref{sec:data} xác nhận điều này
+với bộ Roboflow). Không có bộ công khai nào vừa đúng góc nhìn camera cố định, vừa có nhiều
+xe máy, vừa ở Việt Nam; đây là lý do nhóm trộn nhiều nguồn và tự quay thêm từ camera
+iHanoi.
+
+\subsection{Phương pháp phát hiện xe}
+\label{sec:lit-det}
+\paragraph{Phương pháp cổ điển.} Trước học sâu, camera cố định thường dùng trừ nền: học
+một mô hình nền theo thời gian rồi coi pixel thay đổi là xe~\cite{stauffer}, hoặc trượt
+cửa sổ với đặc trưng HOG và bộ phân loại SVM~\cite{hog}. Cách này nhanh và không cần nhiều
+nhãn, nhưng không phân biệt được loại xe, dễ hỏng khi đổi ánh sáng, có bóng đổ hoặc xe đứng
+yên, và gộp các xe sát nhau thành một khối. Với dòng xe máy dày đặc ở Hà Nội, nhược điểm
+cuối là nghiêm trọng nhất.
+
+\paragraph{Hai bước.} R-CNN~\cite{rcnn} mở đầu hướng học sâu: đề xuất vùng có thể chứa
+vật, rồi dùng mạng tích chập phân loại từng vùng. Fast R-CNN~\cite{fastrcnn} dùng chung
+đặc trưng cho mọi vùng, Faster R-CNN~\cite{fasterrcnn} thay bước đề xuất vùng bằng một mạng
+con học được, và FPN~\cite{fpn} thêm kim tự tháp đặc trưng để bắt vật ở nhiều cỡ. Họ này
+chính xác, đặc biệt với vật lớn, nhưng chậm vì phải xử lý từng vùng.
+
+\paragraph{Một bước.} SSD~\cite{ssd} và YOLO~\cite{yolo} dự đoán thẳng khung bao và lớp
+trên lưới đặc trưng trong một lần chạy mạng, nhanh hơn nhiều so với hai bước.
+RetinaNet~\cite{retinanet} chỉ ra điểm yếu chính của một bước là mất cân bằng giữa nền và
+vật, và đề xuất focal loss để sửa. Họ YOLO được cải tiến liên tục:
+YOLOv3~\cite{yolov3} thêm dự đoán ở ba cỡ, YOLOv4~\cite{yolov4} gom nhiều kỹ thuật tăng
+cường dữ liệu như mosaic; các bản của Ultralytics~\cite{ultralytics}
+(YOLOv8~\cite{yolov8}, YOLO11~\cite{yolo11}) bỏ anchor và trở thành lựa chọn phổ biến
+cho ứng dụng thời gian thực. YOLO26~\cite{yolo26} là bản mới nhất, dự đoán thẳng tập khung
+nên không cần bước lọc trùng NMS ở cuối.
+
+\paragraph{Transformer.} DETR~\cite{detr} coi phát hiện là bài toán dự đoán tập: mỗi
+truy vấn sinh tối đa một khung, ghép với nhãn thật bằng thuật toán Hungary, nên không cần
+anchor hay NMS. Đổi lại, DETR hội tụ chậm và kém với vật nhỏ. Deformable
+DETR~\cite{deformdetr} chỉ chú ý tới vài điểm quanh mỗi vị trí để sửa hai nhược điểm này,
+và RT-DETR~\cite{rtdetr} là bản tối ưu cho thời gian thực, được công bố là vượt các bản YOLO
+cùng thời trên COCO.
+
+\paragraph{So sánh các họ.} Các công bố so sánh chủ yếu trên COCO, nơi thứ hạng thay đổi
+theo từng thế hệ mô hình: Transformer và hai bước thường có mAP cao hơn, một bước nhanh
+hơn. Thứ hạng trên COCO chưa chắc giữ nguyên trên camera giao thông Việt Nam, vì vật ở đây
+nhỏ hơn và dày đặc hơn nhiều. Vì vậy báo cáo chọn đại diện của cả ba họ (một bước, hai
+bước, Transformer) và so sánh chúng trên cùng dữ liệu iHanoi thay vì dựa vào bảng xếp hạng
+COCO.
+
+\subsection{Theo dõi và đếm xe}
+\label{sec:lit-count}
+Đếm xe từ video thường gồm ba bước: phát hiện xe ở từng khung, nối các khung của cùng một
+xe thành một quỹ đạo (theo dõi), rồi đếm khi quỹ đạo cắt một vạch ảo hoặc đi vào một vùng.
+SORT~\cite{sort} nối khung bằng bộ lọc Kalman và ghép theo IoU, rất nhanh;
+DeepSORT~\cite{deepsort} thêm đặc trưng hình ảnh để giữ đúng mã xe khi bị che;
+ByteTrack~\cite{bytetrack} giữ lại cả các khung có điểm tin cậy thấp để nối quỹ đạo, giảm
+mất xe khi bị che khuất. Track đếm xe theo hướng đi của AI City Challenge~\cite{aicity}
+cho thấy độ chính xác đếm phụ thuộc chủ yếu vào chất lượng bộ phát hiện: xe bị bỏ sót ở
+nhiều khung liên tiếp sẽ bị đếm thiếu, xe bị báo sai lặp lại sẽ bị đếm thừa. Đây là lý do
+báo cáo dồn trọng tâm vào việc chọn bộ phát hiện.
+
+\subsection{Đánh giá và khoảng trống}
+\label{sec:lit-eval}
+Thước đo chuẩn là mAP: trung bình độ chính xác theo lớp, ở ngưỡng IoU 0.5 như
+PASCAL VOC~\cite{voc} hoặc trung bình các ngưỡng 0.5--0.95 như COCO~\cite{coco}. mAP gộp
+mọi ngưỡng tin cậy nên tiện để xếp hạng, nhưng không trả lời câu hỏi khi chạy thật ở
+\emph{một} ngưỡng thì bỏ sót bao nhiêu xe và báo sai bao nhiêu. Nhiều nghiên cứu cũng chỉ ra
+mô hình giảm mạnh độ chính xác khi chuyển sang miền dữ liệu khác (camera, thời tiết, quốc
+gia khác)~\cite{dafrcnn}. Khi thiếu nhãn trên miền đích, một hướng phổ biến là dùng mô hình
+lớn gán nhãn giả rồi huấn luyện mô hình nhỏ, theo ý tưởng chưng cất tri
+thức~\cite{distill} và Noisy Student~\cite{noisystudent}; nhóm dùng cách này cho khung
+hình iHanoi.
+
+Tóm lại, khoảng trống mà báo cáo nhắm tới gồm ba điểm:
+\begin{enumerate}
+  \item Các mô hình thường được so sánh trên COCO hoặc trên tập test chia theo ảnh, chưa
+        có so sánh trên \textbf{camera giao thông Việt Nam chưa từng thấy khi huấn luyện}.
+  \item So sánh thường chỉ dùng mAP; báo cáo dùng thêm \textbf{bỏ sót, nhầm lớp, báo sai ở
+        ngưỡng chạy thật}, tách theo lớp, theo camera và theo kích thước xe.
+  \item Độ chính xác và tốc độ thường được báo cáo riêng; báo cáo chọn mô hình theo
+        \textbf{cả hai cùng lúc}, với điều kiện tốc độ đặt trước (mục~\ref{sec:methods}).
+\end{enumerate}
 
 % ============================================================
 \section{Chuẩn bị dữ liệu (Data Preparation)}
@@ -761,6 +838,36 @@ camera trên ứng dụng.
   \url{https://universe.roboflow.com/ees-workspace-ooaul/vehicledataset-apzab}
 \bibitem{tesi} \emph{tesi}. Roboflow Universe.
   \url{https://universe.roboflow.com/cv-2022-kyjj6/tesi}
+\bibitem{voc} M. Everingham, L. Van Gool, C. K. I. Williams, J. Winn, A. Zisserman.
+  The PASCAL Visual Object Classes (VOC) Challenge. \emph{IJCV}, 2010.
+\bibitem{bdd100k} F. Yu et al. BDD100K: A Diverse Driving Dataset for Heterogeneous
+  Multitask Learning. \emph{CVPR}, 2020.
+\bibitem{idd} G. Varma, A. Subramanian, A. Namboodiri, M. Chandraker, C. V. Jawahar. IDD:
+  A Dataset for Exploring Problems of Autonomous Navigation in Unconstrained
+  Environments. \emph{WACV}, 2019.
+\bibitem{aicity} M. Naphade et al. The 4th AI City Challenge. \emph{CVPR Workshops}, 2020.
+\bibitem{stauffer} C. Stauffer, W. E. L. Grimson. Adaptive background mixture models for
+  real-time tracking. \emph{CVPR}, 1999.
+\bibitem{hog} N. Dalal, B. Triggs. Histograms of Oriented Gradients for Human Detection.
+  \emph{CVPR}, 2005.
+\bibitem{rcnn} R. Girshick, J. Donahue, T. Darrell, J. Malik. Rich feature hierarchies for
+  accurate object detection and semantic segmentation. \emph{CVPR}, 2014.
+\bibitem{fastrcnn} R. Girshick. Fast R-CNN. \emph{ICCV}, 2015.
+\bibitem{fpn} T.-Y. Lin, P. Dollár, R. Girshick, K. He, B. Hariharan, S. Belongie. Feature
+  Pyramid Networks for Object Detection. \emph{CVPR}, 2017.
+\bibitem{ssd} W. Liu et al. SSD: Single Shot MultiBox Detector. \emph{ECCV}, 2016.
+\bibitem{retinanet} T.-Y. Lin, P. Goyal, R. Girshick, K. He, P. Dollár. Focal Loss for
+  Dense Object Detection. \emph{ICCV}, 2017.
+\bibitem{yolov3} J. Redmon, A. Farhadi. YOLOv3: An Incremental Improvement.
+  \emph{arXiv:1804.02767}, 2018.
+\bibitem{yolov4} A. Bochkovskiy, C.-Y. Wang, H.-Y. M. Liao. YOLOv4: Optimal Speed and
+  Accuracy of Object Detection. \emph{arXiv:2004.10934}, 2020.
+\bibitem{deformdetr} X. Zhu, W. Su, L. Lu, B. Li, X. Wang, J. Dai. Deformable DETR:
+  Deformable Transformers for End-to-End Object Detection. \emph{ICLR}, 2021.
+\bibitem{deepsort} N. Wojke, A. Bewley, D. Paulus. Simple Online and Realtime Tracking
+  with a Deep Association Metric. \emph{ICIP}, 2017.
+\bibitem{dafrcnn} Y. Chen, W. Li, C. Sakaridis, D. Dai, L. Van Gool. Domain Adaptive
+  Faster R-CNN for Object Detection in the Wild. \emph{CVPR}, 2018.
 \end{thebibliography}
 
 \end{document}
