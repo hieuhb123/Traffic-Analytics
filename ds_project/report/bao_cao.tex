@@ -113,55 +113,20 @@ Thành phố có mạng hơn 300 camera giao thông công khai qua ứng dụng 
 nhưng hình ảnh thô chưa cho biết có bao nhiêu xe, loại xe nào, đường có đang ùn tắc
 hay không. Đếm tay không làm được ở quy mô hàng trăm camera chạy liên tục.
 
-Nhóm chọn đề tài này vì ba lý do. Thứ nhất, đây là dữ liệu thật, cập nhật liên tục và
-gắn với một vấn đề đô thị cụ thể. Thứ hai, bài toán đi qua đủ các bước của một dự án
-khoa học dữ liệu: thu thập, làm sạch, gán nhãn, mô hình hóa và đánh giá trung thực.
-Thứ ba, có rất nhiều mô hình phát hiện đối tượng với các con số công bố trên COCO, nhưng
-không có con số nào cho biết mô hình nào hợp với camera Hà Nội;
-câu hỏi đó chỉ trả lời được bằng cách tự so sánh trên dữ liệu đích.
+Nhóm chọn đề tài này vì đây là dữ liệu thật, cập nhật liên tục, gắn với một vấn đề đô
+thị cụ thể, và đi qua đủ các bước của một dự án khoa học dữ liệu: thu thập, làm sạch,
+gán nhãn, mô hình hóa và đánh giá trung thực.
 
-\subsection{Tổng quan nghiên cứu liên quan (Literature research)}
+\subsection{Vấn đề cần giải quyết}
+Có rất nhiều mô hình phát hiện đối tượng, mỗi mô hình công bố điểm số trên bộ COCO,
+nhưng không con số nào cho biết mô hình nào hợp với camera Hà Nội: góc đặt cao, nhiều xe
+máy nhỏ, độ nét và ánh sáng khác nhau giữa các camera. Vì vậy vấn đề của nhóm là:
 
-\paragraph{Người ta đã làm thế nào: phương pháp.}
-Phát hiện xe là một trường hợp của bài toán phát hiện đối tượng (object detection).
-Có ba hướng chính, và báo cáo so sánh đại diện của cả ba:
-\begin{itemize}
-  \item \textbf{Hai bước}, tiêu biểu là Faster R-CNN~\cite{fasterrcnn}: một mạng đề
-        xuất vùng có thể chứa vật, sau đó phân loại và chỉnh lại từng vùng. Thường
-        chính xác nhưng chậm hơn.
-  \item \textbf{Một bước}, tiêu biểu là họ YOLO~\cite{yolo}: dự đoán trực tiếp khung
-        bao và lớp trên một lưới đặc trưng trong một lần chạy mạng. Các phiên bản của
-        Ultralytics~\cite{ultralytics} (YOLOv8~\cite{yolov8}, YOLO11~\cite{yolo11},
-        YOLO26~\cite{yolo26}) là lựa chọn phổ biến cho ứng dụng thời gian thực.
-  \item \textbf{Transformer}, bắt đầu từ DETR~\cite{detr}: dự đoán thẳng tập khung, bỏ
-        được bước NMS, nhưng cần nhiều dữ liệu và tính toán. RT-DETR~\cite{rtdetr} là
-        bản được thiết kế để chạy thời gian thực.
-\end{itemize}
-Để \textbf{đếm xe} trên video, cách làm phổ biến là ghép bộ phát hiện với bộ theo dõi
-nhiều đối tượng như SORT~\cite{sort} hoặc ByteTrack~\cite{bytetrack}, gán cho mỗi xe
-một mã theo dõi rồi đếm khi xe đi qua một vạch ảo.
-
-\paragraph{Người ta đã làm thế nào: dữ liệu.}
-Các bộ dữ liệu lớn có nhãn xe gồm COCO~\cite{coco} (ảnh đời thường, 80 lớp, có car,
-motorcycle, bus, truck), KITTI~\cite{kitti} (camera gắn trên ô tô, châu Âu) và
-UA-DETRAC~\cite{detrac} (camera giao thông cố định ở Trung Quốc, gần như không có xe
-máy). Với giao thông nhiều xe máy, các nhóm thường tự gán nhãn và chia sẻ trên
-Roboflow Universe, ví dụ bộ \emph{vietnam-vehicle-detection}~\cite{roboflow}. Các bộ
-này thường nhỏ (vài nghìn ảnh), chia train/test theo ảnh chứ không theo camera, nên
-điểm test dễ cao hơn hiệu năng thật trên camera mới.
-
-\paragraph{Khi thiếu nhãn trên miền đích.}
-Khi mô hình được huấn luyện trên một miền dữ liệu nhưng dùng ở miền khác, hiệu năng
-giảm mạnh (domain shift). Một cách xử lý phổ biến là \textbf{tự gán nhãn giả}
-(pseudo-labeling) bằng một mô hình lớn hơn rồi huấn luyện mô hình nhỏ trên nhãn đó, theo
-ý tưởng chưng cất tri thức~\cite{distill} và self-training kiểu Noisy
-Student~\cite{noisystudent}. Nhóm dùng cách này để có dữ liệu huấn luyện từ chính camera
-iHanoi (mục~\ref{sec:data}).
-
-\subsection{Mục tiêu và phạm vi}
-\textbf{Câu hỏi nghiên cứu:} trong các họ mô hình phát hiện đối tượng hiện có, mô hình
-nào phát hiện tốt nhất bốn loại xe trên camera iHanoi mà vẫn chạy thời gian thực,
-và vì sao?
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{\centering
+\emph{Trong các họ mô hình phát hiện đối tượng hiện có, mô hình nào phát hiện tốt nhất
+bốn loại xe trên camera iHanoi mà vẫn chạy thời gian thực, và vì sao?}}}
+\end{center}
 
 \begin{itemize}
   \item \textbf{Bốn lớp xe:} car, motorcycle, truck, bus.
@@ -172,10 +137,43 @@ và vì sao?
 \end{itemize}
 
 % ============================================================
+\section{Tổng quan nghiên cứu (Literature Research)}
+\label{sec:lit}
+Mục này tóm tắt người khác đã làm bài toán phát hiện và đếm xe như thế nào: dùng dữ liệu
+gì và phương pháp gì.
+
+\subsection{Nguồn dữ liệu}
+Các bộ dữ liệu lớn có nhãn xe gồm COCO~\cite{coco} (ảnh đời thường, 80 lớp, có car,
+motorcycle, bus, truck), KITTI~\cite{kitti} (camera gắn trên ô tô, châu Âu) và
+UA-DETRAC~\cite{detrac} (camera giao thông cố định ở Trung Quốc, gần như không có xe
+máy). Với giao thông nhiều xe máy, các nhóm thường tự gán nhãn và chia sẻ trên
+Roboflow Universe, ví dụ bộ \emph{vietnam-vehicle-detection}~\cite{roboflow}. Các bộ
+này thường nhỏ (vài nghìn ảnh), chia train/test theo ảnh chứ không theo camera, nên
+điểm test dễ cao hơn hiệu năng thật trên camera mới.
+
+\subsection{Phương pháp}
+\begin{itemize}
+  \item \textbf{Hai bước}, tiêu biểu là Faster R-CNN~\cite{fasterrcnn}: đề xuất vùng có
+        thể chứa vật, rồi phân loại và chỉnh từng vùng. Thường chính xác nhưng chậm.
+  \item \textbf{Một bước}, tiêu biểu là họ YOLO~\cite{yolo}: dự đoán thẳng khung bao và
+        lớp trong một lần chạy mạng. Các bản của Ultralytics~\cite{ultralytics}
+        (YOLOv8~\cite{yolov8}, YOLO11~\cite{yolo11}, YOLO26~\cite{yolo26}) phổ biến cho
+        ứng dụng thời gian thực.
+  \item \textbf{Transformer}, từ DETR~\cite{detr}: dự đoán thẳng tập khung, bỏ được bước
+        NMS nhưng tốn tính toán; RT-DETR~\cite{rtdetr} là bản dành cho thời gian thực.
+  \item \textbf{Đếm xe:} ghép bộ phát hiện với bộ theo dõi như SORT~\cite{sort} hoặc
+        ByteTrack~\cite{bytetrack}, đếm khi xe đi qua một vạch ảo.
+  \item \textbf{Khi thiếu nhãn trên miền đích:} dùng mô hình lớn gán nhãn giả rồi huấn
+        luyện mô hình nhỏ, theo ý tưởng chưng cất tri thức~\cite{distill} và Noisy
+        Student~\cite{noisystudent}.
+\end{itemize}
+Báo cáo này so sánh đại diện của cả ba họ phương pháp trên cùng dữ liệu camera iHanoi.
+
+% ============================================================
 \section{Chuẩn bị dữ liệu (Data Preparation)}
 \label{sec:data}
 
-\subsection{Cách chuẩn bị dữ liệu}
+\subsection{Cách chuẩn bị dữ liệu (How you prepare data)}
 Dữ liệu huấn luyện được trộn từ bộ Roboflow \emph{vietnam-vehicle-detection}~\cite{roboflow},
 ba bộ công khai nước ngoài (\emph{Road Vehicle Images} của Bangladesh~\cite{bdroad},
 \emph{vehicledataset} của Malaysia~\cite{vehicleds}, \emph{tesi} của
@@ -237,7 +235,7 @@ YOLO26x được nhóm \textbf{sửa tay toàn bộ} trên Roboflow (thêm hoặ
 khung bao, đổi 80 xe tải thành ô tô\dots). Cả 23 camera này bị loại khỏi dữ liệu huấn
 luyện.
 
-\subsection{Khám phá và làm sạch dữ liệu (EDA + Clean)}
+\subsection{EDA, tiền xử lý và làm sạch (EDA + Data preprocessing + Clean)}
 
 \paragraph{Đặc điểm của dữ liệu xe Việt Nam.} Script \texttt{01\_preprocess\_eda.py} kiểm
 tra bộ Roboflow Việt Nam (2012 ảnh, 15\,659 khung bao): không có ảnh thiếu nhãn, dòng
@@ -296,7 +294,7 @@ xe tải nhất (bù cho hai lớp hiếm).
 \paragraph{Chống rò rỉ.} Tập train/val camera chia \emph{theo camera} (90 / 10 camera),
 không theo ảnh, và toàn bộ camera của tập đánh giá bị loại khỏi cả hai.
 
-\subsection{Thống kê cuối cùng}
+\subsection{Thống kê cuối cùng (Final stats)}
 \begin{table}[H]
 \centering
 \caption{Dữ liệu sau khi chuẩn bị. Mọi mô hình ở mục~\ref{sec:methods} dùng chung tập
@@ -332,7 +330,7 @@ nhất (379 khung); lỗi giải mã và màn hình xám/xanh rất ít nhờ qu
 \section{Phát biểu bài toán (Problem Formulation)}
 \label{sec:problem}
 
-\subsection{Input và Output}
+\subsection{Input $\rightarrow$ Output}
 \begin{itemize}
   \item \textbf{Input:} một khung hình $I \in [0,255]^{H \times W \times 3}$ lấy từ video
         camera iHanoi (thường $1920 \times 1080$), được thu về cạnh dài 1280 trước khi đưa vào
@@ -388,7 +386,7 @@ Mô hình phải thoả hai điều kiện, theo thứ tự ưu tiên:
 \end{enumerate}
 
 \subsection{Các mô hình được so sánh}
-Nhóm fine-tune sáu mô hình, đại diện cho ba hướng ở mục~\ref{sec:intro}:
+Nhóm fine-tune sáu mô hình, đại diện cho ba họ ở mục~\ref{sec:lit}:
 \begin{table}[H]
 \centering
 \caption{Các mô hình được so sánh.}
@@ -464,7 +462,7 @@ ngưỡng IoU 0.5--0.95) trên tập test Roboflow Việt Nam (302 ảnh), ký h
 
 \paragraph{Tốc độ.} Số khung/giây (FPS) ở ảnh 1280.
 
-\subsection{So sánh các mô hình}
+\subsection{Hiệu năng (Performance)}
 \label{sec:arch-ft}
 Bảng~\ref{tab:models} là kết quả chính, ở ảnh 1280 (cấu hình dùng thật);
 Hình~\ref{fig:other-archs} vẽ đường bỏ sót -- báo sai qua các ngưỡng.
@@ -558,28 +556,29 @@ nhưng vẫn chỉ đạt 23 khung/giây, dưới tiêu chí.
 \section{Kết luận (Conclusion)}
 \label{sec:conclusion}
 
-\subsection{Trả lời câu hỏi nghiên cứu}
-Trong sáu mô hình thuộc ba họ được fine-tune trên cùng dữ liệu, \textbf{YOLO26s} là lựa
-chọn phù hợp nhất cho camera iHanoi: đạt 43 khung/giây ở ảnh 1280,
-bỏ sót 20.3\,\% số xe trên camera chưa thấy (ô tô 13.8\,\%, xe máy 20.2\,\%), báo sai
-25.2\,\%, thấp nhất trong các mô hình cỡ s, và không kém có ý nghĩa so với mô hình YOLO nào.
-YOLO26s được chọn vì ổn định, không phải vì vượt trội rõ rệt: YOLO11s gần tương đương (bỏ
-sót ít hơn 2.1 điểm nhưng báo sai nhiều hơn 3.3 điểm), YOLO26n nhanh gấp đôi, còn Faster
-R-CNN và RT-DETR-l vừa kém chính xác hơn vừa không đạt thời gian thực.
+\subsection{Thông điệp chính (Take-home message)}
+\begin{center}
+\fbox{\parbox{0.9\textwidth}{
+\textbf{Với camera giao thông Hà Nội, dữ liệu đúng miền quan trọng hơn kiến trúc mô
+hình; khi đã có dữ liệu đó, YOLO26s là lựa chọn cân bằng nhất giữa độ chính xác và tốc
+độ.}}}
+\end{center}
 
-\subsection{Bài học}
 \begin{enumerate}
-  \item \textbf{Dữ liệu đúng miền quan trọng hơn chọn kiến trúc.} Sau khi fine-tune trên
-        cùng dữ liệu camera, bốn mô hình YOLO chỉ cách nhau khoảng $\pm 2$ điểm bỏ sót.
+  \item \textbf{Chọn YOLO26s.} 43 khung/giây ở ảnh 1280, bỏ sót 20.3\,\% số xe trên
+        camera chưa thấy (ô tô 13.8\,\%, xe máy 20.2\,\%), báo sai 25.2\,\%, thấp nhất
+        trong các mô hình cỡ s, và không kém có ý nghĩa so với mô hình YOLO nào. Nó được
+        chọn vì ổn định, không phải vì vượt trội rõ rệt: YOLO11s gần tương đương, YOLO26n
+        nhanh gấp đôi nếu cần phục vụ nhiều camera hơn.
+  \item \textbf{Kiến trúc trong họ YOLO ít quan trọng.} Sau khi fine-tune trên cùng dữ
+        liệu camera, bốn mô hình YOLO chỉ cách nhau khoảng $\pm 2$ điểm bỏ sót.
+  \item \textbf{Mô hình ``mạnh hơn'' chưa chắc tốt hơn.} Faster R-CNN và RT-DETR-l vừa
+        kém chính xác hơn trên camera thật vừa không đạt thời gian thực (26 và 8
+        khung/giây ở ảnh 1280).
   \item \textbf{Điểm trên tập test công khai không đủ để chọn mô hình.} RT-DETR-l có
-        mAP@50--95 trên tập test VN cao nhất (0.708) nhưng trên camera thật ở ảnh 1280 bỏ
-        sót gần gấp đôi YOLO26s. Phải so sánh trên dữ liệu đích, ở camera chưa thấy, qua
-        nhiều ngưỡng.
-  \item \textbf{Chênh lệch nhỏ cần kiểm định.} Với 23 camera, chênh lệch 1--2 điểm thường
-        nằm trong dao động ngẫu nhiên; bootstrap theo camera cho thấy chênh lệch nào thật.
-  \item \textbf{Tốc độ phải đo ở kích thước ảnh dùng thật.} RT-DETR-l được công bố là
-        mô hình thời gian thực, nhưng ở ảnh 1280 chỉ đạt 8 khung/giây; Faster R-CNN đạt 26
-        khung/giây.
+        mAP VN cao nhất (0.708) nhưng trên camera thật bỏ sót gần gấp đôi YOLO26s. Phải
+        đánh giá trên dữ liệu đích, ở camera chưa thấy, qua nhiều ngưỡng, và kiểm định
+        chênh lệch (bootstrap theo camera) trước khi kết luận.
   \item \textbf{Nhãn giả từ mô hình lớn thay được gán tay.} Mô hình nhỏ học từ nhãn của
         YOLO26x trên đúng miền ảnh đích, và ở xe máy còn bỏ sót ít hơn thầy.
 \end{enumerate}
@@ -590,8 +589,7 @@ R-CNN và RT-DETR-l vừa kém chính xác hơn vừa không đạt thời gian 
         huấn luyện.
   \item Huấn luyện RT-DETR-l đủ 30 epoch và ở ảnh 1280.
   \item Bổ sung các xe máy còn thiếu vào nhãn tập đánh giá để đo báo sai chính xác hơn.
-  \item Quay thêm vào buổi tối, giờ cao điểm và ngày mưa.
-  \item Cải thiện xe tải: thống nhất định nghĩa car/truck, gán tay thêm xe tải.
+  \item Quay thêm vào buổi tối, giờ cao điểm và ngày mưa; cải thiện lớp xe tải.
   \item Đếm tay vài đoạn video để đo sai số đếm xe qua vạch.
 \end{itemize}
 
