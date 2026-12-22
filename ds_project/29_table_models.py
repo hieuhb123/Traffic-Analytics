@@ -42,6 +42,13 @@ def result1280(name, src):
     return O['Faster R-CNN MobileNetV3-FPN (fine-tune)']['imgsz']['1280']['nguong']['0.35']
 
 
+def map_vn(name, src):
+    """mAP@50--95 trên tập test Roboflow Việt Nam."""
+    if src == 'ult':
+        return A[f'ft|{name}']['vn_test']['map50_95']
+    return json.load(open(ROOT / 'runs/arch_frcnn_mbv3/vn_test.json', encoding='utf-8'))['map50_95']
+
+
 SHORT = {'Faster R-CNN MobileNetV3': 'Faster R-CNN MBv3'}
 CLS = ['car', 'motorcycle', 'truck', 'bus', 'all']
 
@@ -51,19 +58,21 @@ def main():
     L = [r'\begin{table}[H]', r'\centering',
          r'\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 1280, ngưỡng 0.35, trên tập đánh '
          r'giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với '
-         r'batch 1, FP32. In đậm: mô hình được chọn.}',
+         r'batch 1, FP32. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn.}',
          r'\label{tab:models}', r'\footnotesize\setlength{\tabcolsep}{3.5pt}',
-         r'\resizebox{\textwidth}{!}{%', r'\begin{tabular}{@{}lrccccc@{}}', r'\toprule',
-         r'\textbf{Mô hình} & \textbf{FPS} & '
+         # bảng rộng hơn lề chữ một chút (lấn sang lề mỗi bên 1.2 cm)
+         r'\makebox[\textwidth][c]{\resizebox{\dimexpr\textwidth+2.4cm\relax}{!}{%',
+         r'\begin{tabular}{@{}lrcccccc@{}}', r'\toprule',
+         r'\textbf{Mô hình} & \textbf{FPS} & \textbf{mAP VN} & '
          + ' & '.join(rf'\textbf{{{n}}} ({gt[c]["gt"]})' for n, c in
                       zip(['ô tô', 'xe máy', 'xe tải', 'xe buýt', 'Tất cả'], CLS)) + r' \\', r'\midrule']
     for name, fam, src in ROWS:
         r = result1280(name, src)
-        cells = [SHORT.get(name, name), f'{fps1280(name, src):.0f}'] + [bnb(r, c) for c in CLS]
+        cells = [SHORT.get(name, name), f'{fps1280(name, src):.0f}', f'{map_vn(name, src):.3f}'] + [bnb(r, c) for c in CLS]
         if name == SEL:
             cells = [rf'\textbf{{{c}}}' for c in cells]
         L.append(' & '.join(cells) + r' \\')
-    L += [r'\bottomrule', r'\end{tabular}}', r'\end{table}']
+    L += [r'\bottomrule', r'\end{tabular}}}', r'\end{table}']
     (ROOT / 'ds_project/report/tab_models.tex').write_text('\n'.join(L) + '\n', encoding='utf-8')
     print('ghi tab_models.tex')
 
