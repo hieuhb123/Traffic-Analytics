@@ -234,12 +234,53 @@ Tóm lại, khoảng trống mà báo cáo nhắm tới gồm ba điểm:
 \label{sec:data}
 
 \subsection{Cách chuẩn bị dữ liệu (How you prepare data)}
-Dữ liệu huấn luyện được trộn từ bộ Roboflow \emph{vietnam-vehicle-detection}~\cite{roboflow},
-ba bộ công khai nước ngoài (\emph{Road Vehicle Images} của Bangladesh~\cite{bdroad},
-\emph{vehicledataset} của Malaysia~\cite{vehicleds}, \emph{tesi} của
-Montreal~\cite{tesi}, đều đưa về 4 lớp) và khung hình do nhóm tự quay từ camera iHanoi.
-Phần dưới đây mô tả phần dữ liệu camera, vì đó là miền dữ liệu đích và là nơi có tập
-đánh giá.
+Dữ liệu gồm hai phần: \textbf{bộ công khai trộn} (bốn bộ có sẵn trên mạng, đưa về chung
+4 lớp car, motorcycle, truck, bus) và \textbf{dữ liệu camera iHanoi} do nhóm tự quay. Số ảnh
+và số xe của từng phần nằm ở Bảng~\ref{tab:final}.
+
+\paragraph{Bộ công khai trộn.} Mỗi bộ gốc đặt tên lớp theo cách riêng, nên phải xử lý
+riêng trước khi gộp (\texttt{06\_roadvehicle\_convert.py},
+\texttt{12\_build\_mix\_dataset.py}):
+\begin{itemize}
+  \item \textbf{Roboflow \emph{vietnam-vehicle-detection}~\cite{roboflow}} (Việt Nam,
+        1509 ảnh train): đã đúng 4 lớp nên giữ nguyên nhãn. Mỗi ảnh được đưa vào tập train
+        \textbf{3 lần} để ảnh Việt Nam không bị các bộ nước ngoài lấn át. Tập valid (201 ảnh)
+        và test (302 ảnh) của bộ này được giữ riêng.
+  \item \textbf{\emph{Road Vehicle Images}~\cite{bdroad}} (Bangladesh, 2704 ảnh): 21 loại
+        phương tiện được gộp về 4 lớp: car, suv, taxi, van, minivan, ambulance, policecar
+        $\to$ car; motorbike, scooter $\to$ motorcycle; truck, pickup, army vehicle,
+        garbagevan $\to$ truck; bus, minibus $\to$ bus. Các loại không thuộc 4 lớp (xe ba
+        bánh, xích lô, xe đạp\dots) bị bỏ nhãn.
+  \item \textbf{\emph{vehicledataset}~\cite{vehicleds}} (Malaysia, lấy ngẫu nhiên 2500
+        ảnh): chỉ có 2 lớp, motorcycle và ``vehicle''. Xe máy giữ nguyên. Với mỗi khung
+        ``vehicle'', nhóm giữ nguyên tọa độ do người vẽ và chỉ chọn lớp bằng YOLO26x: khung
+        YOLO26x trùng (IoU $\ge 0.5$) thì lấy lớp của YOLO26x (car, truck hoặc bus), không
+        trùng thì mặc định là car. Ảnh có hơn 30\,\% xe lớn không khớp bị bỏ (100 ảnh), còn
+        2400 ảnh.
+  \item \textbf{\emph{tesi}~\cite{tesi}} (Montreal, lấy ngẫu nhiên 2000 ảnh): có 5 lớp
+        bus, construction, cyclist, pedestrian, vehicle. Giữ bus, bỏ ba lớp không phải xe,
+        còn ``vehicle'' được chọn lớp bằng YOLO26x như trên (chặt hơn với xe tải, vì ảnh nhỏ
+        và nhòe). Bỏ 561 ảnh có nhiều xe không khớp, còn 1439 ảnh.
+\end{itemize}
+Gộp lại được 11\,070 ảnh train (đã tính 3 lần ảnh Việt Nam). Bộ Việt Nam đông xe máy;
+ba bộ nước ngoài bù thêm xe tải và xe buýt, hai lớp mà bộ Việt Nam rất thiếu.
+
+\paragraph{Train, val và test là gì.} Cả 6 mô hình dùng chung các tập sau:
+\begin{itemize}
+  \item \textbf{Tập train} (17\,573 ảnh) = bộ công khai trộn (11\,070) + camera iHanoi
+        của 90 camera (6503). Mô hình học từ tập này.
+  \item \textbf{Tập val} (901 ảnh) = valid của bộ Việt Nam (201) + camera iHanoi của 10
+        camera khác (700). Chỉ dùng để chọn epoch tốt nhất và dừng sớm, không dùng để so
+        sánh mô hình.
+  \item \textbf{Test VN} (302 ảnh) = test của bộ Roboflow Việt Nam. Dùng để tính cột mAP VN
+        trong Bảng~\ref{tab:models}, chỉ để tham khảo vì cùng cảnh với ảnh train
+        (mục~\ref{sec:eda}).
+  \item \textbf{Tập đánh giá} (215 khung, 23 camera iHanoi, sửa nhãn tay) là tập dùng để so
+        sánh và chọn mô hình. 23 camera này không xuất hiện trong train hay val.
+\end{itemize}
+
+Phần dưới đây mô tả cách làm dữ liệu camera iHanoi, vì đó là miền dữ liệu đích và là nơi
+có tập đánh giá.
 
 \paragraph{Thu thập video.} Nhóm viết công cụ \texttt{record\_direct.py} đọc thẳng luồng
 gốc của camera thay vì ghi màn hình (ghi màn hình chỉ được khoảng 4.8 khung/giây và hình
@@ -296,6 +337,7 @@ khung bao, đổi 80 xe tải thành ô tô\dots). Cả 23 camera này bị lo�
 luyện.
 
 \subsection{EDA, tiền xử lý và làm sạch (EDA + Data preprocessing + Clean)}
+\label{sec:eda}
 
 \paragraph{Đặc điểm của dữ liệu xe Việt Nam.} Script \texttt{01\_preprocess\_eda.py} kiểm
 tra bộ Roboflow Việt Nam (2012 ảnh, 15\,659 khung bao): không có ảnh thiếu nhãn, dòng
@@ -365,7 +407,14 @@ huấn luyện và tập val này.}
 \toprule
 \textbf{Phần} & \textbf{Ảnh} & \textbf{Camera} & \textbf{car} & \textbf{motorcycle} & \textbf{truck} & \textbf{bus} \\
 \midrule
-Bộ công khai trộn, train          & 11\,070 & --  & 65\,603 & 30\,819 & 6583 & 4066 \\
+Bộ công khai trộn (train)         & 11\,070 & --  & 65\,603 & 30\,819 & 6583 & 4066 \\
+\quad Roboflow Việt Nam ($\times 3$)  & 4527  & --  & 15\,105 & 18\,429 & 1218 & 375 \\
+\quad Bangladesh                  & 2704  & --  & 7087   & 1986    & 2540 & 3002 \\
+\quad vehicledataset (Malaysia)   & 2400  & --  & 30\,304 & 10\,393 & 2386 & 435 \\
+\quad tesi (Montreal)             & 1439  & --  & 13\,107 & 11      & 439  & 254 \\
+Roboflow Việt Nam, valid (val)    & 201   & --  & 722    & 827     & 48   & 16 \\
+Roboflow Việt Nam, test (test VN) & 302   & --  & 975    & 1263    & 73   & 27 \\
+\midrule
 Camera iHanoi (nhãn YOLO26x)      & 7203  & 100 & 74\,032 & 119\,869 & 5455 & 3416 \\
 \quad trong đó train / val        & 6503 / 700 & 90 / 10 & & & & \\
 \midrule
