@@ -4,16 +4,16 @@ Mô hình phát hiện ô tô, xe máy, xe tải, xe buýt trên camera iHanoi. 
 
 ## Kết quả chính
 
-Tập đánh giá: 215 khung, 23 camera iHanoi không có trong dữ liệu huấn luyện, nhãn sửa tay. Ảnh đầu vào 640 px (cạnh dài), ngưỡng 0.35.
+Tập đánh giá: 215 khung, 23 camera iHanoi không có trong dữ liệu huấn luyện, nhãn sửa tay. Ngưỡng 0.35. Ảnh đầu vào (cạnh dài) 640 px ở ba dòng đầu, 1280 px ở mô hình được chọn.
 
 | Mô hình | Bỏ sót | Báo sai |
 |---|---|---|
 | YOLO26s, chỉ học bộ Roboflow Việt Nam | 62.8% | – |
 | + 6543 ảnh nước ngoài | 55.2% | – |
 | + 6503 ảnh iHanoi (nhãn YOLO26x) | 22.2% | – |
-| **YOLO26s được chọn** (`runs/arch_yolo26s/weights/best.pt`) | **19.8%** | **21.4%** |
+| **YOLO26s được chọn** (`runs/arch_yolo26s/weights/best.pt`) | **20.3%** | **25.2%** |
 
-Mô hình được chọn chạy khoảng 118 khung/giây trên RTX 3050 Laptop. Sai số đếm xe trên video chưa được đo.
+Mô hình được chọn chạy khoảng 43 khung/giây (ảnh 1280 px) trên RTX 3050 Laptop. Sai số đếm xe trên video chưa được đo.
 
 ## Các bước
 
@@ -35,7 +35,7 @@ Mô hình được chọn chạy khoảng 118 khung/giây trên RTX 3050 Laptop.
 ```bash
 python ds_project/28_fig_other_archs.py
 python ds_project/29_table_models.py
-python ds_project/35_report_figs_640.py
+python ds_project/35_report_figs.py
 cd ds_project/report && xelatex bao_cao.tex && xelatex bao_cao.tex
 ```
 

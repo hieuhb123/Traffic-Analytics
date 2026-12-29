@@ -18,10 +18,6 @@
 \citation{yolov8}
 \citation{yolo11}
 \citation{yolo26}
-\citation{fasterrcnn}
-\citation{torchvision}
-\citation{mobilenetv3}
-\citation{fpn}
 \@writefile{toc}{\contentsline {paragraph}{Vì sao phải fine-tune mô hình riêng.}{4}{section*.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2}Tổng quan nghiên cứu (Literature Research)}{4}{section.2}\protected@file@percent }
 \newlabel{sec:lit}{{2}{4}{Tổng quan nghiên cứu (Literature Research)}{section.2}{}}
@@ -30,6 +26,10 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Phương pháp phát hiện xe}{4}{subsection.2.2}\protected@file@percent }
 \newlabel{sec:lit-det}{{2.2}{4}{Phương pháp phát hiện xe}{subsection.2.2}{}}
 \@writefile{toc}{\contentsline {paragraph}{Một bước: họ YOLO.}{4}{section*.4}\protected@file@percent }
+\citation{fasterrcnn}
+\citation{torchvision}
+\citation{mobilenetv3}
+\citation{fpn}
 \citation{rtdetr}
 \citation{sort}
 \citation{deepsort}
@@ -127,25 +127,25 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Mô hình ban đầu sai ở đâu và dữ liệu nào giúp được}{17}{subsection.6.2}\protected@file@percent }
 \newlabel{sec:data-effect}{{6.2}{17}{Mô hình ban đầu sai ở đâu và dữ liệu nào giúp được}{subsection.6.2}{}}
 \@writefile{toc}{\contentsline {paragraph}{Mô hình ban đầu.}{17}{section*.37}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Tỉ lệ bỏ sót (\%) của mô hình ban đầu trên tập đánh giá, ảnh 640 px. Xe gần: khung cao từ 48 px trở lên trên khung hình 1280$\times $720; xe xa: 12--48 px.}}{17}{table.caption.38}\protected@file@percent }
-\newlabel{tab:initial}{{4}{17}{Tỉ lệ bỏ sót (\%) của mô hình ban đầu trên tập đánh giá, ảnh 640 px. Xe gần: khung cao từ 48 px trở lên trên khung hình 1280$\times $720; xe xa: 12--48 px}{table.caption.38}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Tỉ lệ bỏ sót (\%) của mô hình ban đầu trên tập đánh giá, ảnh 640 px. Xe gần: khung cao từ 48 px trở lên trên khung hình 1280$\times $720; xe xa: 12--48 px.}}{18}{table.caption.38}\protected@file@percent }
+\newlabel{tab:initial}{{4}{18}{Tỉ lệ bỏ sót (\%) của mô hình ban đầu trên tập đánh giá, ảnh 640 px. Xe gần: khung cao từ 48 px trở lên trên khung hình 1280$\times $720; xe xa: 12--48 px}{table.caption.38}{}}
 \@writefile{toc}{\contentsline {paragraph}{Thêm dữ liệu nước ngoài hay dữ liệu iHanoi.}{18}{section*.39}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Tỉ lệ bỏ sót (\%) khi thêm dữ liệu huấn luyện, cùng kiến trúc YOLO26s, ảnh 640 px. Mỗi bước huấn luyện tiếp từ mô hình của bước trước.}}{18}{table.caption.40}\protected@file@percent }
 \newlabel{tab:data-effect}{{5}{18}{Tỉ lệ bỏ sót (\%) khi thêm dữ liệu huấn luyện, cùng kiến trúc YOLO26s, ảnh 640 px. Mỗi bước huấn luyện tiếp từ mô hình của bước trước}{table.caption.40}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}So sánh sáu mô hình}{18}{subsection.6.3}\protected@file@percent }
-\newlabel{sec:arch-ft}{{6.3}{18}{So sánh sáu mô hình}{subsection.6.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 640 px, ngưỡng 0.35, trên tập đánh giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với batch 1, FP32, trên GPU RTX 3050 Laptop. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn.}}{19}{table.caption.41}\protected@file@percent }
-\newlabel{tab:models}{{6}{19}{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 640 px, ngưỡng 0.35, trên tập đánh giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với batch 1, FP32, trên GPU RTX 3050 Laptop. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn}{table.caption.41}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Bỏ sót theo lớp của 6 mô hình ở ảnh 640 px. Xe tải khó nhất với mọi mô hình.}}{19}{figure.caption.42}\protected@file@percent }
-\newlabel{fig:perclass}{{8}{19}{Bỏ sót theo lớp của 6 mô hình ở ảnh 640 px. Xe tải khó nhất với mọi mô hình}{figure.caption.42}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}So sánh sáu mô hình}{19}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:arch-ft}{{6.3}{19}{So sánh sáu mô hình}{subsection.6.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 1280 px, ngưỡng 0.35, trên tập đánh giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với batch 1, FP32, trên GPU RTX 3050 Laptop. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn.}}{19}{table.caption.41}\protected@file@percent }
+\newlabel{tab:models}{{6}{19}{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 1280 px, ngưỡng 0.35, trên tập đánh giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với batch 1, FP32, trên GPU RTX 3050 Laptop. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn}{table.caption.41}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Bỏ sót theo lớp của 6 mô hình ở ảnh 1280 px. Xe tải khó nhất với mọi mô hình.}}{19}{figure.caption.42}\protected@file@percent }
+\newlabel{fig:perclass}{{8}{19}{Bỏ sót theo lớp của 6 mô hình ở ảnh 1280 px. Xe tải khó nhất với mọi mô hình}{figure.caption.42}{}}
 \@writefile{toc}{\contentsline {paragraph}{Lọc theo tốc độ.}{19}{section*.43}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Tốc độ và tỉ lệ bỏ sót ở hai kích thước ảnh. Vùng xám: dưới 30 khung/giây. Góc phải dưới là tốt.}}{19}{figure.caption.44}\protected@file@percent }
-\newlabel{fig:speed}{{9}{19}{Tốc độ và tỉ lệ bỏ sót ở hai kích thước ảnh. Vùng xám: dưới 30 khung/giây. Góc phải dưới là tốt}{figure.caption.44}{}}
-\@writefile{toc}{\contentsline {paragraph}{Chọn theo bỏ sót.}{19}{section*.45}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Chênh lệch so với YOLO26s ở ảnh 640 px (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh lệch có ý nghĩa.}}{20}{table.caption.46}\protected@file@percent }
-\newlabel{tab:arch-boot}{{7}{20}{Chênh lệch so với YOLO26s ở ảnh 640 px (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh lệch có ý nghĩa}{table.caption.46}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, ảnh 640 px, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS.}}{20}{figure.caption.47}\protected@file@percent }
-\newlabel{fig:other-archs}{{10}{20}{Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, ảnh 640 px, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS}{figure.caption.47}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Tốc độ và tỉ lệ bỏ sót ở hai kích thước ảnh. Vùng xám: dưới 30 khung/giây. Góc phải dưới là tốt.}}{20}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:speed}{{9}{20}{Tốc độ và tỉ lệ bỏ sót ở hai kích thước ảnh. Vùng xám: dưới 30 khung/giây. Góc phải dưới là tốt}{figure.caption.44}{}}
+\@writefile{toc}{\contentsline {paragraph}{Chọn theo bỏ sót và báo sai.}{20}{section*.45}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Chênh lệch so với YOLO26s ở ảnh 1280 px (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh lệch có ý nghĩa.}}{20}{table.caption.46}\protected@file@percent }
+\newlabel{tab:arch-boot}{{7}{20}{Chênh lệch so với YOLO26s ở ảnh 1280 px (điểm \%, trung vị và khoảng tin cậy 95\,\% bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức chênh lệch có ý nghĩa}{table.caption.46}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, ảnh 1280 px, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS.}}{21}{figure.caption.47}\protected@file@percent }
+\newlabel{fig:other-archs}{{10}{21}{Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ 0.2 đến 0.5, ảnh 1280 px, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS}{figure.caption.47}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Chọn kích thước ảnh đầu vào: 640 px hay 1280 px}{21}{subsection.6.4}\protected@file@percent }
 \newlabel{sec:res}{{6.4}{21}{Chọn kích thước ảnh đầu vào: 640 px hay 1280 px}{subsection.6.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Ảnh hưởng của kích thước ảnh lúc chạy (gộp 4 lớp, ngưỡng 0.35). Mọi mô hình đều được huấn luyện ở ảnh 640 px. Kích thước ảnh là độ dài cạnh dài, tính bằng pixel (px).}}{21}{table.caption.48}\protected@file@percent }
@@ -156,22 +156,22 @@
 \newlabel{sec:why-not-x}{{6.5}{22}{Vì sao không dùng thẳng YOLO26x}{subsection.6.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces YOLO26x, YOLO26s có sẵn và YOLO26s của nhóm trên tập đánh giá (gộp 4 lớp, ngưỡng 0.35). FPS của YOLO26x lấy từ bộ đo của Ultralytics.}}{22}{table.caption.50}\protected@file@percent }
 \newlabel{tab:teacher}{{9}{22}{YOLO26x, YOLO26s có sẵn và YOLO26s của nhóm trên tập đánh giá (gộp 4 lớp, ngưỡng 0.35). FPS của YOLO26x lấy từ bộ đo của Ultralytics}{table.caption.50}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Phân tích lỗi}{22}{subsection.6.6}\protected@file@percent }
-\newlabel{sec:errors}{{6.6}{22}{Phân tích lỗi}{subsection.6.6}{}}
-\@writefile{toc}{\contentsline {paragraph}{Xe tải là lớp yếu nhất.}{22}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Phân tích lỗi}{23}{subsection.6.6}\protected@file@percent }
+\newlabel{sec:errors}{{6.6}{23}{Phân tích lỗi}{subsection.6.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Xe tải là lớp yếu nhất.}{23}{section*.51}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Nhiều khung báo sai là xe thật thiếu trong nhãn.}{23}{section*.52}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Kết quả dao động mạnh giữa các camera.}{23}{section*.53}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Bỏ sót theo từng camera ở ảnh 1280 px, xếp theo YOLO26s. Chấm xanh: YOLO26s; vạch xám: khoảng giữa ba mô hình YOLO còn lại. Trong ngoặc: số xe của camera.}}{23}{figure.caption.54}\protected@file@percent }
-\newlabel{fig:percam}{{12}{23}{Bỏ sót theo từng camera ở ảnh 1280 px, xếp theo YOLO26s. Chấm xanh: YOLO26s; vạch xám: khoảng giữa ba mô hình YOLO còn lại. Trong ngoặc: số xe của camera}{figure.caption.54}{}}
-\@writefile{toc}{\contentsline {paragraph}{Ví dụ minh hoạ.}{23}{section*.55}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Một khung của Cam 4 (ảnh 1280 px, ngưỡng 0.35): nhãn tay và dự đoán của YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp.}}{24}{figure.caption.56}\protected@file@percent }
-\newlabel{fig:qual}{{13}{24}{Một khung của Cam 4 (ảnh 1280 px, ngưỡng 0.35): nhãn tay và dự đoán của YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp}{figure.caption.56}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}Hạn chế của phép đánh giá}{24}{subsection.6.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Kết luận (Conclusion)}{25}{section.7}\protected@file@percent }
-\newlabel{sec:conclusion}{{7}{25}{Kết luận (Conclusion)}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Thông điệp chính}{25}{subsection.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Hạn chế và hướng phát triển}{25}{subsection.7.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Sản phẩm}{25}{subsection.7.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Bỏ sót theo từng camera ở ảnh 1280 px, xếp theo YOLO26s. Chấm xanh: YOLO26s; vạch xám: khoảng giữa ba mô hình YOLO còn lại. Trong ngoặc: số xe của camera.}}{24}{figure.caption.54}\protected@file@percent }
+\newlabel{fig:percam}{{12}{24}{Bỏ sót theo từng camera ở ảnh 1280 px, xếp theo YOLO26s. Chấm xanh: YOLO26s; vạch xám: khoảng giữa ba mô hình YOLO còn lại. Trong ngoặc: số xe của camera}{figure.caption.54}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ví dụ minh hoạ.}{24}{section*.55}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Một khung của Cam 4 (ảnh 1280 px, ngưỡng 0.35): nhãn tay và dự đoán của YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp.}}{25}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:qual}{{13}{25}{Một khung của Cam 4 (ảnh 1280 px, ngưỡng 0.35): nhãn tay và dự đoán của YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp}{figure.caption.56}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}Hạn chế của phép đánh giá}{25}{subsection.6.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Kết luận (Conclusion)}{26}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{26}{Kết luận (Conclusion)}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Thông điệp chính}{26}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Hạn chế và hướng phát triển}{26}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Sản phẩm}{26}{subsection.7.3}\protected@file@percent }
 \bibcite{mobilenetv3}{1}
 \bibcite{torchvision}{2}
 \bibcite{fasterrcnn}{3}
@@ -184,9 +184,9 @@
 \bibcite{sort}{10}
 \bibcite{bytetrack}{11}
 \bibcite{coco}{12}
-\@writefile{toc}{\contentsline {section}{Phụ lục: mã camera}{26}{section*.57}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Đối chiếu tên camera trong báo cáo với mã camera của hệ thống iHanoi (tập đánh giá; đánh số theo số xe giảm dần).}}{26}{table.caption.58}\protected@file@percent }
-\newlabel{tab:cams}{{10}{26}{Đối chiếu tên camera trong báo cáo với mã camera của hệ thống iHanoi (tập đánh giá; đánh số theo số xe giảm dần)}{table.caption.58}{}}
+\@writefile{toc}{\contentsline {section}{Phụ lục: mã camera}{27}{section*.57}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Đối chiếu tên camera trong báo cáo với mã camera của hệ thống iHanoi (tập đánh giá; đánh số theo số xe giảm dần).}}{27}{table.caption.58}\protected@file@percent }
+\newlabel{tab:cams}{{10}{27}{Đối chiếu tên camera trong báo cáo với mã camera của hệ thống iHanoi (tập đánh giá; đánh số theo số xe giảm dần)}{table.caption.58}{}}
 \bibcite{distill}{13}
 \bibcite{noisystudent}{14}
 \bibcite{roboflow}{15}
@@ -196,4 +196,4 @@
 \bibcite{fpn}{19}
 \bibcite{deepsort}{20}
 \bibcite{dafrcnn}{21}
-\gdef \@abspage@last{28}
+\gdef \@abspage@last{29}

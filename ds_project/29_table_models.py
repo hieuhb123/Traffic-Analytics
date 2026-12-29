@@ -1,6 +1,6 @@
 """Sinh bảng LaTeX so sánh mô hình cho báo cáo: các mô hình đã fine-tune.
 
-tab_models.tex: ảnh 640 (cấu hình chính), kết quả theo lớp. tab_res.tex: kết quả gộp ở ảnh 640 và 1280.
+tab_models.tex: ảnh 1280 px (cấu hình chính), kết quả theo lớp. tab_res.tex: kết quả gộp ở ảnh 640 và 1280.
 
 Nguồn: ds_project/outputs/arch_compare.json (YOLO, RT-DETR), other_archs.json (Faster R-CNN),
 runs/arch_frcnn_mbv3/vn_test.json. Mô hình chưa train xong hiện "đang huấn luyện"; chạy lại script khi xong.
@@ -55,9 +55,9 @@ CLS = ['car', 'motorcycle', 'truck', 'bus', 'all']
 
 
 def main():
-    gt = result('YOLO26s', 'ult', 640)
+    gt = result('YOLO26s', 'ult', 1280)
     L = [r'\begin{table}[H]', r'\centering',
-         r'\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 640 px, ngưỡng 0.35, trên tập đánh '
+         r'\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 1280 px, ngưỡng 0.35, trên tập đánh '
          r'giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với '
          r'batch 1, FP32, trên GPU RTX 3050 Laptop. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn.}',
          r'\label{tab:models}', r'\footnotesize\setlength{\tabcolsep}{3.5pt}',
@@ -68,8 +68,8 @@ def main():
          + ' & '.join(rf'\textbf{{{n}}} ({gt[c]["gt"]})' for n, c in
                       zip(['ô tô', 'xe máy', 'xe tải', 'xe buýt', 'Tất cả'], CLS)) + r' \\', r'\midrule']
     for name, fam, src in ROWS:
-        r = result(name, src, 640)
-        cells = [SHORT.get(name, name), f'{fps(name, src, 640):.0f}', f'{map_vn(name, src):.3f}'] + [bnb(r, c) for c in CLS]
+        r = result(name, src, 1280)
+        cells = [SHORT.get(name, name), f'{fps(name, src, 1280):.1f}', f'{map_vn(name, src):.3f}'] + [bnb(r, c) for c in CLS]
         if name == SEL:
             cells = [rf'\textbf{{{c}}}' for c in cells]
         L.append(' & '.join(cells) + r' \\')

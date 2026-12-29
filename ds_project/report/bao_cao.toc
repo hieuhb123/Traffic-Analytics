@@ -52,19 +52,19 @@
 \contentsline {subsection}{\numberline {6.2}Mô hình ban đầu sai ở đâu và dữ liệu nào giúp được}{17}{subsection.6.2}%
 \contentsline {paragraph}{Mô hình ban đầu.}{17}{section*.37}%
 \contentsline {paragraph}{Thêm dữ liệu nước ngoài hay dữ liệu iHanoi.}{18}{section*.39}%
-\contentsline {subsection}{\numberline {6.3}So sánh sáu mô hình}{18}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.3}So sánh sáu mô hình}{19}{subsection.6.3}%
 \contentsline {paragraph}{Lọc theo tốc độ.}{19}{section*.43}%
-\contentsline {paragraph}{Chọn theo bỏ sót.}{19}{section*.45}%
+\contentsline {paragraph}{Chọn theo bỏ sót và báo sai.}{20}{section*.45}%
 \contentsline {subsection}{\numberline {6.4}Chọn kích thước ảnh đầu vào: 640 px hay 1280 px}{21}{subsection.6.4}%
 \contentsline {subsection}{\numberline {6.5}Vì sao không dùng thẳng YOLO26x}{22}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}Phân tích lỗi}{22}{subsection.6.6}%
-\contentsline {paragraph}{Xe tải là lớp yếu nhất.}{22}{section*.51}%
+\contentsline {subsection}{\numberline {6.6}Phân tích lỗi}{23}{subsection.6.6}%
+\contentsline {paragraph}{Xe tải là lớp yếu nhất.}{23}{section*.51}%
 \contentsline {paragraph}{Nhiều khung báo sai là xe thật thiếu trong nhãn.}{23}{section*.52}%
 \contentsline {paragraph}{Kết quả dao động mạnh giữa các camera.}{23}{section*.53}%
-\contentsline {paragraph}{Ví dụ minh hoạ.}{23}{section*.55}%
-\contentsline {subsection}{\numberline {6.7}Hạn chế của phép đánh giá}{24}{subsection.6.7}%
-\contentsline {section}{\numberline {7}Kết luận (Conclusion)}{25}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Thông điệp chính}{25}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Hạn chế và hướng phát triển}{25}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Sản phẩm}{25}{subsection.7.3}%
-\contentsline {section}{Phụ lục: mã camera}{26}{section*.57}%
+\contentsline {paragraph}{Ví dụ minh hoạ.}{24}{section*.55}%
+\contentsline {subsection}{\numberline {6.7}Hạn chế của phép đánh giá}{25}{subsection.6.7}%
+\contentsline {section}{\numberline {7}Kết luận (Conclusion)}{26}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Thông điệp chính}{26}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Hạn chế và hướng phát triển}{26}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Sản phẩm}{26}{subsection.7.3}%
+\contentsline {section}{Phụ lục: mã camera}{27}{section*.57}%
