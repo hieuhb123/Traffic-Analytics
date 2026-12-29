@@ -1,9 +1,9 @@
-"""Hình cho báo cáo ở cấu hình chính (ảnh 640), chỉ đọc số liệu đã lưu, không chạy lại mô hình.
+"""Hình cho báo cáo ở cấu hình chính (ảnh 1280 px), chỉ đọc số liệu đã lưu, không chạy lại mô hình.
 
 Đầu vào: outputs/arch_compare.json, outputs/other_archs.json (script 25, 27)
 Ra (ds_project/outputs/):
-  fig_perclass_miss_640.png  bỏ sót theo lớp của 6 mô hình, ảnh 640
-  fig_speed_miss_640.png     tốc độ - bỏ sót ở ảnh 640 và 1280
+  fig_perclass_miss_1280.png  bỏ sót theo lớp của 6 mô hình, ảnh 1280 px
+  fig_speed_miss_sizes.png    tốc độ - bỏ sót ở ảnh 640 px và 1280 px
 """
 import json
 from pathlib import Path
@@ -42,7 +42,7 @@ def perclass():
     fig, axes = plt.subplots(1, 4, figsize=(10, 3.2), sharey=True)
     names = NAMES[::-1]
     for ax, (c, vi) in zip(axes, CLS):
-        vals = [result(n, '640')[c]['bo_sot_%'] for n in names]
+        vals = [result(n, '1280')[c]['bo_sot_%'] for n in names]
         ax.barh(range(len(vals)), vals, color=[color(n) for n in names], height=0.62)
         for i, v in enumerate(vals):
             ax.text(v + 1, i, f'{v:.1f}', va='center', fontsize=7.5, color=TEXT if names[i] == SEL else TEXT2,
@@ -54,8 +54,8 @@ def perclass():
     for t, n in zip(axes[0].get_yticklabels(), names):
         if n == SEL:
             t.set_fontweight('bold'); t.set_color(TEXT)
-    fig.supxlabel('Bỏ sót (%), ảnh 640 px, ngưỡng 0.35', fontsize=9, color=TEXT2)
-    fig.tight_layout(); fig.savefig(OUT / 'fig_perclass_miss_640.png', dpi=200); plt.close(fig)
+    fig.supxlabel('Bỏ sót (%), ảnh 1280 px, ngưỡng 0.35', fontsize=9, color=TEXT2)
+    fig.tight_layout(); fig.savefig(OUT / 'fig_perclass_miss_1280.png', dpi=200); plt.close(fig)
 
 
 def speed():
@@ -76,9 +76,9 @@ def speed():
         ax.set_title(f'Ảnh {sz} px', loc='left', color=TEXT, fontsize=10)
         ax.set_xlabel('Tốc độ (khung/giây)'); ax.grid(color=GRID, lw=0.8); ax.set_axisbelow(True)
     axes[0].set_ylabel('Bỏ sót, gộp 4 lớp (%)')
-    fig.tight_layout(); fig.savefig(OUT / 'fig_speed_miss_640.png', dpi=200); plt.close(fig)
+    fig.tight_layout(); fig.savefig(OUT / 'fig_speed_miss_sizes.png', dpi=200); plt.close(fig)
 
 
 if __name__ == '__main__':
     perclass(); speed()
-    print('ghi fig_perclass_miss_640.png, fig_speed_miss_640.png')
+    print('ghi fig_perclass_miss_1280.png, fig_speed_miss_sizes.png')

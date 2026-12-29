@@ -95,13 +95,13 @@ iHanoi. Lỗi xảy ra ở cả bốn loại xe và nặng nhất với xe ở x
 Thêm 6543 ảnh giao thông nước ngoài chỉ giảm bỏ sót xuống 55.2\,\%, và hầu như không cải thiện
 với xe máy. Vì vậy nhóm quay video từ chính hệ thống camera iHanoi, lấy một khung mỗi 3 giây và
 loại các khung lỗi, mờ, tối, đứng hình hoặc trùng lặp. Sau khi học thêm 6503 ảnh từ 90 camera
-không dùng để đánh giá, tỉ lệ bỏ sót còn 22.2\,\%.
+không dùng để đánh giá, tỉ lệ bỏ sót còn 22.2\,\% (các số trên đo ở ảnh 640 px).
 
 Ảnh iHanoi được gán nhãn tự động bằng YOLO26x, một mô hình lớn, chính xác nhưng quá chậm để chạy
 thời gian thực (8 khung/giây). Trên cùng dữ liệu đó, nhóm so sánh sáu mô hình thuộc ba họ (YOLO,
-Faster R-CNN, RT-DETR) và chọn YOLO26s: bỏ sót 19.8\,\% số xe, gần với YOLO26x (17.7\,\%), ở tốc độ
-118 khung/giây. Hạn chế là 21.4\,\% số khung dự đoán bị tính là báo sai, xe tải vẫn bị bỏ sót
-42.5\,\%, và sai số đếm xe trên video chưa được đo.
+Faster R-CNN, RT-DETR) và chọn YOLO26s ở ảnh 1280 px:
+bỏ sót 20.3\,\% số xe, gần với YOLO26x (17.7\,\%), ở tốc độ 43 khung/giây. Hạn chế là 25.2\,\% số
+khung dự đoán bị tính là báo sai, xe tải vẫn bị bỏ sót 46.0\,\%, và sai số đếm xe trên video chưa được đo.
 
 % ============================================================
 \section{Giới thiệu (Introduction)}
@@ -140,8 +140,8 @@ bốn loại xe trên camera iHanoi mà vẫn chạy thời gian thực, và vì
 \end{itemize}
 
 \paragraph{Vì sao phải fine-tune mô hình riêng.} Mô hình lớn có sẵn như YOLO26x phát hiện tốt trên
-camera iHanoi, nhưng chỉ chạy được 8 khung/giây; mô hình nhỏ có sẵn thì đủ nhanh nhưng bỏ sót hơn
-một nửa số xe. Mục đích của fine-tune là có một mô hình \emph{vừa nhỏ, nhanh, vừa bỏ sót ít gần
+camera iHanoi, nhưng chỉ chạy được 8 khung/giây; mô hình nhỏ có sẵn thì đủ nhanh nhưng bỏ sót gần
+39\,\% số xe. Mục đích của fine-tune là có một mô hình \emph{vừa nhỏ, nhanh, vừa bỏ sót ít gần
 bằng mô hình lớn}. YOLO26x chỉ được dùng một lần, lúc chuẩn bị dữ liệu, để gán nhãn thay cho người
 (so sánh số liệu ở mục~\ref{sec:why-not-x}).
 
@@ -498,16 +498,16 @@ không phải một số hay một nhãn, mà là \textbf{một danh sách xe} c
 
 \paragraph{Input.} Một khung hình $I \in \{0,\dots,255\}^{H \times W \times 3}$. Camera
 phát $1920 \times 1080$; khung được lưu ở $W \times H = 1280 \times 720$, tức
-$1280 \times 720 \times 3 = 2\,764\,800$ giá trị. Trước khi vào mạng, ảnh được thu nhỏ cho cạnh dài
-bằng 640 px (cấu hình chính; nhóm cũng thử 1280 px), giá trị được chia cho 255 về $[0,1]$ và ảnh được đệm
+$1280 \times 720 \times 3 = 2\,764\,800$ giá trị. Trước khi vào mạng, ảnh được đưa về cạnh dài
+1280 px (cấu hình chính; nhóm cũng thử 640 px), giá trị được chia cho 255 về $[0,1]$ và ảnh được đệm
 cho chiều cao chia hết cho 32:
 \begin{center}\footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Mô hình} & \textbf{Tensor đưa vào mạng} & \textbf{Số giá trị mỗi ảnh} \\
 \midrule
-YOLO, Faster R-CNN (chạy thật) & $1 \times 3 \times 384 \times 640$ & 737\,280 \\
-RT-DETR-l (chạy thật, ảnh vuông) & $1 \times 3 \times 640 \times 640$ & 1\,228\,800 \\
+YOLO, Faster R-CNN (chạy thật) & $1 \times 3 \times 736 \times 1280$ & 2\,826\,240 \\
+RT-DETR-l (chạy thật, ảnh vuông) & $1 \times 3 \times 1280 \times 1280$ & 4\,915\,200 \\
 Mọi mô hình khi huấn luyện & $B \times 3 \times 640 \times 640$ & 1\,228\,800 \\
 \bottomrule
 \end{tabular}
@@ -566,9 +566,9 @@ vì 0.5 (mục~\ref{sec:measure}).
 
 \paragraph{Output thô của mạng.} Trước khi lọc, mạng sinh ra rất nhiều ứng viên khung:
 \begin{itemize}
-  \item \textbf{YOLO:} ba lưới đặc trưng $48 \times 80$, $24 \times 40$, $12 \times 20$
-        (mỗi ô ứng với vùng 8, 16, 32 px), tổng $5040$ vị trí. Mỗi vị trí dự đoán 4 số
-        cho khung và 4 điểm cho 4 lớp, tức ma trận $8 \times 5040$. YOLOv8 và YOLO11 biểu
+  \item \textbf{YOLO:} ba lưới đặc trưng $92 \times 160$, $46 \times 80$, $23 \times 40$
+        (mỗi ô ứng với vùng 8, 16, 32 px), tổng $19\,320$ vị trí. Mỗi vị trí dự đoán 4 số
+        cho khung và 4 điểm cho 4 lớp, tức ma trận $8 \times 19\,320$. YOLOv8 và YOLO11 biểu
         diễn mỗi cạnh khung bằng phân phối 16 giá trị (64 số cho khung, DFL) rồi mới quy về
         4 số; YOLO26 dự đoán thẳng 4 số.
   \item \textbf{RT-DETR-l:} 300 truy vấn, mỗi truy vấn 4 số cho khung và 4 điểm lớp.
@@ -738,8 +738,8 @@ gian huấn luyện.}
 \subsection{Đánh giá}
 \label{sec:eval-method}
 Tất cả mô hình được chấm theo cùng một cách (mục~\ref{sec:measure}) bằng
-\texttt{25\_arch\_compare.py} và \texttt{27\_other\_archs.py}, chạy ở ảnh 640 px (cấu hình
-chính, bằng kích thước lúc huấn luyện) và ảnh 1280 px. Vì điểm tin cậy của mỗi họ phân bố khác nhau, nhóm quét ngưỡng $\tau$ từ 0.2 đến
+\texttt{25\_arch\_compare.py} và \texttt{27\_other\_archs.py}, chạy ở ảnh 1280 px (cấu hình
+chính) và ảnh 640 px (bằng kích thước lúc huấn luyện). Vì điểm tin cậy của mỗi họ phân bố khác nhau, nhóm quét ngưỡng $\tau$ từ 0.2 đến
 0.5 để so sánh cả đường bỏ sót -- báo sai, không chỉ một ngưỡng. Để biết chênh lệch có
 vượt quá dao động ngẫu nhiên không, nhóm dùng \textbf{bootstrap theo camera}
 (\texttt{26\_arch\_bootstrap.py}): lấy mẫu lại 23 camera có hoàn lại 5000 lần (theo
@@ -781,7 +781,8 @@ ngưỡng IoU 0.5--0.95) trên tập test Roboflow Việt Nam (302 ảnh), ký h
 \subsection{Mô hình ban đầu sai ở đâu và dữ liệu nào giúp được}
 \label{sec:data-effect}
 Trước khi so sánh kiến trúc, nhóm giữ nguyên một kiến trúc (YOLO26s, ảnh 640 px) và chỉ thay đổi dữ liệu
-huấn luyện, chấm trên cùng tập đánh giá 215 khung.
+huấn luyện, chấm trên cùng tập đánh giá 215 khung. Phần này dùng ảnh 640 px vì mô hình ban đầu chỉ được đo
+ở kích thước đó.
 
 \paragraph{Mô hình ban đầu.} Mô hình chỉ học bộ Roboflow Việt Nam đạt mAP@50 $= 0.885$ trên tập test
 của chính bộ đó, nhưng trên camera iHanoi bỏ sót 62.8\,\% số xe. Bảng~\ref{tab:initial} tách lỗi này
@@ -841,6 +842,7 @@ Bộ Roboflow Việt Nam & 62.4 & 62.1 & 68.7 & 61.7 & 62.8 \\
         dù có thêm hơn 12 nghìn xe máy. Kết quả chung chỉ ngang mô hình COCO chưa fine-tune.
   \item \textbf{Dữ liệu iHanoi giúp nhiều.} Với số ảnh gần như bằng bước trước, bỏ sót giảm thêm 33 điểm,
         riêng xe máy từ 61.2 xuống 19.8\,\%. Như vậy \emph{nguồn} ảnh quan trọng hơn \emph{số lượng} ảnh.
+        Ở ảnh 1280 px kết quả cũng tương tự: bước này giảm bỏ sót từ 42.6 xuống 19.2\,\%.
   \item \textbf{Cái giá là báo sai tăng,} rõ nhất ở xe máy (8.6 lên 20.7\,\%). Một phần là xe thật
         còn thiếu trong nhãn (mục~\ref{sec:errors}).
   \item \textbf{Điểm trên tập test công khai không phản ánh điều này:} cùng lúc bỏ sót giảm mạnh, mAP@50--95
@@ -852,34 +854,34 @@ Hai bước khác nhau cả về nguồn nhãn (người gán và YOLO26x), nên
 \subsection{So sánh sáu mô hình}
 \label{sec:arch-ft}
 Từ kết quả trên, cả sáu mô hình đều được huấn luyện trên bộ công khai trộn cộng dữ liệu iHanoi, khởi tạo
-thẳng từ trọng số COCO. Bảng~\ref{tab:models} là kết quả chính, ở ảnh 640 px.
+thẳng từ trọng số COCO. Bảng~\ref{tab:models} là kết quả chính, ở ảnh 1280 px.
 
 \input{tab_models}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{fig_perclass_miss_640.png}
-\caption{Bỏ sót theo lớp của 6 mô hình ở ảnh 640 px. Xe tải khó nhất với mọi mô hình.}
+\includegraphics[width=\textwidth]{fig_perclass_miss_1280.png}
+\caption{Bỏ sót theo lớp của 6 mô hình ở ảnh 1280 px. Xe tải khó nhất với mọi mô hình.}
 \label{fig:perclass}
 \end{figure}
 
-\paragraph{Lọc theo tốc độ.} RT-DETR-l chỉ đạt 18 khung/giây nên bị loại; năm mô hình còn lại đều vượt
-30 khung/giây (Hình~\ref{fig:speed}, trái).
+\paragraph{Lọc theo tốc độ.} Bốn mô hình YOLO đều vượt 30 khung/giây (42--84 khung/giây). RT-DETR-l chỉ đạt
+7.1 khung/giây; Faster R-CNN đạt 29.5 khung/giây, sát dưới yêu cầu (Hình~\ref{fig:speed}, phải).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{fig_speed_miss_640.png}
+\includegraphics[width=\textwidth]{fig_speed_miss_sizes.png}
 \caption{Tốc độ và tỉ lệ bỏ sót ở hai kích thước ảnh. Vùng xám: dưới 30 khung/giây. Góc phải dưới là
 tốt.}
 \label{fig:speed}
 \end{figure}
 
-\paragraph{Chọn theo bỏ sót.} Trong năm mô hình đạt tốc độ, YOLO26s bỏ sót ít nhất (19.8\,\%). Để biết
-chênh lệch nào là thật, nhóm dùng bootstrap theo camera (Bảng~\ref{tab:arch-boot}).
+\paragraph{Chọn theo bỏ sót và báo sai.} Trong bốn mô hình đạt tốc độ, bỏ sót chỉ chênh nhau 3.4 điểm
+(18.3--21.7\,\%). Để biết chênh lệch nào là thật, nhóm dùng bootstrap theo camera (Bảng~\ref{tab:arch-boot}).
 
 \begin{table}[H]
 \centering
-\caption{Chênh lệch so với YOLO26s ở ảnh 640 px (điểm \%, trung vị và khoảng tin cậy 95\,\%
+\caption{Chênh lệch so với YOLO26s ở ảnh 1280 px (điểm \%, trung vị và khoảng tin cậy 95\,\%
 bootstrap theo camera). Dương nghĩa là kém hơn YOLO26s. In đậm: khoảng không chứa 0, tức
 chênh lệch có ý nghĩa.}
 \label{tab:arch-boot}
@@ -888,32 +890,33 @@ chênh lệch có ý nghĩa.}
 \toprule
 \textbf{So với YOLO26s} & \textbf{Bỏ sót} & \textbf{Báo sai} \\
 \midrule
-YOLO11s & $+0.8$ [$-0.4$, 2.1] & $+0.1$ [$-1.0$, 1.2] \\
-YOLOv8s & $\mathbf{+2.8}$ [1.7, 4.2] & $-0.5$ [$-2.3$, 1.1] \\
-YOLO26n & $\mathbf{+5.2}$ [3.9, 6.4] & $-1.1$ [$-2.5$, 0.0] \\
+YOLO11s & $-2.1$ [$-4.0$, 0.2] & $\mathbf{+3.3}$ [1.6, 5.2] \\
+YOLOv8s & $-0.6$ [$-2.4$, 1.2] & $\mathbf{+3.8}$ [1.0, 6.6] \\
+YOLO26n & $+1.4$ [$-0.3$, 2.9] & $-0.8$ [$-2.1$, 0.7] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{YOLO26s được chọn.} Nó bỏ sót ít hơn YOLOv8s và YOLO26n một cách có ý nghĩa, trong khi
-        báo sai không khác có ý nghĩa.
-  \item \textbf{YOLO11s tương đương.} Cả bỏ sót lẫn báo sai đều không khác có ý nghĩa; YOLO26s được chọn
-        vì có tỉ lệ bỏ sót đo được thấp hơn. Dùng YOLO11s cũng hợp lý.
-  \item \textbf{YOLO26n không có lợi ở ảnh 640 px:} bỏ sót nhiều hơn 5.2 điểm mà không nhanh hơn khi đo
-        thật (99 so với 118 khung/giây).
-  \item \textbf{Faster R-CNN MobileNetV3 kém nhất,} bỏ sót 50.4\,\%. Một phần khoảng cách có thể do công
-        thức huấn luyện yếu hơn (12 epoch, không có mosaic).
-  \item \textbf{RT-DETR-l bỏ sót ít nhất (10.7\,\%)} nhưng báo sai 36.5\,\%. Khi nâng ngưỡng để
-        báo sai ngang YOLO26s, nó vẫn nhỉnh hơn một chút (Hình~\ref{fig:other-archs}). Mô hình này bị loại vì
-        \emph{tốc độ}, không phải vì độ chính xác; nếu có GPU mạnh hơn thì đáng xem xét lại.
+  \item \textbf{YOLO26s được chọn theo quy tắc ở mục~\ref{sec:select}.} Bỏ sót không khác có ý nghĩa giữa nó
+        và ba mô hình YOLO còn lại, nên nhóm xét tiếp báo sai: YOLO26s báo sai ít hơn YOLO11s và YOLOv8s một
+        cách có ý nghĩa. Với YOLO26n, cả hai tiêu chí đều không khác có ý nghĩa, nên chọn mô hình có tỉ lệ bỏ
+        sót đo được thấp hơn.
+  \item \textbf{YOLO11s bỏ sót ít nhất (18.3\,\%)} nhưng báo sai nhiều hơn 3.3 điểm. Nếu ưu tiên không bỏ
+        sót xe hơn là tránh báo sai thì YOLO11s cũng là lựa chọn hợp lý.
+  \item \textbf{YOLO26n là phương án nhẹ:} nhanh gần gấp đôi (84 khung/giây), bỏ sót nhiều hơn 1.4 điểm.
+  \item \textbf{Faster R-CNN MobileNetV3} bỏ sót 25.9\,\% và báo sai 41.1\,\%, kém các mô hình YOLO ở mọi
+        ngưỡng (Hình~\ref{fig:other-archs}). Một phần khoảng cách có thể do công thức huấn luyện yếu hơn (12
+        epoch, không có mosaic).
+  \item \textbf{RT-DETR-l} bỏ sót 38.3\,\% ở ảnh 1280 px, nhưng chỉ 10.7\,\% ở ảnh 640 px (mục~\ref{sec:res}).
+        Ở cả hai kích thước nó đều không đạt 30 khung/giây.
 \end{itemize}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_other_archs.png}
 \caption{Đường bỏ sót -- báo sai của các mô hình đã fine-tune khi đổi ngưỡng tin cậy từ
-0.2 đến 0.5, ảnh 640 px, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS.}
+0.2 đến 0.5, ảnh 1280 px, trên tập đánh giá. Góc trái dưới là tốt; nhãn ghi FPS.}
 \label{fig:other-archs}
 \end{figure}
 
@@ -927,9 +930,12 @@ cùng các mô hình đó ở ảnh 1280 px (Bảng~\ref{tab:res}).
 \input{tab_res}
 
 \begin{itemize}
-  \item \textbf{Với YOLO26s, ảnh 1280 px không có lợi:} bỏ sót gần như không đổi (20.3 so với 19.8\,\%), báo
-        sai tăng 3.8 điểm và tốc độ giảm gần 3 lần. Ảnh lớn giúp ở xe xa (bỏ sót 19.9 so với 22.7\,\%) nhưng
-        lại kém ở xe gần (20.8 so với 16.2\,\%). Vì vậy nhóm chọn ảnh 640 px.
+  \item \textbf{Với YOLO26s, hai kích thước bỏ sót gần như nhau} (20.3\,\% ở 1280 px, 19.8\,\% ở 640 px). Ảnh
+        1280 px tốt hơn ở xe xa (bỏ sót 19.9 so với 22.7\,\%), kém hơn ở xe gần (20.8 so với 16.2\,\%) và báo sai
+        nhiều hơn 3.8 điểm.
+  \item \textbf{Nhóm chọn ảnh 1280 px} vì ưu tiên các xe nhỏ ở xa, trong khi tốc độ 43 khung/giây đã đủ yêu cầu
+        thời gian thực. Ảnh 640 px là phương án thay thế khi cần tốc độ cao hơn (118 khung/giây) hoặc ít báo sai
+        hơn.
   \item \textbf{Ba mô hình YOLO còn lại} bỏ sót ít hơn 2--3 điểm ở ảnh 1280 px, đổi lại báo sai tăng 4--8
         điểm. Ở kích thước này YOLO11s bỏ sót ít nhất (18.3\,\%), nhưng so với YOLO26s thì chênh lệch không có
         ý nghĩa ($-2.1$ điểm, khoảng tin cậy $[-4.0, 0.2]$).
@@ -968,18 +974,18 @@ YOLO26x lấy từ bộ đo của Ultralytics.}
 \midrule
 YOLO26x, trọng số COCO & 1280 & 59.0\,M & 17.7 & 5.5 & 8 \\
 YOLO26x, trọng số COCO & 640  & 59.0\,M & 44.0 & 8.7 & 27 \\
-YOLO26s, trọng số COCO & 640  & 10.0\,M & 56.5 & 11.2 & 115 \\
-\textbf{YOLO26s, nhóm fine-tune} & \textbf{640} & \textbf{10.0\,M} & \textbf{19.8} & \textbf{21.4} & \textbf{118} \\
+YOLO26s, trọng số COCO & 1280 & 10.0\,M & 38.6 & 11.6 & 43 \\
+\textbf{YOLO26s, nhóm fine-tune} & \textbf{1280} & \textbf{10.0\,M} & \textbf{20.3} & \textbf{25.2} & \textbf{43} \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{itemize}
   \item \textbf{YOLO26x không đạt 30 khung/giây} ở cả hai kích thước ảnh. Muốn nhanh hơn phải chạy ở ảnh 640 px,
         khi đó nó bỏ sót tới 44.0\,\%.
-  \item \textbf{Fine-tune đưa mô hình nhỏ đến gần mô hình lớn:} YOLO26s giảm bỏ sót từ 56.5 xuống
-        19.8\,\%, chỉ kém YOLO26x ở ảnh 1280 px khoảng 2 điểm, nhưng nhanh hơn khoảng 15 lần. Riêng xe máy, nó còn
-        bỏ sót ít hơn (17.9 so với 23.4\,\%).
-  \item \textbf{Đổi lại, báo sai cao hơn hẳn} (21.4 so với 5.5\,\%). So sánh này có phần có lợi cho YOLO26x, vì
+  \item \textbf{Fine-tune đưa mô hình nhỏ đến gần mô hình lớn:} ở cùng ảnh 1280 px, YOLO26s giảm bỏ sót từ
+        38.6 xuống 20.3\,\%, chỉ kém YOLO26x 2.6 điểm nhưng nhanh hơn khoảng 5 lần. Riêng xe máy, nó còn bỏ sót ít
+        hơn (20.2 so với 23.4\,\%).
+  \item \textbf{Đổi lại, báo sai cao hơn hẳn} (25.2 so với 5.5\,\%). So sánh này có phần có lợi cho YOLO26x, vì
         nhãn đánh giá được sửa từ chính nhãn nháp của nó.
 \end{itemize}
 Tóm lại, YOLO26x phù hợp để gán nhãn một lần, khi không cần nhanh; mô hình của nhóm phù hợp để chạy liên tục
@@ -987,9 +993,9 @@ trên camera.
 
 \subsection{Phân tích lỗi}
 \label{sec:errors}
-Các phân tích theo camera, theo khung báo sai và khung minh hoạ dưới đây được làm ở ảnh 1280 px.
+Các phân tích dưới đây đều ở ảnh 1280 px.
 
-\paragraph{Xe tải là lớp yếu nhất.} Ở ảnh 640 px, YOLO26s bỏ sót 42.5\,\% và nhầm lớp 21.9\,\% số xe tải, chủ yếu
+\paragraph{Xe tải là lớp yếu nhất.} YOLO26s bỏ sót 46.0\,\% và nhầm lớp 20.6\,\% số xe tải, chủ yếu
 nhầm thành ô tô (xe tải nhỏ, xe bán tải). Ranh giới car/truck không thống nhất giữa các bộ dữ liệu; chính nhóm
 đã sửa 80 nhãn xe tải thành ô tô trên tập đánh giá. YOLO26x cũng bỏ sót 27\,\% xe tải, nên nhãn huấn luyện của
 lớp này cũng yếu.
@@ -1035,8 +1041,8 @@ YOLO26s, Faster R-CNN và RT-DETR-l. Màu khung theo lớp.}
         phản ánh dao động giữa các lần huấn luyện.
   \item \textbf{Công thức huấn luyện không hoàn toàn giống nhau.} Faster R-CNN và RT-DETR-l có số epoch và batch khác
         YOLO. RT-DETR-l mới học 15 epoch và mAP val vẫn còn tăng.
-  \item \textbf{Chưa so sánh YOLO26m.} Mô hình này đạt khoảng 64 khung/giây ở ảnh 640 px nhưng mới huấn luyện được 12/30
-        epoch, nên chưa đưa vào bảng.
+  \item \textbf{Chưa so sánh YOLO26m.} Mô hình này chỉ đạt khoảng 19 khung/giây ở ảnh 1280 px và mới huấn luyện được 12/30
+        epoch, nên không đưa vào bảng.
 \end{itemize}
 
 % ============================================================
@@ -1054,13 +1060,13 @@ thực.}}}
 \begin{enumerate}
   \item \textbf{Dữ liệu đúng miền là yếu tố quyết định.} Thêm 6503 ảnh iHanoi giảm bỏ sót 33 điểm, còn 6543 ảnh
         nước ngoài chỉ giảm 7.6 điểm. Để so sánh, bốn mô hình YOLO học trên cùng dữ liệu chỉ chênh nhau tối đa
-        khoảng 5 điểm.
-  \item \textbf{Chọn YOLO26s ở ảnh 640 px:} bỏ sót 19.8\,\% số xe trên camera chưa thấy, báo sai 21.4\,\%, 118
-        khung/giây. YOLO11s tương đương về mặt thống kê.
-  \item \textbf{Mô hình lớn hữu ích để gán nhãn.} Học từ nhãn của YOLO26x, YOLO26s giảm bỏ sót từ 56.5 xuống
-        19.8\,\% mà không cần gán tay hơn 7000 ảnh. Đổi lại, báo sai cao hơn YOLO26x.
+        khoảng 5 điểm ở cùng ảnh 640 px.
+  \item \textbf{Chọn YOLO26s ở ảnh 1280 px:} bỏ sót 20.3\,\% số xe trên camera chưa thấy, báo sai 25.2\,\%, 43
+        khung/giây. Bốn mô hình YOLO bỏ sót gần như nhau; YOLO26s được chọn vì báo sai ít hơn YOLO11s và YOLOv8s.
+  \item \textbf{Mô hình lớn hữu ích để gán nhãn.} Học từ nhãn của YOLO26x, YOLO26s giảm bỏ sót từ 38.6 xuống
+        20.3\,\% (ảnh 1280 px) mà không cần gán tay hơn 7000 ảnh. Đổi lại, báo sai cao hơn YOLO26x.
   \item \textbf{Kích thước ảnh ảnh hưởng tới thứ hạng.} RT-DETR-l bỏ sót ít nhất ở ảnh 640 px nhưng nhiều nhất ở ảnh
-        1280 px. Nó bị loại vì chỉ đạt 18 khung/giây.
+        1280 px. Nó không đạt 30 khung/giây ở cả hai kích thước.
   \item \textbf{Điểm trên tập test công khai không đủ để đánh giá.} Mô hình ban đầu đạt mAP@50 $= 0.885$ trên tập
         test của bộ Việt Nam nhưng bỏ sót 62.8\,\% số xe trên camera iHanoi. Cần đánh giá trên chính camera đích,
         ở những camera chưa thấy khi huấn luyện.
@@ -1070,7 +1076,7 @@ thực.}}}
 \begin{itemize}
   \item Huấn luyện mỗi kiến trúc nhiều lần (nhiều seed) để đo cả dao động giữa các lần
         huấn luyện.
-  \item Huấn luyện xong YOLO26m; huấn luyện RT-DETR-l đủ 30 epoch; thử huấn luyện thẳng ở ảnh 1280 px.
+  \item Huấn luyện RT-DETR-l đủ 30 epoch; thử huấn luyện thẳng ở ảnh 1280 px.
   \item Bổ sung các xe máy còn thiếu vào nhãn tập đánh giá để đo báo sai chính xác hơn.
   \item Quay thêm vào buổi tối, giờ cao điểm và ngày mưa; cải thiện lớp xe tải.
   \item Đếm tay vài đoạn video để đo sai số đếm xe qua vạch, phần báo cáo này chưa làm được.
@@ -1078,7 +1084,7 @@ thực.}}}
 
 \subsection{Sản phẩm}
 \begin{itemize}
-  \item \textbf{Mô hình chính: YOLO26s fine-tune, ảnh 640 px, ngưỡng 0.35}
+  \item \textbf{Mô hình chính: YOLO26s fine-tune, ảnh 1280 px, ngưỡng 0.35}
         (\nolinkurl{runs/arch_yolo26s/weights/best.pt}), chính là mô hình trong Bảng~\ref{tab:models}.
   \item Chuỗi tự động lọc khung, gán nhãn và huấn luyện \texttt{ds\_project/21}--\texttt{23}. Công cụ quay camera
         \texttt{record\_direct.py} chạy cục bộ, chưa đưa lên kho mã nguồn.

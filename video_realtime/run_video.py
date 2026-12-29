@@ -23,7 +23,7 @@ def parse_args():
     p.add_argument("--weights", default=str(DEFAULT_WEIGHTS))
     p.add_argument("--out", default=None, help="file video kết quả (mặc định: <tên>_out.mp4)")
     p.add_argument("--conf", type=float, default=0.35)
-    p.add_argument("--imgsz", type=int, default=640)
+    p.add_argument("--imgsz", type=int, default=1280)
     p.add_argument("--line", type=float, default=0.6, help="vị trí vạch đếm theo chiều cao (0-1)")
     p.add_argument("--tracker", default="bytetrack.yaml")
     p.add_argument("--show", action="store_true", help="hiện cửa sổ xem trực tiếp")
