@@ -26,7 +26,7 @@ OFF = {
     ('640', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (8, 4, 'left'), ('640', 'RT-DETR-l (fine-tune)'): (8, 6, 'left'),
     ('1280', BASE): (8, 2, 'left'), ('1280', SEL): (-10, -16, 'right'), ('1280', 'YOLOv8s (fine-tune)'): (50, -45, 'left'),
     ('1280', 'YOLO11s (fine-tune)'): (-40, -40, 'right'), ('1280', 'YOLO26n (fine-tune)'): (-70, 60, 'right'),
-    ('1280', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (0, -15, 'center'), ('1280', 'RT-DETR-l (fine-tune)'): (40, 30, 'left'),
+    ('1280', 'Faster R-CNN MobileNetV3-FPN (fine-tune)'): (45, -38, 'center'), ('1280', 'RT-DETR-l (fine-tune)'): (40, 30, 'left'),
 }
 ARROW_MIN = 25  # khoảng cách (điểm) từ đó vẽ mũi tên
 
