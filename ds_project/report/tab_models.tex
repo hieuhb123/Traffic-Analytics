@@ -1,6 +1,6 @@
 \begin{table}[H]
 \centering
-\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 1280, ngưỡng 0.35, trên tập đánh giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với batch 1, FP32. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn.}
+\caption{So sánh các mô hình đã fine-tune trên cùng dữ liệu, chạy ở ảnh 640 px, ngưỡng 0.35, trên tập đánh giá (215 khung, 23 camera chưa thấy khi huấn luyện). Ô: bỏ sót / nhầm lớp / báo sai (\%). FPS đo với batch 1, FP32, trên GPU RTX 3050 Laptop. mAP VN: mAP@50--95 trên tập test Roboflow Việt Nam. In đậm: mô hình được chọn.}
 \label{tab:models}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
 \makebox[\textwidth][c]{\resizebox{\dimexpr\textwidth+2.4cm\relax}{!}{%
@@ -8,12 +8,12 @@
 \toprule
 \textbf{Mô hình} & \textbf{FPS} & \textbf{mAP VN} & \textbf{ô tô} (1719) & \textbf{xe máy} (2342) & \textbf{xe tải} (402) & \textbf{xe buýt} (154) & \textbf{Tất cả} (4617) \\
 \midrule
-YOLO26n & 85 & 0.682 & 16.2 / 0.8 / 26.8 & 20.7 / 0.9 / 22.7 & 47.0 / 25.1 / 30.0 & 33.1 / 13.6 / 8.9 & 21.7 / 3.4 / 24.4 \\
-YOLOv8s & 43 & 0.687 & 12.9 / 0.8 / 31.3 & 20.3 / 0.7 / 27.4 & 44.0 / 24.1 / 29.7 & 25.3 / 13.6 / 25.4 & 19.8 / 3.2 / 29.1 \\
-YOLO11s & 44 & 0.708 & 13.3 / 0.7 / 28.7 & 17.1 / 0.6 / 28.9 & 43.3 / 23.6 / 28.9 & 26.6 / 12.3 / 16.1 & 18.3 / 3.0 / 28.6 \\
-\textbf{YOLO26s} & \textbf{43} & \textbf{0.701} & \textbf{13.8 / 0.7 / 25.3} & \textbf{20.2 / 0.7 / 25.6} & \textbf{46.0 / 20.6 / 27.2} & \textbf{28.6 / 11.0 / 13.1} & \textbf{20.3 / 2.8 / 25.2} \\
-Faster R-CNN MBv3 & 26 & 0.578 & 24.3 / 1.0 / 45.6 & 24.5 / 1.4 / 36.3 & 40.5 / 27.9 / 47.5 & 27.3 / 13.0 / 45.6 & 25.9 / 3.9 / 41.1 \\
-RT-DETR-l & 8 & 0.708 & 32.2 / 0.6 / 36.8 & 40.9 / 0.8 / 40.0 & 53.5 / 13.9 / 44.3 & 28.6 / 7.8 / 26.3 & 38.3 / 2.1 / 38.5 \\
+YOLO26n & 99 & 0.682 & 22.5 / 0.5 / 22.3 & 21.6 / 0.6 / 19.0 & 47.5 / 27.1 / 22.1 & 43.5 / 11.7 / 10.4 & 24.9 / 3.2 / 20.2 \\
+YOLOv8s & 120 & 0.687 & 18.7 / 0.6 / 22.8 & 21.1 / 0.6 / 19.4 & 45.3 / 23.1 / 22.1 & 29.9 / 13.0 / 17.0 & 22.6 / 3.0 / 20.9 \\
+YOLO11s & 124 & 0.708 & 17.5 / 0.9 / 22.5 & 17.8 / 0.5 / 21.0 & 45.3 / 23.1 / 20.1 & 31.2 / 10.4 / 17.4 & 20.6 / 3.0 / 21.5 \\
+\textbf{YOLO26s} & \textbf{118} & \textbf{0.701} & \textbf{16.3 / 0.6 / 21.8} & \textbf{17.9 / 0.5 / 21.6} & \textbf{42.5 / 21.9 / 20.1} & \textbf{27.3 / 13.6 / 9.9} & \textbf{19.8 / 2.8 / 21.4} \\
+Faster R-CNN MBv3 & 52 & 0.578 & 51.1 / 0.9 / 45.2 & 49.0 / 0.5 / 35.0 & 55.7 / 22.9 / 44.5 & 49.4 / 10.4 / 37.4 & 50.4 / 2.9 / 39.7 \\
+RT-DETR-l & 18 & 0.708 & 7.8 / 0.8 / 37.1 & 8.8 / 0.6 / 36.3 & 32.1 / 21.4 / 42.1 & 14.3 / 12.3 / 21.0 & 10.7 / 2.9 / 36.5 \\
 \bottomrule
 \end{tabular}}}
 \end{table}

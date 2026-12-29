@@ -2,59 +2,69 @@
 \contentsline {section}{\numberline {1}Giới thiệu (Introduction)}{3}{section.1}%
 \contentsline {subsection}{\numberline {1.1}Lý do chọn đề tài}{3}{subsection.1.1}%
 \contentsline {subsection}{\numberline {1.2}Vấn đề cần giải quyết}{3}{subsection.1.2}%
+\contentsline {paragraph}{Vì sao phải fine-tune mô hình riêng.}{4}{section*.3}%
 \contentsline {section}{\numberline {2}Tổng quan nghiên cứu (Literature Research)}{4}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Nguồn dữ liệu}{4}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Phương pháp phát hiện xe}{4}{subsection.2.2}%
-\contentsline {paragraph}{Một bước: họ YOLO.}{4}{section*.3}%
-\contentsline {paragraph}{Hai bước: Faster R-CNN.}{4}{section*.4}%
-\contentsline {paragraph}{Transformer: RT-DETR.}{5}{section*.5}%
-\contentsline {paragraph}{Vì sao so sánh cả ba họ.}{5}{section*.6}%
+\contentsline {paragraph}{Một bước: họ YOLO.}{4}{section*.4}%
+\contentsline {paragraph}{Hai bước: Faster R-CNN.}{5}{section*.5}%
+\contentsline {paragraph}{Transformer: RT-DETR.}{5}{section*.6}%
+\contentsline {paragraph}{Vì sao so sánh cả ba họ.}{5}{section*.7}%
 \contentsline {subsection}{\numberline {2.3}Theo dõi và đếm xe}{5}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Đánh giá và khoảng trống}{5}{subsection.2.4}%
 \contentsline {section}{\numberline {3}Chuẩn bị dữ liệu (Data Preparation)}{6}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Cách chuẩn bị dữ liệu (How you prepare data)}{6}{subsection.3.1}%
-\contentsline {paragraph}{Bộ công khai trộn.}{6}{section*.7}%
-\contentsline {paragraph}{Train, val và test là gì.}{6}{section*.8}%
-\contentsline {paragraph}{Thu thập video.}{7}{section*.9}%
-\contentsline {paragraph}{Gán nhãn bằng mô hình thầy.}{7}{section*.11}%
-\contentsline {paragraph}{Tập đánh giá.}{7}{section*.13}%
-\contentsline {subsection}{\numberline {3.2}EDA, tiền xử lý và làm sạch (EDA + Data preprocessing + Clean)}{8}{subsection.3.2}%
-\contentsline {paragraph}{Đặc điểm của dữ liệu xe Việt Nam.}{8}{section*.14}%
-\contentsline {paragraph}{Làm sạch khung hình camera.}{8}{section*.16}%
-\contentsline {paragraph}{Chống rò rỉ.}{9}{section*.18}%
-\contentsline {subsection}{\numberline {3.3}Thống kê cuối cùng (Final stats)}{9}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.1}Nguồn và cách chuẩn bị dữ liệu}{6}{subsection.3.1}%
+\contentsline {paragraph}{Bộ công khai trộn.}{6}{section*.8}%
+\contentsline {paragraph}{Train, val và test là gì.}{6}{section*.9}%
+\contentsline {paragraph}{Miền dữ liệu đích.}{7}{section*.10}%
+\contentsline {paragraph}{Thu thập video.}{7}{section*.11}%
+\contentsline {paragraph}{Gán nhãn bằng mô hình thầy.}{7}{section*.13}%
+\contentsline {paragraph}{Tập đánh giá.}{8}{section*.15}%
+\contentsline {subsection}{\numberline {3.2}Khám phá, tiền xử lý và làm sạch dữ liệu}{8}{subsection.3.2}%
+\contentsline {paragraph}{Đặc điểm của dữ liệu xe Việt Nam.}{8}{section*.16}%
+\contentsline {paragraph}{Làm sạch khung hình camera.}{9}{section*.18}%
+\contentsline {paragraph}{Chống rò rỉ.}{10}{section*.20}%
+\contentsline {subsection}{\numberline {3.3}Thống kê dữ liệu cuối cùng}{10}{subsection.3.3}%
 \contentsline {section}{\numberline {4}Phát biểu bài toán (Problem Formulation)}{11}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Phát biểu bằng lời}{11}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Input $\rightarrow $ Output}{11}{subsection.4.2}%
-\contentsline {paragraph}{Input.}{11}{section*.22}%
-\contentsline {paragraph}{Nhãn: 4 lớp xe.}{11}{section*.23}%
-\contentsline {paragraph}{Ví dụ cụ thể.}{11}{section*.24}%
-\contentsline {paragraph}{Output thô của mạng.}{12}{section*.26}%
-\contentsline {paragraph}{Output sau hậu xử lý (output của bài toán phát hiện).}{13}{section*.27}%
-\contentsline {paragraph}{Output của cả hệ thống (đếm xe).}{13}{section*.28}%
-\contentsline {paragraph}{Nhãn thật.}{13}{section*.29}%
-\contentsline {subsection}{\numberline {4.3}Vì sao bài toán khó}{13}{subsection.4.3}%
+\contentsline {paragraph}{Input.}{12}{section*.24}%
+\contentsline {paragraph}{Nhãn: 4 lớp xe.}{12}{section*.25}%
+\contentsline {paragraph}{Ví dụ cụ thể.}{12}{section*.26}%
+\contentsline {paragraph}{Output thô của mạng.}{13}{section*.28}%
+\contentsline {paragraph}{Output sau hậu xử lý (output của bài toán phát hiện).}{13}{section*.29}%
+\contentsline {paragraph}{Output của cả hệ thống (đếm xe).}{13}{section*.30}%
+\contentsline {paragraph}{Nhãn thật.}{13}{section*.31}%
+\contentsline {subsection}{\numberline {4.3}Vì sao bài toán khó}{14}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Mục tiêu học}{14}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Bài toán chọn mô hình}{14}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Phương pháp (Methods)}{14}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Tiêu chí chọn mô hình}{14}{subsection.5.1}%
+\contentsline {subsection}{\numberline {4.5}Bài toán chọn mô hình}{15}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Phương pháp (Methods)}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Tiêu chí chọn mô hình}{15}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Các mô hình được so sánh}{15}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Công thức huấn luyện}{15}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.3}Công thức huấn luyện}{16}{subsection.5.3}%
 \contentsline {subsection}{\numberline {5.4}Đánh giá}{16}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Theo dõi và đếm xe}{16}{subsection.5.5}%
-\contentsline {section}{\numberline {6}Kết quả (Results)}{16}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Thước đo (Measure)}{16}{subsection.6.1}%
-\contentsline {paragraph}{Trên khung hình camera (thước đo chính).}{16}{section*.32}%
-\contentsline {paragraph}{Trên bộ công khai (tham khảo).}{17}{section*.33}%
-\contentsline {paragraph}{Tốc độ.}{17}{section*.34}%
-\contentsline {subsection}{\numberline {6.2}Hiệu năng (Performance)}{17}{subsection.6.2}%
-\contentsline {paragraph}{Bỏ sót theo kích thước xe.}{17}{section*.37}%
-\contentsline {paragraph}{Lọc theo tiêu chí tốc độ.}{18}{section*.39}%
-\contentsline {paragraph}{Kiểm định chênh lệch.}{19}{section*.42}%
-\contentsline {paragraph}{Các hiện tượng quan sát được.}{20}{section*.45}%
-\contentsline {paragraph}{Hạn chế của phép so sánh.}{22}{section*.47}%
-\contentsline {section}{\numberline {7}Kết luận (Conclusion)}{22}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Thông điệp chính (Take-home message)}{22}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Hạn chế và hướng phát triển}{23}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Sản phẩm}{23}{subsection.7.3}%
-\contentsline {section}{Phụ lục: mã camera}{23}{section*.48}%
+\contentsline {subsection}{\numberline {5.5}Theo dõi và đếm xe}{17}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Kết quả (Results)}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Thước đo}{17}{subsection.6.1}%
+\contentsline {paragraph}{Trên khung hình camera (thước đo chính).}{17}{section*.34}%
+\contentsline {paragraph}{Trên bộ công khai (tham khảo).}{17}{section*.35}%
+\contentsline {paragraph}{Tốc độ.}{17}{section*.36}%
+\contentsline {subsection}{\numberline {6.2}Mô hình ban đầu sai ở đâu và dữ liệu nào giúp được}{17}{subsection.6.2}%
+\contentsline {paragraph}{Mô hình ban đầu.}{17}{section*.37}%
+\contentsline {paragraph}{Thêm dữ liệu nước ngoài hay dữ liệu iHanoi.}{18}{section*.39}%
+\contentsline {subsection}{\numberline {6.3}So sánh sáu mô hình}{18}{subsection.6.3}%
+\contentsline {paragraph}{Lọc theo tốc độ.}{19}{section*.43}%
+\contentsline {paragraph}{Chọn theo bỏ sót.}{19}{section*.45}%
+\contentsline {subsection}{\numberline {6.4}Chọn kích thước ảnh đầu vào: 640 px hay 1280 px}{21}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Vì sao không dùng thẳng YOLO26x}{22}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Phân tích lỗi}{22}{subsection.6.6}%
+\contentsline {paragraph}{Xe tải là lớp yếu nhất.}{22}{section*.51}%
+\contentsline {paragraph}{Nhiều khung báo sai là xe thật thiếu trong nhãn.}{23}{section*.52}%
+\contentsline {paragraph}{Kết quả dao động mạnh giữa các camera.}{23}{section*.53}%
+\contentsline {paragraph}{Ví dụ minh hoạ.}{23}{section*.55}%
+\contentsline {subsection}{\numberline {6.7}Hạn chế của phép đánh giá}{24}{subsection.6.7}%
+\contentsline {section}{\numberline {7}Kết luận (Conclusion)}{25}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Thông điệp chính}{25}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Hạn chế và hướng phát triển}{25}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Sản phẩm}{25}{subsection.7.3}%
+\contentsline {section}{Phụ lục: mã camera}{26}{section*.57}%

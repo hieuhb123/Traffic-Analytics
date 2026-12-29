@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{Ảnh hưởng của kích thước ảnh lúc chạy (gộp 4 lớp, ngưỡng 0.35). Mọi mô hình đều được huấn luyện ở ảnh 640 px. Kích thước ảnh là độ dài cạnh dài, tính bằng pixel (px).}
+\label{tab:res}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Ảnh 640 px}} & \multicolumn{3}{c}{\textbf{Ảnh 1280 px}} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\textbf{Mô hình} & Bỏ sót (\%) & Báo sai (\%) & FPS & Bỏ sót (\%) & Báo sai (\%) & FPS \\
+\midrule
+YOLO26n & 24.9 & 20.2 & 99.3 & 21.7 & 24.4 & 84.1 \\
+YOLOv8s & 22.6 & 20.9 & 119.8 & 19.8 & 29.1 & 41.9 \\
+YOLO11s & 20.6 & 21.5 & 124.3 & 18.3 & 28.6 & 42.9 \\
+\textbf{YOLO26s} & \textbf{19.8} & \textbf{21.4} & \textbf{117.7} & \textbf{20.3} & \textbf{25.2} & \textbf{43.3} \\
+Faster R-CNN MobileNetV3 & 50.4 & 39.7 & 51.5 & 25.9 & 41.1 & 29.5 \\
+RT-DETR-l & 10.7 & 36.5 & 17.9 & 38.3 & 38.5 & 7.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

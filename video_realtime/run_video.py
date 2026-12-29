@@ -13,7 +13,7 @@ import cv2
 from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_WEIGHTS = ROOT / "runs/vehicle_v1_yolo26s/weights/best.pt"
+DEFAULT_WEIGHTS = ROOT / "runs/arch_yolo26s/weights/best.pt"
 COLORS = {0: (255, 160, 0), 1: (0, 200, 0), 2: (0, 140, 255), 3: (200, 0, 200)}
 
 

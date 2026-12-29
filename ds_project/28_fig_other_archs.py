@@ -1,8 +1,8 @@
 """Hình: đường bỏ sót – báo sai qua các ngưỡng tin cậy của các mô hình đã fine-tune (tập đánh giá 2).
 
-Chỉ vẽ mô hình đã fine-tune, ở ảnh 1280. Đọc
+Chỉ vẽ mô hình đã fine-tune, ở ảnh 640 (cấu hình chính). Đọc
 ds_project/outputs/other_archs.json (script 27). Mỗi đường: ngưỡng 0.2 -> 0.5, điểm to là ngưỡng 0.35.
-FPS trên nhãn lấy từ lần đo lúc GPU rảnh (arch_compare.json / other_archs.json, bản COCO cùng kiến trúc).
+FPS trên nhãn: đo bằng đồng hồ thật trên chính mô hình fine-tune (other_archs.json), cùng cách cho mọi mô hình.
 Ra: ds_project/outputs/fig_other_archs.png
 """
 import json
@@ -31,23 +31,14 @@ OFF = {
 ARROW_MIN = 25  # khoảng cách (điểm) từ đó vẽ mũi tên
 
 
-def fps_of(name, sz, other, arch):
-    base = name.replace(' (fine-tune)', '').replace(' (COCO)', '')
-    if base in other and sz in other[base]['imgsz']:
-        return other[base]['imgsz'][sz]['fps']
-    c = arch.get(f'coco|{base}')
-    return c['imgsz'][sz]['toc_do']['fps'] if c else other[name]['imgsz'][sz]['fps']
-
-
 def main():
     res = json.load(open(OUT / 'other_archs.json', encoding='utf-8'))
-    arch = json.load(open(OUT / 'arch_compare.json', encoding='utf-8'))['ket_qua']
     names = [n for n in res if n.endswith('(fine-tune)')]
     names.sort(key=lambda n: n == SEL)  # vẽ YOLO26s sau cùng (nằm trên)
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.edgecolor': GRAY,
                          'axes.labelcolor': TEXT2, 'xtick.color': TEXT2, 'ytick.color': TEXT2})
     fig, ax = plt.subplots(figsize=(7.5, 4.8))
-    for sz in ('1280',):
+    for sz in ('640',):
         for name in names:
             d = res[name]['imgsz'][sz]
             ths = sorted(d['nguong'], key=float)
@@ -60,7 +51,7 @@ def main():
             k = ths.index('0.35')
             ax.scatter([xs[k]], [ys[k]], s=60, color=c, zorder=z + 1, edgecolor='white', linewidth=1.5)
             dx, dy, ha = OFF.get((sz, name), (8, 4, 'left'))
-            ax.annotate(f'{SHORT[name]} · {fps_of(name, sz, res, arch):.0f} FPS', (xs[k], ys[k]), xytext=(dx, dy),
+            ax.annotate(f'{SHORT[name]} · {d['fps']:.0f} FPS', (xs[k], ys[k]), xytext=(dx, dy),
                         textcoords='offset points', ha=ha, fontsize=8, zorder=6,
                         color=TEXT if name == SEL else TEXT2, fontweight='bold' if name == SEL else 'normal',
                         arrowprops=dict(arrowstyle='-', color=GRAY, lw=0.8) if abs(dx) + abs(dy) >= ARROW_MIN else None)
@@ -71,7 +62,7 @@ def main():
         ax.set_xlim(0, 60); ax.set_ylim(0, 60)
     ax.set_ylabel('Bỏ sót (%)')
     fig.text(0.01, 0.01, 'Mỗi đường: ngưỡng tin cậy 0.2 → 0.5; điểm to: ngưỡng 0.35. Góc trái dưới là tốt. '
-             'Ảnh 1280. FPS đo với batch 1.', fontsize=8, color=TEXT2)
+             'Ảnh 640 px. FPS đo với batch 1.', fontsize=8, color=TEXT2)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(OUT / 'fig_other_archs.png', dpi=200)
     print('ghi', OUT / 'fig_other_archs.png')
