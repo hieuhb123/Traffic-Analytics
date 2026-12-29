@@ -1,46 +1,46 @@
-# Dự án KHDL: phát hiện và đếm xe (dữ liệu Roboflow)
+# Dự án KHDL: phát hiện và đếm xe từ camera giao thông Hà Nội
 
-Dự án đi theo quy trình 7 bước của môn học. Dữ liệu chính là bộ Roboflow
-`vietnam-vehicle-detection` v1 trong thư mục `data/`. Video iHanoi không có nhãn nên
-chỉ dùng để kiểm tra mô hình. Bộ 534 ảnh (Kaggle *Cars Detection*, thư mục `data_1/`)
-dùng làm baseline và để đánh giá chéo.
-
-| Bước | Ở đâu |
-|---|---|
-| 1. Xác định bài toán | `report/bao_cao.tex`, mục 1 |
-| 2. Thu thập dữ liệu, đánh giá chất lượng | `01_preprocess_eda.py` → `outputs/quality.json` |
-| 3. Tiền xử lý, feature engineering | `01_preprocess_eda.py` → `outputs/boxes.csv`, `outputs/images.csv` |
-| 4. EDA | `01_preprocess_eda.py` → `outputs/eda_summary.json`, `outputs/fig_*.png` |
-| 5. Mô hình, tối ưu ngưỡng, so sánh | `02_evaluate.py`, `04_plot_training.py` (huấn luyện: `train_vehicle_v1.ipynb`) |
-| 6. Đánh giá, baseline, hạn chế | `02_evaluate.py` → `outputs/eval_results.json`; `03_ihanoi_video_check.py` |
-| 2–4, 6 cho bộ 534 ảnh | `05_data1_analysis.py` → `outputs/data1_*.json`, `outputs/cross_dataset.json` |
-| 7. Kết luận, trình bày | `report/bao_cao.tex` → `report/bao_cao.pdf` |
-
-## Chạy lại
-
-Chạy từ thư mục gốc repo, theo thứ tự (CPU chạy được):
-
-```bash
-python ds_project/01_preprocess_eda.py          # ~30 giây
-python ds_project/02_evaluate.py                # ~8 phút, tải yolo26s.pt (COCO) lần đầu
-python ds_project/03_ihanoi_video_check.py --video video_realtime/Sequence.mp4   # ~3 phút
-python ds_project/04_plot_training.py
-python ds_project/05_data1_analysis.py          # ~2 phút; cần output của 01 và 02
-cd ds_project/report && xelatex bao_cao.tex && xelatex bao_cao.tex
-```
-
-`02` và `03` tải trọng số `yolo26s.pt` vào thư mục đang đứng. Nên chạy từ một thư mục
-tạm, hoặc xóa file này sau khi chạy để khỏi commit nhầm.
+Mô hình phát hiện ô tô, xe máy, xe tải, xe buýt trên camera iHanoi. Báo cáo: `report/bao_cao.tex` → `report/bao_cao.pdf`.
 
 ## Kết quả chính
 
-- Tập test 302 ảnh: mAP@50 = 0.867, mAP@50–95 = 0.669. COCO gốc chưa fine-tune
-  đạt 0.668; mô hình fine-tune trên bộ 534 ảnh đạt 0.519.
-- Ngưỡng tin cậy tối ưu chọn trên validation: 0.58 (F1 trên test 0.843).
-- Đánh giá chéo trên test bộ 534 ảnh (53 ảnh): COCO gốc 0.772, mô hình bộ 534 ảnh
-  0.569, mô hình Roboflow chỉ 0.150. Mô hình Roboflow chỉ giỏi trong miền dữ liệu
-  của nó (xe nhỏ, camera cố định), bỏ sót xe cận cảnh.
-- Bộ 534 ảnh sạch: không lỗi nhãn, không ảnh trùng (kiểm tra bằng pHash trên phần
-  ảnh thật, bỏ viền letterbox).
-- Trên video iHanoi: mô hình chỉ phát hiện trung bình 0.75 xe/khung, còn COCO gốc
-  phát hiện 10.5 xe/khung. Cần dữ liệu có nhãn giống camera iHanoi.
+Tập đánh giá: 215 khung, 23 camera iHanoi không có trong dữ liệu huấn luyện, nhãn sửa tay. Ảnh đầu vào 640 px (cạnh dài), ngưỡng 0.35.
+
+| Mô hình | Bỏ sót | Báo sai |
+|---|---|---|
+| YOLO26s, chỉ học bộ Roboflow Việt Nam | 62.8% | – |
+| + 6543 ảnh nước ngoài | 55.2% | – |
+| + 6503 ảnh iHanoi (nhãn YOLO26x) | 22.2% | – |
+| **YOLO26s được chọn** (`runs/arch_yolo26s/weights/best.pt`) | **19.8%** | **21.4%** |
+
+Mô hình được chọn chạy khoảng 118 khung/giây trên RTX 3050 Laptop. Sai số đếm xe trên video chưa được đo.
+
+## Các bước
+
+| Bước | Script | Kết quả |
+|---|---|---|
+| EDA bộ Roboflow Việt Nam | `01_preprocess_eda.py` | `outputs/quality.json`, `eda_summary.json`, `fig_*.png` |
+| Trộn các bộ công khai | `06_roadvehicle_convert.py`, `12_build_mix_dataset.py`, `14_train_mix.py` | `outputs/mix_dataset_stats.json` |
+| Tập đánh giá 23 camera | `18_build_eval2.py`, `19_import_roboflow_gt.py`, `20_eval_multicam.py` | `outputs/multicam_eval.md` |
+| Lọc khung iHanoi, gán nhãn, huấn luyện | `21`–`23` | `outputs/hn_vs_mix.md` |
+| So sánh 6 mô hình | `25`–`27`, `30_train_frcnn.py` | `outputs/arch_compare.md`, `other_archs.md`, `arch_bootstrap.json` |
+| Phân tích theo camera, cỡ xe (ảnh 1280) | `31_per_camera.py`, `33_size_miss.py` | `outputs/per_camera.json`, `size_miss.json` |
+| Bảng và hình cho báo cáo | `24`, `28`, `29`, `32`, `34`, `35` | `report/tab_*.tex`, `outputs/fig_*` |
+
+`28`, `29` và `35` chỉ đọc số liệu đã lưu, chạy được không cần GPU. Các bước còn lại cần dữ liệu không có trên git
+(`data_mix_4cls/`, `data_video_eval2/`, video camera) và công cụ quay `record_direct.py` (chạy cục bộ).
+
+## Tạo lại bảng, hình và báo cáo
+
+```bash
+python ds_project/28_fig_other_archs.py
+python ds_project/29_table_models.py
+python ds_project/35_report_figs_640.py
+cd ds_project/report && xelatex bao_cao.tex && xelatex bao_cao.tex
+```
+
+## Đếm xe trên video
+
+```bash
+python video_realtime/run_video.py --source <video.mp4>
+```
